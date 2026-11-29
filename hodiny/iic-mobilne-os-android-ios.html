@@ -1,0 +1,1065 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mobilné OS – Android a iOS · II.C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Kancelársky stôl: každý šanón je zložka so štítkom; aktivity sú listy v zložke. */
+:root{
+  --desk:#EDF1FA;--paper:#FFFFFF;--paper2:#F5F7FD;--ink:#1E1B3A;--muted:#55527A;--line:#1E1B3A;--hair:#D2D8EC;--soft:#E3E8FA;--shadow:#1E1B3A;
+  --acc:#3B4CCB;--on-acc:#FFFFFF;--and:#1E8A4C;--ios:#4A5BD6;
+  --sun:#FFC93C;--mint:#2EC4B6;--coral:#FF8A80;--sky:#62D2F3;--lilac:#CDAEF7;--peach:#FFB98F;--lime:#C3E670;--rose:#F8AED3;
+  --on-bright:#1E1B3A;
+  --ok:#11743C;--okbg:#DCF2E4;--bad:#BF2830;--badbg:#FBE3E3;--warn:#8A5700;--warnbg:#FFF0C9;--stamp:#C3233F;
+  --go:#2BB673;--mid:#F2A50C;--stop:#E5484D;--pl:#FFF6CC;--plb:#B8860B;
+  --fh:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --fb:"Nunito","Segoe UI",system-ui,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --acc:#909CFF;--on-acc:#12102A;--and:#5BD893;--ios:#A3ADFF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;--pl:#3A3214;--plb:#E9C46A;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --acc:#909CFF;--on-acc:#12102A;--and:#5BD893;--ios:#A3ADFF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;--pl:#3A3214;--plb:#E9C46A;
+  color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:120px}
+html.board{font-size:125%}
+body{margin:0;background:var(--desk);color:var(--ink);font:400 1rem/1.55 var(--fb);overflow-x:hidden;
+  background-image:radial-gradient(var(--hair) 1px,transparent 1px);background-size:22px 22px}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.2;margin:0 0 .5em;font-weight:600}
+p{margin:0 0 .8em}
+a{color:var(--acc)}
+code,.mono{font-family:var(--fm);font-size:.92em}
+button{font:inherit;color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topin{display:flex;align-items:center;gap:10px;padding:8px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;min-width:0}
+.logo svg{width:36px;height:36px;flex:none}
+.brand{display:flex;flex-direction:column;line-height:1.15;text-align:left;min-width:0}
+.brand b{font-family:var(--fh);font-weight:600;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--muted);font-size:.78rem}
+.sp{flex:1}
+.xp{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.9rem}
+.xpbar{width:90px;height:10px;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper2)}
+.xpbar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.rank{font-size:.78rem;color:var(--muted);font-weight:700}
+.hbtn{border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:5px 10px;cursor:pointer;font-weight:800;font-size:.85rem;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.hbtn:hover{background:var(--soft)}
+.hbtn svg{width:18px;height:18px}
+.lang{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{border:0;background:var(--paper);padding:5px 9px;cursor:pointer;font-weight:800;font-size:.85rem;min-height:32px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:thin}
+.nav a{flex:none;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:2px 10px 2px 4px;font-weight:700;font-size:.8rem;display:inline-flex;align-items:center;gap:6px;background:var(--paper)}
+.nav a .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--on-bright);font-family:var(--fh);font-size:.78rem;border:1.5px solid var(--line)}
+.nav a.ok .n{background:var(--ok);color:var(--paper)}
+.nav a.bn{border-style:dashed}
+@media (max-width:640px){.brand{display:none}.xpbar{width:56px}.rank{display:none}.hbtn .lbl{display:none}}
+/* hero */
+.hero{padding:26px 0 8px}
+.kicker{display:inline-block;font-family:var(--fm);font-size:.78rem;font-weight:700;background:var(--ink);color:var(--paper);padding:3px 10px;border-radius:6px;letter-spacing:.02em}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem);margin:.4em 0 .3em}
+.story{background:var(--paper);border:2px solid var(--line);border-radius:16px;box-shadow:5px 5px 0 var(--shadow);padding:18px;margin:14px 0}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+@media (max-width:640px){.cast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.who{border:2px solid var(--line);background:var(--paper2);border-radius:14px;padding:10px 8px;cursor:pointer;text-align:center;font-weight:800}
+.who svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.who small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+.who[aria-expanded="true"]{background:var(--soft);box-shadow:3px 3px 0 var(--shadow)}
+.bubble{position:relative;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:12px}
+.bubble::before{content:"";position:absolute;top:-10px;left:var(--bx,40px);width:16px;height:16px;background:var(--paper);border-left:2px solid var(--line);border-top:2px solid var(--line);transform:rotate(45deg)}
+.goals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media (max-width:640px){.goals{grid-template-columns:minmax(0,1fr)}}
+.goal{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px}
+.goal svg{width:26px;height:26px;flex:none;color:var(--acc)}
+.plan{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.plan li{display:flex;gap:10px;align-items:center;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:6px 10px}
+.plan .n{width:26px;height:26px;border-radius:50%;background:var(--c);border:1.5px solid var(--line);display:grid;place-items:center;font-family:var(--fh);color:var(--on-bright);flex:none}
+.plan .m{margin-left:auto;font-family:var(--fm);font-size:.82rem;color:var(--muted);white-space:nowrap}
+.plan li.bn{border-style:dashed}
+/* folders */
+.lvl{margin:44px 0 0;position:relative}
+.tab{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:var(--on-bright);border:2px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:6px 14px 6px 8px;font-family:var(--fh);font-weight:600;position:relative;top:2px;max-width:100%}
+.tab .n{background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:0 7px;font-size:.9rem}
+.tab .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folder{background:var(--paper);border:2px solid var(--line);border-radius:0 16px 16px 16px;box-shadow:6px 6px 0 var(--shadow);padding:18px 18px 10px;position:relative;border-top:8px solid var(--c)}
+.fhead{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:6px}
+.fhead h2{font-size:clamp(1.25rem,3vw,1.6rem);flex:1;min-width:200px;margin:0}
+.clock{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:3px 10px;font-family:var(--fm);font-weight:700;font-size:.82rem;cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:32px}
+.clock svg{width:16px;height:16px}
+.bonus-tag{font-family:var(--fm);font-size:.75rem;border:1.5px dashed var(--line);border-radius:6px;padding:2px 6px;font-weight:700}
+.stamp{position:absolute;right:18px;top:-18px;transform:rotate(8deg);border:3px solid var(--stamp);color:var(--stamp);font-family:var(--fh);font-weight:700;font-size:1.05rem;padding:2px 12px;border-radius:8px;background:var(--paper);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.lead{font-size:1.03rem}
+.explain{background:var(--paper2);border:2px solid var(--hair);border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;margin:10px 0}
+.explain h4{font-size:1rem;margin-bottom:.35em}
+.explain ul{margin:.2em 0 .4em;padding-left:1.2em}
+.explain li{margin:.15em 0}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+@media (max-width:700px){.cards3,.cards2{grid-template-columns:minmax(0,1fr)}}
+.mini{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper)}
+.mini b{font-family:var(--fh);font-weight:600}
+.mini.and{border-top:6px solid var(--and)}.mini.ios{border-top:6px solid var(--ios)}
+.term{font-weight:800}
+/* activities */
+.act{border-top:2.5px dashed var(--hair);padding:16px 0 12px;margin-top:12px}
+.ahead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ahead h3{font-size:1.12rem;margin:0}
+.kind{font-family:var(--fm);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;background:var(--ink);color:var(--paper);border-radius:6px;padding:2px 7px}
+.adone{margin-left:auto;font-size:.8rem;font-weight:800;color:var(--ok);display:inline-flex;gap:4px;align-items:center}
+.adone svg{width:16px;height:16px}
+.btn{border:2px solid var(--line);background:var(--acc);color:var(--on-acc);border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);min-height:40px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.small{padding:4px 10px;min-height:32px;font-size:.88rem;box-shadow:2px 2px 0 var(--shadow)}
+.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.opts{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.opt{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;font-weight:700;min-height:44px;width:100%}
+.opt:hover{background:var(--soft)}
+.opt[aria-pressed="true"]{background:var(--soft);box-shadow:inset 0 0 0 2px var(--acc)}
+.opt.good{background:var(--okbg);border-color:var(--ok)}
+.opt.badc{background:var(--badbg);border-color:var(--bad)}
+.opt[aria-disabled="true"]{cursor:default}
+.fb{border-radius:10px;padding:10px 12px;margin:10px 0;font-weight:600;border:2px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.fb.no{background:var(--badbg);border-color:var(--bad);color:var(--ink)}
+.fb.info{background:var(--warnbg);border-color:var(--warn);color:var(--ink)}
+.pl{background:var(--pl);border:2.5px dashed var(--plb);border-radius:12px;padding:10px 12px;margin:12px 0 4px;display:flex;gap:10px;align-items:flex-start}
+.pl svg{width:24px;height:24px;flex:none;color:var(--plb)}
+.pl b{font-family:var(--fh);font-weight:600}
+.ticket{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);margin:8px 0}
+.ticket .q{font-weight:700;margin-bottom:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:4px 12px;font-weight:700;font-size:.88rem;cursor:pointer;min-height:36px;text-align:left}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip.good{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.chip.badc{background:var(--badbg);border-color:var(--bad);color:var(--ink)}
+.chip[aria-disabled="true"]{cursor:default}
+.env{border:2px solid var(--line);border-radius:14px;background:repeating-linear-gradient(135deg,var(--paper2) 0 12px,var(--paper) 12px 24px);padding:14px;position:relative}
+.env.sealed::after{content:"";position:absolute;right:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--stamp);opacity:.85}
+.note{font-size:.86rem;color:var(--muted)}
+.dec{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+.dec .q{font-weight:700;margin-bottom:6px}
+.dec.good{border-color:var(--ok);background:var(--okbg)}.dec.badc{border-color:var(--bad);background:var(--badbg)}
+.dec .ex{font-size:.92rem;margin-top:6px}
+.tf{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--paper)}
+.tf .s{font-weight:700;margin-bottom:6px}
+.tf .ex{font-size:.92rem;margin-top:6px}
+.tf.good{border-color:var(--ok);background:var(--okbg)}.tf.badc{border-color:var(--bad);background:var(--badbg)}
+/* pairing */
+.pairs{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 34px}
+.pcol{display:grid;gap:8px;align-content:start}
+.pitem{border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper);cursor:pointer;font-weight:700;font-size:.9rem;text-align:left;min-height:44px;position:relative;z-index:1;width:100%}
+.pitem[aria-pressed="true"]{box-shadow:inset 0 0 0 3px var(--acc);background:var(--soft)}
+.pitem.linked{background:var(--paper2)}
+.pitem.good{background:var(--okbg);border-color:var(--ok)}.pitem.badc{background:var(--badbg);border-color:var(--bad)}
+.plines{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0}
+.plines line{stroke:var(--acc);stroke-width:3;stroke-linecap:round}
+.plines line.good{stroke:var(--ok)}.plines line.badc{stroke:var(--bad);stroke-dasharray:6 5}
+/* phone: info screen, permission dialog, bars */
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0}
+@media (max-width:760px){.phones{grid-template-columns:minmax(0,1fr)}}
+.phone{border:3px solid var(--line);border-radius:26px;background:var(--paper);padding:10px 10px 12px;box-shadow:4px 4px 0 var(--shadow);display:flex;flex-direction:column;gap:8px}
+.phone .notch{width:70px;height:8px;border-radius:6px;background:var(--line);margin:0 auto 2px}
+.phone .ph{font-family:var(--fh);font-weight:600;font-size:1rem;display:flex;align-items:center;gap:6px}
+.phone .ph i{font-style:normal;font-family:var(--fm);font-size:.7rem;border:1.5px solid var(--line);border-radius:5px;padding:0 5px;margin-left:auto}
+.phone dl{margin:0;display:grid;gap:4px;font-size:.84rem}
+.phone dl div{background:var(--paper2);border:1.5px solid var(--hair);border-radius:8px;padding:4px 8px}
+.phone dt{color:var(--muted);font-weight:700;font-size:.74rem}
+.phone dd{margin:0;font-family:var(--fm);font-weight:700;font-size:.82rem;overflow-wrap:anywhere}
+.phone.good{border-color:var(--ok);background:var(--okbg)}.phone.badc{border-color:var(--bad);background:var(--badbg)}
+.lights{display:flex;gap:6px;flex-wrap:wrap}
+.light{border:2px solid var(--line);border-radius:999px;padding:4px 10px 4px 6px;display:inline-flex;align-items:center;gap:6px;background:var(--paper);font-weight:700;cursor:pointer;min-height:36px;font-size:.84rem}
+.light i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);display:block;flex:none}
+.light[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--acc);background:var(--soft)}
+.light.good{background:var(--okbg);border-color:var(--ok)}.light.badc{background:var(--badbg);border-color:var(--bad)}
+.light[aria-disabled="true"]{cursor:default}
+.perm{border:2px solid var(--line);border-radius:18px;background:var(--paper);padding:12px 14px;margin:10px 0;max-width:560px;box-shadow:3px 3px 0 var(--shadow)}
+.perm .pt{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.perm .appic{width:40px;height:40px;border-radius:11px;border:2px solid var(--line);display:grid;place-items:center;flex:none;background:var(--c,var(--sky));color:var(--on-bright)}
+.perm .appic svg{width:24px;height:24px}
+.perm .pq{font-weight:800}
+.perm .pw{font-size:.86rem;color:var(--muted);margin:2px 0 8px}
+.perm .chips{flex-direction:column}
+.perm .chip{width:100%;border-radius:12px}
+.perm.good{border-color:var(--ok);background:var(--okbg)}.perm.badc{border-color:var(--bad);background:var(--badbg)}
+.perm .ex{font-size:.9rem;margin-top:8px}
+.bars{display:grid;gap:6px;margin:8px 0}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:.86rem;font-weight:700}
+.bar .tr{height:18px;border:2px solid var(--line);border-radius:6px;background:var(--paper);overflow:hidden}
+.bar .tr i{display:block;height:100%}
+.bar .v{font-family:var(--fm);text-align:right}
+.chk{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0;cursor:pointer;background:var(--paper);width:100%;text-align:left}
+.chk .box{width:24px;height:24px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;flex:none;background:var(--paper)}
+.chk[aria-checked="true"] .box{background:var(--acc);color:var(--on-acc)}
+.chk .box svg{width:16px;height:16px}
+.chk .nm{flex:1;min-width:0;font-weight:700}
+.chk .nm small{display:block;color:var(--muted);font-weight:600}
+/* test */
+.qcard{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--paper2)}
+.qmeta{display:flex;justify-content:space-between;gap:8px;font-family:var(--fm);font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.qbar{height:8px;border:1.5px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:10px;background:var(--paper)}
+.qbar i{display:block;height:100%;background:var(--acc)}
+.res{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--paper2);margin:10px 0}
+.resg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+@media (max-width:640px){.resg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rbox{border:2px solid var(--line);border-radius:10px;padding:8px;background:var(--paper);text-align:center}
+.rbox b{display:block;font-family:var(--fh);font-size:1.35rem}
+.rbox small{color:var(--muted);font-weight:700;font-size:.76rem}
+.grade{font-family:var(--fh);font-size:1.4rem;font-weight:700}
+.topics{display:grid;gap:4px;margin:8px 0;font-size:.9rem}
+.topics div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--hair);padding:2px 0}
+.cert{border:4px double var(--line);border-radius:14px;padding:22px;text-align:center;background:var(--paper);margin:12px 0}
+.cert h3{font-size:1.5rem}
+.cert .nm{font-family:var(--fh);font-size:1.6rem;border-bottom:2px solid var(--line);display:inline-block;padding:0 20px;margin:6px 0;max-width:100%;overflow-wrap:anywhere}
+.inp{border:2px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:var(--paper);color:var(--ink);min-height:40px;width:100%;max-width:320px}
+.field{display:grid;gap:4px;margin:8px 0}
+.field label{font-weight:700}
+/* game */
+.gm{border:2px solid var(--line);border-radius:16px;background:var(--paper2);padding:14px}
+.gm-top{display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:800}
+.gm-t{color:var(--stamp)}
+.gm-order{margin-top:10px;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:12px 14px;display:grid;gap:2px}
+.gm-order small{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.72rem}
+.gm-order b{font-family:var(--fm);font-weight:700;font-size:1.3rem}
+.gm-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media (max-width:640px){.gm-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gm-tool{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:12px 6px;font-weight:800;font-size:.9rem;color:var(--ink);text-align:center;cursor:pointer;min-height:52px}
+.gm-tool:active{transform:translate(2px,2px)}
+.lockbox{display:flex;gap:12px;align-items:flex-start;border:3px dashed var(--line);border-radius:16px;padding:14px;background:var(--paper2)}
+/* footer, toast, timer, dialog */
+.foot{margin-top:50px;border-top:2px solid var(--line);background:var(--paper);padding:16px 0 calc(16px + env(safe-area-inset-bottom));font-size:.88rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-weight:800;opacity:0;visibility:hidden;transition:.25s;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.timer{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(70px + env(safe-area-inset-bottom));z-index:50;background:var(--paper);border:2px solid var(--line);border-radius:14px;box-shadow:4px 4px 0 var(--shadow);padding:10px 12px;min-width:200px}
+.timer .big{font-family:var(--fm);font-size:1.8rem;font-weight:700;text-align:center}
+.timer .big.end{color:var(--bad)}
+.timer .row{margin:4px 0 0;justify-content:center}
+dialog.tdlg{border:2px solid var(--line);border-radius:16px;padding:0;max-width:min(900px,calc(100vw - 24px));width:100%;max-height:calc(100vh - 40px);background:var(--paper);color:var(--ink);box-shadow:6px 6px 0 var(--shadow)}
+dialog.tdlg::backdrop{background:rgba(10,8,30,.5)}
+.dh{position:sticky;top:0;background:var(--paper);border-bottom:2px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:10px;z-index:2}
+.dh h2{margin:0;font-size:1.2rem;flex:1}
+.db{padding:14px 16px 20px}
+.db h3{font-size:1.05rem;margin:18px 0 6px;padding-top:10px;border-top:2px dashed var(--hair)}
+.db h3:first-child{border-top:0;margin-top:0}
+.db table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0}
+.db th,.db td{border:1.5px solid var(--hair);padding:5px 7px;text-align:left;vertical-align:top}
+.db th{background:var(--paper2)}
+.db input[type=file]{max-width:100%}
+.tblw{overflow-x:auto}
+.ok-t{color:var(--ok);font-weight:800}.bad-t{color:var(--bad);font-weight:800}.warn-t{color:var(--warn);font-weight:800}
+#certPrint{display:none}
+@media print{
+  body *{visibility:hidden!important}
+  #certPrint,#certPrint *{visibility:visible!important}
+  #certPrint{display:block!important;position:absolute;inset:0;padding:40px;background:#fff;color:#000}
+  #certPrint .cert{border-color:#000;background:#fff;color:#000}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<meta name="author" content="Miroslav Lajgút">
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="topin" id="topin"></div>
+    <nav class="nav" id="nav" aria-label="Šanóny / Dossziék"></nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <section class="hero" id="hero"></section>
+  <section class="lvl" id="s1" style="--c:var(--sun)"></section>
+  <section class="lvl" id="s2" style="--c:var(--sky)"></section>
+  <section class="lvl" id="s3" style="--c:var(--mint)"></section>
+  <section class="lvl" id="s4" style="--c:var(--coral)"></section>
+  <section class="lvl" id="s5" style="--c:var(--lilac)"></section>
+  <section class="lvl" id="s6" style="--c:var(--peach)"></section>
+  <section class="lvl" id="s7" style="--c:var(--lime)"></section>
+</main>
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+<div class="timer" id="timer" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="tdlg" id="tdlg" aria-labelledby="tdlgT"></dialog>
+<div id="certPrint" aria-hidden="true"></div>
+<script>window.KB_STUDENT=true;</script>
+<script>
+'use strict';
+/* ================= core: jazyk, pomocníci, ikony, postavy, stav, XP, hodnotenie ================= */
+const LID='mobilne-os-iic-2026';
+const SKEY='mobos-iic-v1', LKEY='mobos-iic-lang', THKEY='mobos-iic-theme';
+const STUDENT=!!window.KB_STUDENT;
+let LI=0; // 0 = slovenčina, 1 = magyar (predvolená pre II.C)
+const tr=a=>Array.isArray(a)?(a[LI]??a[0]):(a??'');
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fill=(s,o)=>String(s).replace(/\{(\w+)\}/g,(m,k)=>o[k]??m);
+const loc=()=>LI?'hu-HU':'sk-SK';
+const fmt=(n,d=0)=>Number(n).toLocaleString(loc(),{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const INFRAME=(()=>{try{return window.self!==window.top}catch(e){return true}})();
+function hashStr(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function dshuffle(arr,seed){const a=arr.slice();let x=hashStr(String(seed))||1;for(let i=a.length-1;i>0;i--){x^=x<<13;x>>>=0;x^=x>>17;x^=x<<5;x>>>=0;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- všeobecné texty ---------- */
+const T={
+  title:['Mobilné operačné systémy – Android a iOS','Mobil operációs rendszerek – Android és iOS'],
+  brandS:['Informatika · II.C','Informatika · II.C'],
+  author:['Miroslav Lajgút - Informatika - II.C','Miroslav Lajgút - Informatika - II.C'],
+  teacher:['Pre učiteľa','Tanároknak'],
+  themeL:['Prepnúť svetlé/tmavé farby','Világos/sötét színek váltása'],
+  min:['min','perc'], bonus:['bonus','bónusz'], done:['Hotovo','Kész'],
+  check:['Skontrolovať','Ellenőrzés'], again:['Skúsiť znova','Újra'], next:['Ďalej','Tovább'],
+  correct:['Správne!','Helyes!'], wrong:['Ešte nie.','Még nem.'], timeUp:['Čas vypršal!','Lejárt az idő!'],
+  pause:['Pauza','Szünet'], resume:['Pokračovať','Folytatás'], plus1:['+1 min','+1 perc'], close:['Zavrieť','Bezárás'],
+  secDone:['Šanón „{n}“ je hotový!','Kész a dosszié: „{n}”!'], rankUp:['Nová hodnosť: {r}','Új rang: {r}'],
+  footR:['Postup sa ukladá len v tomto prehliadači. Stránka nič neposiela na internet.','A haladás csak ebben a böngészőben mentődik. Az oldal semmit nem küld az internetre.'],
+  plT:['Pracovný list – úloha {n}:','Feladatlap – {n}. feladat:'],
+  xpNote:['XP a body dostanete len za prvý pokus.','XP és pont csak az első próbálkozásért jár.'],
+  doneA:['splnené','teljesítve'], timerFor:['Časovač','Időzítő'],
+  ptsFirst:['Body za prvý pokus: ','Pontok az első próbálkozásért: '],
+  kindHyp:['Hypotéza','Hipotézis'],kindSort:['Triedenie','Válogatás'],kindPair:['Spájanie','Párosítás'],kindDec:['Rozhodovanie','Döntés'],
+  kindLight:['Semafor','Közlekedési lámpa'],kindMyth:['Pravda / mýtus','Igaz / tévhit'],kindTest:['Test','Teszt'],kindGame:['Hra na čas','Időre menő játék'],
+  kindRead:['Čítanie údajov','Adatok leolvasása'],kindReal:['Na vlastnom telefóne','A saját telefonon'],kindHome:['Doma','Otthon'],kindSim:['Simulácia','Szimuláció'],
+};
+const t=k=>tr(T[k]);
+const RANKS=[[0,['Nováčik','Újonc']],[.2,['Pomocník v poradni','Segítő a tanácsadáson']],[.45,['Mobilný poradca','Mobiltanácsadó']],[.7,['Strážca súkromia','Adatvédelmi őr']],[.9,['Mobilný expert','Mobilszakértő']]];
+
+/* šanóny: req = povinné aktivity (body sa rátajú do známky) */
+const SECS=[
+  {id:'s1',c:'sun',min:5,tab:['Dva svety','Két világ'],h:['Android a iOS: dva prístupy k mobilnému OS','Android és iOS: két megközelítés a mobil operációs rendszerhez'],req:['hyp','who2']},
+  {id:'s2',c:'sky',min:5,tab:['Aktualizácie','Frissítések'],h:['Verzie a aktualizácie: prečo na nich záleží','Verziók és frissítések: miért fontosak?'],req:['upd','upairs']},
+  {id:'s3',c:'mint',min:5,tab:['Aplikácie','Alkalmazások'],h:['Aplikácie a povolenia: kto smie čo v telefóne','Alkalmazások és engedélyek: ki mihez férhet hozzá a telefonon?'],req:['perm','inst']},
+  {id:'s4',c:'coral',min:7,tab:['Test','Teszt'],h:['Test a odovzdanie výsledku','Teszt és az eredmény leadása'],req:['test']},
+  {id:'s5',c:'lilac',min:3,reward:1,tab:['Mini hra','Minijáték'],h:['Mini hra: Mobilný triedič','Minijáték: Mobilválogató'],req:['game']},
+  {id:'s6',c:'peach',min:6,bonus:1,tab:['Môj telefón','Saját telefon'],h:['Kontrola vlastného telefónu','A saját telefon ellenőrzése'],req:['real']},
+  {id:'s7',c:'lime',min:4,bonus:1,tab:['Mýty','Tévhitek'],h:['Pravda, či mýtus o mobiloch?','Igaz vagy tévhit a mobilokról?'],req:['myths']},
+];
+const SEC=id=>SECS.find(s=>s.id===id);
+const GRADED=['s1','s2','s3'];
+
+/* ---------- ikony (vlastné SVG, currentColor) ---------- */
+const P={
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="2.6"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+  moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+  teach:'<path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/><path d="M21 8v6"/>',
+  sheet:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+  phone:'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  refresh:'<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/>',
+  shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.3 2.3 4.3-4.6"/>',
+  grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
+  pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  cam:'<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+  people:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.5 14.2c2.6-.3 4.6 1.3 5 4.3"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/>',
+  img:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',
+  torch:'<path d="M8 3h8v4l-2 3v11h-4V10L8 7z"/><path d="M12 13v2"/>',
+  download:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+  print:'<rect x="6" y="3.5" width="12" height="5"/><rect x="4" y="8.5" width="16" height="8" rx="2"/><rect x="7" y="13.5" width="10" height="7"/>',
+  game:'<rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7 10.5v3.5M5.25 12.25h3.5"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="14" r="1"/>',
+  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  play:'<path d="M7 4.5l12 7.5-12 7.5z"/>',
+  layers:'<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/>',
+};
+const ic=(n,cls="")=>`<svg class="${cls}" width="1.25em" height="1.25em" style="vertical-align:-.25em;flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
+const LOGO=`<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="3" width="17" height="31" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="2.5"/><rect x="18" y="8" width="17" height="29" rx="4" fill="var(--ink)" stroke="var(--line)" stroke-width="2.5"/><path d="M11 29h5" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round"/><rect x="21.5" y="13" width="4.5" height="4.5" rx="1" fill="var(--lime)"/><rect x="27.5" y="13" width="4.5" height="4.5" rx="1" fill="var(--sun)"/><rect x="21.5" y="19" width="4.5" height="4.5" rx="1" fill="var(--sky)"/><rect x="27.5" y="19" width="4.5" height="4.5" rx="1" fill="var(--coral)"/></svg>`;
+
+/* ---------- postavy (SVG avatary) ---------- */
+function avatar(o){
+  const {skin='#F2C6A0',hair='#4A2F1E',shirt='#62D2F3',style=0,glasses=0}=o;
+  const hairS=[
+    `<path d="M14 30c0-12 7-19 18-19s18 7 18 19c-3-6-8-9-14-9-7 0-14 3-22 9z" fill="${hair}"/>`,
+    `<path d="M13 33c-1-14 7-22 19-22s20 8 19 22l-3 14c0-10-1-17-4-21-5 3-14 4-24 2-3 4-4 11-4 19z" fill="${hair}"/>`,
+    `<path d="M15 27c1-9 8-15 17-15s16 6 17 15c-5-4-11-5-17-5s-12 1-17 5z" fill="${hair}"/><path d="M20 15l5-5 4 4 4-5 4 5 5-3 1 6" fill="${hair}"/>`,
+    `<path d="M13 31c0-13 8-20 19-20s19 7 19 20c-2-2-3-6-4-9-6 3-21 3-30 0-1 3-2 7-4 9z" fill="${hair}"/><circle cx="49" cy="26" r="6" fill="${hair}"/>`
+  ][style];
+  return `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+  <path d="M12 62c2-11 10-16 20-16s18 5 20 16" fill="${shirt}" stroke="var(--line)" stroke-width="2"/>
+  <ellipse cx="32" cy="31" rx="15" ry="16" fill="${skin}" stroke="var(--line)" stroke-width="2"/>${hairS}
+  <circle cx="26" cy="32" r="2" fill="#1E1B3A"/><circle cx="38" cy="32" r="2" fill="#1E1B3A"/>
+  ${glasses?'<circle cx="26" cy="32" r="5" fill="none" stroke="#1E1B3A" stroke-width="1.8"/><circle cx="38" cy="32" r="5" fill="none" stroke="#1E1B3A" stroke-width="1.8"/><path d="M31 32h2" stroke="#1E1B3A" stroke-width="1.8"/>':''}
+  <path d="M27 40q5 4 10 0" fill="none" stroke="#1E1B3A" stroke-width="2" stroke-linecap="round"/></svg>`;
+}
+const CAST=[
+  {id:'reka',name:'Réka',av:{hair:'#7A3B1D',shirt:'#C3E670',style:1},role:['vedie poradňu','a tanácsadás vezetője'],sec:'s1',
+   say:['„Pani Kovácsová si nevie vybrať nový telefón: vnučka jej radí iPhone, syn Android. V čom sa vlastne líšia – okrem loga?“','„Kovácsné nem tud új telefont választani: az unokája iPhone-t ajánl, a fia Androidot. Miben különböznek valójában – a logón kívül?”']},
+  {id:'david',name:'Dávid',av:{hair:'#1E1B3A',shirt:'#62D2F3',style:0,glasses:1},role:['rieši aktualizácie','a frissítésekkel foglalkozik'],sec:'s2',
+   say:['„Pán Szabó má telefón, ktorý už roky nedostal aktualizáciu. Vraj funguje, tak načo meniť? Mám mu povedať, či je to bezpečné.“','„Szabó úr telefonja évek óta nem kapott frissítést. Azt mondja, működik, minek cserélni? Meg kell mondanom neki, biztonságos-e.”']},
+  {id:'nora',name:'Nóra',av:{hair:'#D9A441',shirt:'#CDAEF7',style:3},role:['stráži súkromie','az adatvédelmet őrzi'],sec:'s3',
+   say:['„Pani Tóthová si nainštalovala baterku a tá chce jej kontakty a polohu. Prečo? Pomôžem jej rozhodnúť, čo povoliť.“','„Tóthné letöltött egy zseblámpa-alkalmazást, és az a névjegyeihez meg a helyadataihoz akar hozzáférni. Miért? Segítek neki eldönteni, mit engedélyezzen.”']},
+  {id:'bence',name:'Bence',av:{hair:'#5B3A29',shirt:'#FFB98F',style:2},role:['kontroluje svoj mobil','a saját mobilját ellenőrzi'],sec:'s6',
+   say:['„Kým pomáham iným, pozriem sa aj na svoj telefón. Mám vôbec poslednú verziu systému?“','„Amíg másoknak segítek, a saját telefonomat is megnézem. Egyáltalán a legújabb rendszerverzió van rajta?”']},
+];
+
+/* ---------- stav ---------- */
+const S0=()=>({v:1,xp:0,ans:{},pts:{},done:{},act:{t:0,per:{},doneAt:{}},test:{i:0,ans:[],first:null,fin:false,round:1},game:{best:null,runs:0},name:'',cls:'II.C',ranked:0});
+let S=S0();
+function load(){try{const r=JSON.parse(store.get(SKEY)||'null');if(r&&r.v===1)S=Object.assign(S0(),r)}catch(e){}}
+let saveT=0;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>store.set(SKEY,JSON.stringify(S)),120)}
+const st=k=>S.ans[k]||(S.ans[k]={});
+
+/* ---------- aktivity: register ---------- */
+const A={};
+function reg(key,def){A[key]=def}
+const MAXXP=()=>Object.keys(A).reduce((s,k)=>s+(A[k].max||0)*10,0);
+function award(k,got){
+  if(S.pts[k])return false;
+  const max=A[k].max||0;got=clamp(got,0,max);
+  S.pts[k]=[got,max];S.xp+=got*10;save();
+  if(got>0)toast(`+${got*10} XP`);
+  checkRank();return true;
+}
+function finish(k){
+  const s=st(k);if(s.done)return;s.done=1;save();
+  const sec=A[k].sec;const so=SEC(sec);
+  if(so&&so.req.every(r=>st(r).done)&&!S.done[sec]){
+    S.done[sec]=1;S.act.doneAt[sec]=S.act.t;save();
+    setTimeout(()=>toast(fill(t('secDone'),{n:tr(so.tab)})),900);
+    renderNav();
+  }
+}
+function rankIdx(){const f=MAXXP()?S.xp/MAXXP():0;let r=0;RANKS.forEach((x,i)=>{if(f>=x[0])r=i});return r}
+function checkRank(){const r=rankIdx();if(r>S.ranked){S.ranked=r;save();setTimeout(()=>toast(fill(t('rankUp'),{r:tr(RANKS[r][1])})),1800)}renderTop()}
+
+/* ---------- hodnotenie ---------- */
+const GRADES=[[90,['výborný (1)','jeles (1)']],[75,['chválitebný (2)','dicséretes (2)']],[50,['dobrý (3)','jó (3)']],[25,['dostatočný (4)','elégséges (4)']],[0,['nedostatočný (5)','elégtelen (5)']]];
+const gradeOf=p=>{for(const g of GRADES)if(p>=g[0])return g;return GRADES[4]};
+const gradeNum=p=>GRADES.indexOf(gradeOf(p))+1;
+const TFULL=15*60;
+function results(){
+  let got=0,max=0;
+  GRADED.forEach(id=>SEC(id).req.forEach(k=>{max+=A[k].max;if(S.pts[k])got+=S.pts[k][0]}));
+  const tasks=max?got/max:0;
+  const test=S.test.first==null?0:S.test.first/TQ.length;
+  const time=clamp(S.act.t/TFULL,0,1);
+  const total=Math.round((.4*test+.4*tasks+.2*time)*100);
+  return {tasksGot:got,tasksMax:max,tasks:Math.round(tasks*100),test:Math.round(test*100),testRaw:S.test.first,time:Math.round(time*100),total,grade:gradeNum(total)};
+}
+/* ================= UI: hlavička, navigácia, úvod, rámce šanónov, časovač, udalosti ================= */
+let toastT=0;
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
+
+let showTeacher=!STUDENT;
+function renderTop(){
+  const f=MAXXP()?S.xp/MAXXP():0;const r=RANKS[rankIdx()];
+  const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
+  $('#topin').innerHTML=`
+  <button class="logo" data-a="ui:logo" aria-label="${esc(t('title'))}">${LOGO}<span class="brand"><b>${esc(t('title'))}</b><small>${esc(t('brandS'))}</small></span></button>
+  <span class="sp"></span>
+  <span class="xp" title="XP"><span>${S.xp} XP</span><span class="xpbar"><i style="width:${Math.round(f*100)}%"></i></span><span class="rank">${esc(tr(r[1]))}</span></span>
+  <span class="lang" role="group" aria-label="Jazyk / Nyelv"><button data-a="ui:lang:1" aria-pressed="${LI===1}">HU</button><button data-a="ui:lang:0" aria-pressed="${LI===0}">SK</button></span>
+  ${showTeacher?`<button class="hbtn" data-a="ui:teacher">${ic('teach')}<span class="lbl">${esc(t('teacher'))}</span></button>`:''}
+  <button class="hbtn" data-a="ui:theme" aria-label="${esc(t('themeL'))}" title="${esc(t('themeL'))}">${ic(dark?'sun':'moon')}</button>`;
+}
+function renderNav(){
+  $('#nav').innerHTML=SECS.map((s,i)=>`<a href="#${s.id}" class="${S.done[s.id]?'ok':''} ${s.bonus?'bn':''}" style="--c:var(--${s.c})"><span class="n">${S.done[s.id]?ic('check'):i+1}</span>${esc(tr(s.tab))}</a>`).join('');
+}
+
+/* ---------- úvod ---------- */
+let openWho=null;
+const HERO={
+  kicker:['Misia · Informatika · II.C','Küldetés · Informatika · II.C'],
+  story:['Na Dni otvorených dverí otvára II.C <b>mobilnú poradňu</b> pre starých rodičov. Návštevníci prinesú svoje telefóny a otázky: aký telefón si kúpiť, prečo sa telefón neaktualizuje, čo povoliť aplikácii. Aby ste vedeli poradiť, musíte rozumieť dvom najrozšírenejším <b>mobilným operačným systémom</b> – <b>Androidu</b> a <b>iOS</b>. Kliknite na spolužiaka a vypočujte si, čo rieši.',
+         'A nyílt napon a II.C <b>mobiltanácsadást</b> tart a nagyszülőknek. A látogatók elhozzák a telefonjukat és a kérdéseiket: milyen telefont vegyenek, miért nem frissül a készülék, mit engedélyezzenek egy alkalmazásnak. Ahhoz, hogy tanácsot tudjatok adni, ismernetek kell a két legelterjedtebb <b>mobil operációs rendszert (mobilný operačný systém)</b> – az <b>Androidot</b> és az <b>iOS-t</b>. Kattintsatok egy osztálytársra, és hallgassátok meg, min dolgozik.'],
+  goalsH:['Ciele misie','A küldetés céljai'],
+  goals:[
+    [['Porovnám Android a iOS: kto ich vyvíja, na akých zariadeniach bežia a ako sú otvorené.','Összehasonlítom az Androidot és az iOS-t: ki fejleszti, milyen eszközökön fut, mennyire nyílt.'],'layers'],
+    [['Vysvetlím, prečo sú dôležité aktualizácie a bezpečnostné opravy, a zistím, či je telefón aktuálny.','Elmagyarázom, miért fontosak a frissítések és a biztonsági javítások, és megállapítom, naprakész-e egy telefon.'],'refresh'],
+    [['Rozhodnem, ktoré povolenia aplikácia naozaj potrebuje, a poznám bezpečné zdroje aplikácií.','Eldöntöm, mely engedélyekre van egy alkalmazásnak valóban szüksége, és ismerem az alkalmazások biztonságos forrásait.'],'shield'],
+    [['Poradím pri výbere telefónu podľa potrieb používateľa, nie podľa loga.','Tanácsot adok a telefonválasztásnál a felhasználó igényei szerint, nem a logó alapján.'],'phone'],
+  ],
+  planH:['Plán (25 min)','Terv (25 perc)'],
+  planNote:['Po teste sa odomkne mini hra. Bonusové šanóny sú pre rýchlych alebo na doma. Výsledok si stiahnete v šanóne 4 – ešte pred hrou.','A teszt után feloldódik a minijáték. A bónuszdossziék a gyorsaknak vagy otthonra valók. Az eredményt a 4. dossziéban töltitek le – még a játék előtt.'],
+  sheet:['<b>Majte pri sebe pracovný list.</b> Pri každom šanóne je žltý rámček „Pracovný list – úloha“ – tú istú úlohu nájdete na papieri a odpovede zapíšete tam.','<b>Legyen kéznél a feladatlap.</b> Minden dossziénál van egy sárga „Feladatlap – feladat” keret – ugyanezt a feladatot megtaláljátok a papíron, és oda írjátok a válaszokat.'],
+  act:['Aktívny čas','Aktív idő'],actN:['(počíta sa, len keď pracujete)','(csak akkor számít, ha dolgoztok)'],
+  go:['Prejsť na šanón','Ugrás a dossziéhoz'],
+  reward:['odmena','jutalom'],
+};
+function renderHero(){
+  const w=openWho&&CAST.find(c=>c.id===openWho);const wi=w?CAST.indexOf(w):0;
+  $('#hero').innerHTML=`<span class="kicker">${esc(tr(HERO.kicker))}</span>
+  <h1>${esc(t('title'))}</h1>
+  <div class="story"><p class="lead">${tr(HERO.story)}</p>
+   <div class="cast">${CAST.map(c=>`<button class="who" data-a="ui:who:${c.id}" aria-expanded="${openWho===c.id}">${avatar(c.av)}${esc(c.name)}<small>${esc(tr(c.role))}</small></button>`).join('')}</div>
+   ${w?`<div class="bubble" style="--bx:${12+wi*25}%"><b>${esc(w.name)}:</b> ${esc(tr(w.say))}<div class="row"><a class="btn small" href="#${w.sec}">${esc(tr(HERO.go))} ${SECS.findIndex(s=>s.id===w.sec)+1}</a></div></div>`:''}
+  </div>
+  <h2>${esc(tr(HERO.goalsH))}</h2>
+  <div class="goals">${HERO.goals.map(g=>`<div class="goal">${ic(g[1])}<span>${esc(tr(g[0]))}</span></div>`).join('')}</div>
+  <h2>${esc(tr(HERO.planH))}</h2>
+  <ol class="plan">${SECS.map((s,i)=>`<li class="${s.bonus?'bn':''}" style="--c:var(--${s.c})"><span class="n">${i+1}</span><span>${esc(tr(s.h))}${s.bonus?` <span class="bonus-tag">${esc(t('bonus'))}</span>`:s.reward?` <span class="bonus-tag">${esc(tr(HERO.reward))}</span>`:''}</span><span class="m">${s.min} ${esc(t('min'))}</span></li>`).join('')}</ol>
+  <p class="note">${esc(tr(HERO.planNote))}</p>
+  <p class="note">${ic('clock')} ${esc(tr(HERO.act))}: <b id="actVal">${mmss(S.act.t)}</b> ${esc(tr(HERO.actN))}</p>
+  <div class="pl">${ic('sheet')}<div>${tr(HERO.sheet)}</div></div>`;
+}
+
+/* ---------- rámce ---------- */
+function plBox(n,txt){return `<div class="pl">${ic('sheet')}<div><b>${esc(fill(t('plT'),{n}))}</b> ${tr(txt)}</div></div>`}
+function actBox(key,kind,title,inner){
+  const d=st(key).done;
+  return `<div class="act" id="a-${key}"><div class="ahead"><span class="kind">${esc(t(kind))}</span><h3>${esc(tr(title))}</h3>${d?`<span class="adone">${ic('check')}${esc(t('doneA'))}</span>`:''}</div>${inner}</div>`;
+}
+const SECR={};
+function renderSec(id){
+  const s=SEC(id),i=SECS.indexOf(s);const el=document.getElementById(id);if(!el||!SECR[id])return;
+  el.innerHTML=`<div class="tab"><span class="n">${i+1}</span><span class="tt">${esc(tr(s.tab))}</span></div>
+  <div class="folder">${S.done[id]?`<div class="stamp">${esc(t('done'))}</div>`:''}
+   <div class="fhead"><h2>${esc(tr(s.h))}</h2>${s.bonus?`<span class="bonus-tag">${esc(t('bonus'))}</span>`:''}
+    ${s.reward?`<span class="bonus-tag">${esc(tr(HERO.reward))}</span>`:''}<button class="clock" data-a="ui:timer:${id}" aria-label="${esc(t('timerFor'))}">${ic('clock')}${s.min} ${esc(t('min'))}</button></div>
+   ${SECR[id]()}
+  </div>`;
+}
+function renderAll(){renderTop();renderNav();renderHero();SECS.forEach(s=>renderSec(s.id));renderFoot();requestAnimationFrame(afterRender)}
+const AFTER=[];function afterRender(){AFTER.forEach(f=>{try{f()}catch(e){console.error(e)}})}
+function renderFoot(){$('#foot').innerHTML=`<b>${esc(t('author'))}</b> · ${esc(t('title'))} · ${LI?'2026. november':'november 2026'}<br>${esc(t('footR'))}`}
+
+function rerender(id){
+  const ae=document.activeElement;let sel=null;
+  if(ae&&ae.closest&&ae.closest('#'+id)){sel=ae.getAttribute('data-a')?`[data-a="${ae.getAttribute('data-a')}"]`:(ae.getAttribute('data-in')?`[data-in="${ae.getAttribute('data-in')}"]`:(ae.id?'#'+ae.id:null))}
+  renderSec(id);renderTop();renderNav();
+  if(sel){const n=$('#'+id+' '+sel)||$(sel);if(n){try{n.focus({preventScroll:true})}catch(e){}}}
+  requestAnimationFrame(afterRender);
+}
+
+/* ---------- časovač šanónu ---------- */
+const TM={left:0,run:false,id:null,h:0};
+function timerOpen(id){const s=SEC(id);TM.id=id;TM.left=s.min*60;TM.run=true;timerDraw();clearInterval(TM.h);TM.h=setInterval(()=>{if(TM.run&&TM.left>0){TM.left--;if(TM.left===0)toast(t('timeUp'));timerDraw()}},1000)}
+function timerDraw(){const el=$('#timer');if(!TM.id){el.hidden=true;return}el.hidden=false;const s=SEC(TM.id);
+  el.innerHTML=`<div class="note"><b>${esc(t('timerFor'))}:</b> ${esc(tr(s.tab))}</div><div class="big ${TM.left===0?'end':''}">${mmss(TM.left)}</div>
+  <div class="row"><button class="btn small ghost" data-a="ui:tpause">${esc(TM.run?t('pause'):t('resume'))}</button><button class="btn small ghost" data-a="ui:tplus">${esc(t('plus1'))}</button><button class="btn small ghost" data-a="ui:tclose">${esc(t('close'))}</button></div>`}
+
+/* ---------- delegovanie udalostí ---------- */
+let logoClicks=[];
+function onUi(verb,arg){
+  if(verb==='lang'){LI=+arg;store.set(LKEY,String(LI));document.documentElement.lang=LI?'hu':'sk';renderAll();if(TM.id)timerDraw();return}
+  if(verb==='theme'){const r=document.documentElement;const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=cur==='dark'?'light':'dark';store.set(THKEY,r.dataset.theme);renderTop();return}
+  if(verb==='who'){openWho=openWho===arg?null:arg;renderHero();return}
+  if(verb==='timer'){timerOpen(arg);return}
+  if(verb==='tpause'){TM.run=!TM.run;timerDraw();return}
+  if(verb==='tplus'){TM.left+=60;timerDraw();return}
+  if(verb==='tclose'){TM.id=null;clearInterval(TM.h);timerDraw();return}
+  if(verb==='teacher'){openTeacher();return}
+  if(verb==='logo'){const n=Date.now();logoClicks=logoClicks.filter(x=>n-x<2500);logoClicks.push(n);if(false){logoClicks=[];showTeacher=true;renderTop();openTeacher()}else{window.scrollTo({top:0,behavior:'smooth'})}return}
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.getAttribute('aria-disabled')==='true'){e.preventDefault();return}
+  const [key,verb,...rest]=b.getAttribute('data-a').split(':');const arg=rest.join(':');
+  if(key==='ui'){onUi(verb,arg);return}
+  if(key==='tp'){onTeacher(verb,arg,b);return}
+  if(A[key]&&A[key].on){A[key].on(verb,arg,b);save();rerender(A[key].sec);(A[key].also||[]).forEach(x=>{renderSec(x)});if(A[key].also)requestAnimationFrame(afterRender)}
+});
+document.addEventListener('input',e=>{
+  const el=e.target.closest('[data-in]');if(!el)return;
+  const [key,field]=el.getAttribute('data-in').split(':');
+  if(key==='me'){S[field]=el.value.slice(0,60);save();const c=$('#certName');if(c)c.textContent=S.name||'…';return}
+  st(key)[field]=el.value.slice(0,80);save();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#tdlg').open){$('#tdlg').close()}});
+
+/* ---------- aktívny čas ---------- */
+let lastInput=Date.now();
+['pointerdown','keydown','scroll','wheel','touchstart'].forEach(ev=>window.addEventListener(ev,()=>{lastInput=Date.now()},{passive:true}));
+function curSec(){const y=innerHeight*.4;let cur='hero';for(const s of SECS){const el=document.getElementById(s.id);if(el&&el.getBoundingClientRect().top<=y)cur=s.id}return cur}
+setInterval(()=>{
+  if(document.visibilityState!=='visible')return;
+  if(!document.hasFocus())return;
+  if(Date.now()-lastInput>60000)return;
+  S.act.t++;const c=curSec();S.act.per[c]=(S.act.per[c]||0)+1;
+  if(S.act.t%5===0)save();
+  const av=$('#actVal');if(av)av.textContent=mmss(S.act.t);
+},1000);
+
+/* ================= spoločné aktivity ================= */
+/* triedenie: každej položke priradiť kategóriu, potom Skontrolovať */
+function sortAct(key,sec,items){
+  reg(key,{sec,max:items.length,on(v,a){const s=st(key);s.p=s.p||{};
+    if(v==='pick'&&!s.checked){const [id,c]=a.split('|');s.p[id]=c}
+    if(v==='check'&&!s.checked&&items.every(x=>s.p[x.id])){s.checked=1;award(key,items.filter(x=>s.p[x.id]===x.ok).length);finish(key)}
+    if(v==='retry'){s.p={};s.checked=0}
+  }});
+}
+function sortRender(key,items,cats,okMin){
+  const k=st(key);k.p=k.p||{};const all=items.every(x=>k.p[x.id]);
+  const got=items.filter(x=>k.p[x.id]===x.ok).length;
+  return items.map((x,i)=>{const p=k.p[x.id];return `<div class="ticket"><div class="q">${i+1}. ${tr(x.n)}</div>
+    <div class="chips">${cats.map(o=>{let c='';if(k.checked&&p===o.id)c=p===x.ok?'good':'badc';if(k.checked&&p!==x.ok&&o.id===x.ok)c='good';
+      return `<button class="chip ${c}" data-a="${key}:pick:${x.id}|${o.id}" aria-pressed="${p===o.id}" ${k.checked?'aria-disabled="true"':''}>${esc(tr(o.n))}</button>`}).join('')}</div>
+    ${k.checked&&x.ex?`<div class="note" style="margin-top:6px">${esc(tr(x.ex))}</div>`:''}</div>`}).join('')+
+   `<div class="row">${k.checked?`<div class="fb ${got>=okMin?'ok':'info'}"><b>${got} / ${items.length}</b> ${tr(['správne.','helyes.'])} ${S.pts[key]?t('ptsFirst')+S.pts[key][0]+' / '+items.length:''}</div><button class="btn ghost small" data-a="${key}:retry">${esc(t('again'))}</button>`
+     :`<button class="btn" data-a="${key}:check" ${all?'':'aria-disabled="true"'}>${esc(t('check'))}</button>`}</div>`;
+}
+/* rozhodovanie: pri každej situácii jedna voľba (správna má index 0), okamžitá spätná väzba */
+function decAct(key,sec,list){
+  reg(key,{sec,max:list.length,on(v,a){const s=st(key);s.p=s.p||{};
+    if(v==='pick'){const [id,val]=a.split('|');if(s.p[id]==null){s.p[id]=+val;if(list.every(x=>s.p[x.id]!=null)){award(key,list.filter(x=>s.p[x.id]===0).length);finish(key)}}}
+  }});
+}
+/* spájanie dvojíc čiarami */
+function pairAct(key,sec,pairs){
+  reg(key,{sec,max:pairs.length,on(v,a){const s=st(key);s.l=s.l||{};
+    if(s.checked&&v!=='retry')return;
+    if(v==='L'){s.cur=s.cur===a?null:a}
+    if(v==='R'&&s.cur){for(const k in s.l)if(s.l[k]===a)delete s.l[k];s.l[s.cur]=a;s.cur=null}
+    if(v==='check'&&pairs.every(p=>s.l[p.id])){s.checked=1;award(key,pairs.filter(p=>s.l[p.id]===p.id).length);finish(key)}
+    if(v==='retry'){s.checked=0;s.l={};s.cur=null}
+  }});
+  AFTER.push(()=>drawLines(key,pairs));
+}
+function drawLines(key,pairs){
+  const box=$('#'+key+'Box');if(!box)return;const svg=$('#'+key+'Svg');const s=st(key);s.l=s.l||{};
+  const br=box.getBoundingClientRect();let h='';
+  for(const p of pairs){const c=s.l[p.id];if(!c)continue;const L=$(`[data-a="${key}:L:${p.id}"]`,box),R=$(`[data-a="${key}:R:${c}"]`,box);if(!L||!R)continue;
+    const a=L.getBoundingClientRect(),b=R.getBoundingClientRect();const cls=s.checked?(c===p.id?'good':'badc'):'';
+    h+=`<line class="${cls}" x1="${a.right-br.left}" y1="${a.top+a.height/2-br.top}" x2="${b.left-br.left}" y2="${b.top+b.height/2-br.top}"/>`}
+  svg.innerHTML=h;
+}
+window.addEventListener('resize',()=>requestAnimationFrame(afterRender));
+function pairRender(key,pairs,okMin){
+  const s=st(key);s.l=s.l||{};const all=pairs.every(p=>s.l[p.id]);
+  const rights=dshuffle(pairs.map(p=>p.id),key+'R');
+  return `<div class="pairs" id="${key}Box"><svg class="plines" id="${key}Svg" aria-hidden="true"></svg>
+    <div class="pcol">${pairs.map(p=>{let c=s.l[p.id]?'linked':'';if(s.checked)c=s.l[p.id]===p.id?'good':'badc';return `<button class="pitem ${c}" data-a="${key}:L:${p.id}" aria-pressed="${s.cur===p.id}" ${s.checked?'aria-disabled="true"':''}>${esc(tr(p.l))}</button>`}).join('')}</div>
+    <div class="pcol">${rights.map(id=>{const p=pairs.find(x=>x.id===id);const used=Object.values(s.l).includes(id);return `<button class="pitem ${used?'linked':''}" data-a="${key}:R:${id}" ${s.checked?'aria-disabled="true"':''}>${esc(tr(p.r))}</button>`}).join('')}</div>
+   </div>
+   <div class="row">${s.checked?`<div class="fb ${S.pts[key]&&S.pts[key][0]>=okMin?'ok':'info'}">${pairs.filter(p=>s.l[p.id]!==p.id).map(p=>`${esc(tr(p.l))} → <b>${esc(tr(p.r))}</b>`).join('<br>')||tr(['Všetko správne!','Minden helyes!'])} ${S.pts[key]?`<br><b>${t('ptsFirst')}${S.pts[key][0]} / ${pairs.length}</b>`:''}</div><button class="btn ghost small" data-a="${key}:retry">${esc(t('again'))}</button>`
+     :`<button class="btn" data-a="${key}:check" ${all?'':'aria-disabled="true"'}>${esc(t('check'))}</button>`}</div>`;
+}
+/* pravda / mýtus */
+function tfAct(key,sec,list){reg(key,{sec,max:list.length,on(v,a){const s=st(key);s.p=s.p||{};
+  if(v==='pick'){const [id,val]=a.split('|');if(s.p[id]==null){s.p[id]=+val;if(list.every(x=>s.p[x.id]!=null)){award(key,list.filter(x=>s.p[x.id]===x.tru).length);finish(key)}}}}})}
+function tfRender(key,list){const s=st(key);s.p=s.p||{};
+  return list.map((x,i)=>{const p=s.p[x.id];const c=p==null?'':(p===x.tru?'good':'badc');
+   return `<div class="tf ${c}"><div class="s">${i+1}. ${esc(tr(x.s))}</div><div class="chips">
+    <button class="chip ${p!=null&&x.tru===1?'good':''}" data-a="${key}:pick:${x.id}|1" aria-pressed="${p===1}" ${p!=null?'aria-disabled="true"':''}>${tr(['Pravda','Igaz'])}</button>
+    <button class="chip ${p!=null&&x.tru===0?'good':''}" data-a="${key}:pick:${x.id}|0" aria-pressed="${p===0}" ${p!=null?'aria-disabled="true"':''}>${tr(['Mýtus','Tévhit'])}</button></div>
+    ${p!=null?`<div class="ex"><b>${p===x.tru?esc(t('correct')):esc(t('wrong'))}</b> ${esc(tr(x.ex))}</div>`:''}</div>`}).join('')+(S.pts[key]?`<div class="fb ok">${t('ptsFirst')}<b>${S.pts[key][0]} / ${A[key].max}</b></div>`:'')}
+/* ================= Šanón 1: Dva svety ================= */
+const HYP=[
+  {id:'a',n:['približne 30 %','körülbelül 30%']},
+  {id:'b',n:['približne 50 %','körülbelül 50%']},
+  {id:'c',n:['približne 70 %','körülbelül 70%']},
+  {id:'d',n:['približne 90 %','körülbelül 90%']},
+];
+reg('hyp',{sec:'s1',max:1,also:['s2'],on(v,a){const s=st('hyp');if(v==='pick'&&!s.sealed){s.pick=a}if(v==='seal'&&s.pick&&!s.sealed){s.sealed=1;award('hyp',1);finish('hyp')}if(v==='open'&&s.sealed){s.open=1}}});
+const WCATS=[{id:'and',n:['Android','Android']},{id:'ios',n:['iOS','iOS']},{id:'both',n:['oba','mindkettő']}];
+const WITEMS=[
+  {id:'w1',ok:'and',n:['Vyvíja ho Google, telefóny s ním vyrábajú desiatky firiem.','A Google fejleszti, telefonokat vele több tucat cég gyárt.'],ex:['Samsung, Xiaomi, Motorola, Honor, Google Pixel… všetky používajú Android.','Samsung, Xiaomi, Motorola, Honor, Google Pixel… mind Androidot használnak.']},
+  {id:'w2',ok:'ios',n:['Beží len na telefónoch iPhone od firmy Apple.','Csak az Apple iPhone telefonjain fut.'],ex:['Apple vyrába hardvér aj softvér. Na iPadoch beží príbuzný systém iPadOS.','Az Apple gyártja a hardvert és a szoftvert is. Az iPadeken a rokon iPadOS fut.']},
+  {id:'w3',ok:'and',n:['Jeho jadrom je Linux.','A rendszermagja (jadro) a Linux.'],ex:['Spomínate si na minulú hodinu? Android je postavený na jadre Linux.','Emlékeztek az előző órára? Az Android a Linux rendszermagra épül.']},
+  {id:'w4',ok:'and',n:['Jeho základ je verejne dostupný ako open source (AOSP).','Az alapja nyílt forráskódúként (open source, AOSP) nyilvánosan elérhető.'],ex:['AOSP = Android Open Source Project. Služby Google (Play, Mapy, Gmail) však open source nie sú.','AOSP = Android Open Source Project. A Google-szolgáltatások (Play, Térkép, Gmail) viszont nem nyílt forráskódúak.']},
+  {id:'w5',ok:'ios',n:['Hlavný obchod s aplikáciami je App Store.','A fő alkalmazásbolt az App Store.'],ex:['Na Androide je hlavný obchod Google Play.','Androidon a fő bolt a Google Play.']},
+  {id:'w6',ok:'and',n:['Výrobca telefónu k nemu pridáva vlastnú nadstavbu (napr. One UI, HyperOS).','A telefon gyártója saját felületet (nadstavba) tesz rá (pl. One UI, HyperOS).'],ex:['One UI je nadstavba Samsungu, HyperOS nadstavba Xiaomi. Preto Android na rôznych telefónoch vyzerá inak.','A One UI a Samsung, a HyperOS a Xiaomi felülete. Ezért néz ki másképp az Android a különböző telefonokon.']},
+  {id:'w7',ok:'ios',n:['Nová verzia príde v ten istý deň na všetky podporované telefóny.','Az új verzió ugyanazon a napon megérkezik minden támogatott telefonra.'],ex:['iOS 27 vyšlo 14. 9. 2026 naraz pre iPhone 11 a novšie. Pri Androide rozhoduje o termíne každý výrobca.','Az iOS 27 2026. 9. 14-én egyszerre jelent meg az iPhone 11-re és az újabbakra. Androidon minden gyártó maga dönt az időpontról.']},
+  {id:'w8',ok:'both',n:['Pravidelne dostáva bezpečnostné aktualizácie.','Rendszeresen kap biztonsági frissítéseket.'],ex:['Oba systémy – kým je zariadenie podporované.','Mindkét rendszer – amíg az eszköz támogatott.']},
+  {id:'w9',ok:'both',n:['Aplikácia si musí vypýtať povolenie, napr. k fotoaparátu alebo polohe.','Az alkalmazásnak engedélyt kell kérnie, pl. a kamerához vagy a helyadatokhoz.'],ex:['Systém povolení majú oba – podrobne v šanóne 3.','Engedélyrendszere mindkettőnek van – részletesen a 3. dossziéban.']},
+  {id:'w10',ok:'both',n:['V Európskej únii sa naň dajú inštalovať aplikácie aj z iných obchodov ako z hlavného.','Az Európai Unióban más boltokból is lehet rá alkalmazást telepíteni, nem csak a fő boltból.'],ex:['Android to umožňoval vždy. iPhone v EÚ od iOS 17.4 (marec 2024) kvôli zákonu o digitálnych trhoch (DMA).','Az Android ezt mindig lehetővé tette. Az iPhone az EU-ban az iOS 17.4 óta (2024. március) a digitális piacokról szóló jogszabály (DMA) miatt.']},
+];
+sortAct('who2','s1',WITEMS);
+SECR.s1=()=>{
+  const h=st('hyp');
+  return `<p class="lead">${tr(['Pani Kovácsová sa pýta, v čom je rozdiel. Telefón je malý počítač – a ako každý počítač potrebuje <b>operačný systém</b>.','Kovácsné azt kérdezi, mi a különbség. A telefon egy kis számítógép – és mint minden számítógépnek, neki is <b>operációs rendszer</b> kell.'])}</p>
+  <div class="explain"><h4>${tr(['Čo robí mobilný operačný systém','Mit csinál a mobil operációs rendszer?'])}</h4>
+   <ul>
+    <li>${tr(['riadi hardvér: dotykový displej, batériu, fotoaparát, GPS, senzory, mobilnú sieť, Wi-Fi a Bluetooth,','vezérli a hardvert: az érintőképernyőt, az akkumulátort, a kamerát, a GPS-t, az érzékelőket (szenzory), a mobilhálózatot, a Wi-Fit és a Bluetootht,'])}</li>
+    <li>${tr(['spúšťa aplikácie a stará sa o to, aby jedna aplikácia nevidela do údajov inej,','futtatja az alkalmazásokat, és gondoskodik róla, hogy egyik alkalmazás ne lásson bele a másik adataiba,'])}</li>
+    <li>${tr(['šetrí batériu (uspáva aplikácie na pozadí) a chráni vaše údaje – zámkou obrazovky, šifrovaním a povoleniami.','kíméli az akkumulátort (altatja a háttérben futó alkalmazásokat), és védi az adataitokat – képernyőzárral, titkosítással (šifrovanie) és engedélyekkel.'])}</li>
+   </ul>
+   <div class="cards2">
+    <div class="mini and"><b>Android</b><br>${tr(['Vyvíja <b>Google</b>, prvý telefón 2008. Jadro <b>Linux</b>, základ <span class="term">open source (AOSP)</span>. Telefóny vyrábajú rôzne firmy a pridávajú <span class="term">nadstavbu</span> (One UI – Samsung, HyperOS – Xiaomi). Obchod: <b>Google Play</b>. Najnovšia verzia: <b>Android 17</b> (16. 6. 2026).',
+      'A <b>Google</b> fejleszti, az első telefon 2008-ban jelent meg. Rendszermag: <b>Linux</b>, az alap <span class="term">nyílt forráskódú (open source, AOSP)</span>. Telefonokat különböző cégek gyártanak, és saját <span class="term">felületet (nadstavba)</span> tesznek rá (One UI – Samsung, HyperOS – Xiaomi). Bolt: <b>Google Play</b>. Legújabb verzió: <b>Android 17</b> (2026. 6. 16.).'])}</div>
+    <div class="mini ios"><b>iOS</b><br>${tr(['Vyvíja <b>Apple</b>, prvý iPhone 2007. Beží <b>len na iPhonoch</b> – Apple robí hardvér aj softvér. Zdrojový kód je prevažne <span class="term">uzavretý (proprietárny)</span>. Obchod: <b>App Store</b>. Najnovšia verzia: <b>iOS 27</b> (14. 9. 2026) pre iPhone 11 a novšie.',
+      'Az <b>Apple</b> fejleszti, az első iPhone 2007-ben jelent meg. <b>Csak iPhone-on</b> fut – az Apple a hardvert és a szoftvert is készíti. A forráskód nagyrészt <span class="term">zárt (uzavretý, proprietárny)</span>. Bolt: <b>App Store</b>. Legújabb verzió: <b>iOS 27</b> (2026. 9. 14.) az iPhone 11-re és az újabbakra.'])}</div>
+   </div>
+   <p class="note">${tr(['Rozdiel v skratke: Android = <b>otvorenosť a výber</b> (veľa výrobcov, cien a nastavení), iOS = <b>jeden výrobca a jednotnosť</b> (rovnaký systém a aktualizácie pre všetky podporované iPhony). Iné mobilné systémy sú dnes okrajové, napr. HarmonyOS od Huawei.','Röviden a különbség: Android = <b>nyitottság és választék</b> (sok gyártó, ár és beállítás), iOS = <b>egy gyártó és egységesség</b> (ugyanaz a rendszer és frissítés minden támogatott iPhone-on). Más mobilrendszerek ma már csak kis szerepet játszanak, pl. a Huawei HarmonyOS-e.'])}</p>
+  </div>
+  ${actBox('hyp','kindHyp',['Tip do obálky','Tipp a borítékba'],`
+   <p>${tr(['Aký podiel mobilných telefónov na Slovensku používal v júni 2026 <b>Android</b> (podľa StatCounter)? Tipnite si a obálku zalepte – otvoríme ju v šanóne 2.','A szlovákiai mobiltelefonok mekkora része használt <b>Androidot</b> 2026 júniusában (a StatCounter szerint)? Tippeljetek, és zárjátok le a borítékot – a 2. dossziéban nyitjuk ki.'])}</p>
+   <div class="env ${h.sealed?'sealed':''}"><div class="chips">${HYP.map(o=>`<button class="chip" data-a="hyp:pick:${o.id}" aria-pressed="${h.pick===o.id}" ${h.sealed?'aria-disabled="true"':''}>${esc(tr(o.n))}</button>`).join('')}</div>
+   <div class="row">${h.sealed?`<b>${tr(['Obálka je zalepená.','A boríték lezárva.'])}</b>`:`<button class="btn" data-a="hyp:seal" ${h.pick?'':'aria-disabled="true"'}>${tr(['Zalepiť obálku','Boríték lezárása'])}</button>`}</div></div>`)}
+  ${actBox('who2','kindSort',['Android, iOS, alebo oba?','Android, iOS vagy mindkettő?'],`
+   <p>${tr(['Ku každému tvrdeniu ťuknite, na ktorý systém platí. Potom skontrolujte.','Minden állításnál koppintsatok arra, melyik rendszerre igaz. Utána ellenőrizzétek.'])} <span class="note">${esc(t('xpNote'))}</span></p>
+   ${sortRender('who2',WITEMS,WCATS,8)}`)}
+  ${plBox(1,['Doplňte porovnávaciu tabuľku Android × iOS (kto ho vyvíja, na akých zariadeniach beží, otvorenosť kódu, obchod s aplikáciami) a zapíšte svoj tip z obálky.','Töltsétek ki az Android × iOS összehasonlító táblázatot (ki fejleszti, milyen eszközökön fut, mennyire nyílt a kód, alkalmazásbolt), és írjátok le a borítékba zárt tippeteket.'])}`;
+};
+
+/* ================= Šanón 2: Aktualizácie ================= */
+const LIGHTS=[{id:'g',c:'var(--go)',n:['v poriadku','rendben']},{id:'o',c:'var(--mid)',n:['aktualizovať','frissíteni kell']},{id:'r',c:'var(--stop)',n:['bez podpory – riziko','nem támogatott – kockázat']}];
+const PHONES=[
+  {id:'p1',ok:'o',os:'iOS',name:['Telefón pani Kovácsovej','Kovácsné telefonja'],
+   rows:[[['Model','Modell'],'iPhone 13'],[['Verzia systému','Rendszerverzió'],'iOS 26.5'],[['Aktualizácia softvéru','Szoftverfrissítés'],['K dispozícii: iOS 27.1','Elérhető: iOS 27.1']]],
+   ex:['iPhone 13 je podporovaný, nová verzia čaká – stačí ju nainštalovať (najlepšie cez Wi-Fi a s nabitou batériou).','Az iPhone 13 támogatott, az új verzió már vár – csak telepíteni kell (lehetőleg Wi-Fin és feltöltött akkumulátorral).']},
+  {id:'p2',ok:'r',os:'Android',name:['Telefón pána Szabóa','Szabó úr telefonja'],
+   rows:[[['Verzia Androidu','Android-verzió'],'11'],[['Bezpečnostná oprava','Biztonsági javítás'],['1. januára 2023','2023. január 1.']],[['Aktualizácia systému','Rendszerfrissítés'],['Systém je aktuálny','A rendszer naprakész']]],
+   ex:['„Systém je aktuálny“ tu klame: výrobca už nič nové neposiela. Posledná oprava je takmer 4 roky stará – známe chyby ostali otvorené. Na bankovníctvo by ho už nemal používať.','A „naprakész” felirat itt félrevezető: a gyártó már nem küld semmit. Az utolsó javítás majdnem 4 éves – az ismert hibák nyitva maradtak. Banki ügyintézésre már nem kellene használnia.']},
+  {id:'p3',ok:'g',os:'Android',name:['Telefón Réky','Réka telefonja'],
+   rows:[[['Verzia Androidu','Android-verzió'],'17'],[['Bezpečnostná oprava','Biztonsági javítás'],['1. novembra 2026','2026. november 1.']],[['Aktualizácia systému','Rendszerfrissítés'],['Systém je aktuálny','A rendszer naprakész']]],
+   ex:['Najnovšia verzia aj oprava z tohto mesiaca – telefón je v poriadku.','Legújabb verzió és e havi javítás – a telefon rendben van.']},
+];
+reg('upd',{sec:'s2',max:PHONES.length,on(v,a){const s=st('upd');s.p=s.p||{};
+  if(v==='pick'){const [id,val]=a.split('|');if(s.p[id]==null){s.p[id]=val;if(PHONES.every(x=>s.p[x.id]!=null)){award('upd',PHONES.filter(x=>s.p[x.id]===x.ok).length);finish('upd')}}}}});
+const UPAIRS=[
+  {id:'q1',l:['Bezpečnostná oprava','Biztonsági javítás'],r:['opraví chyby, cez ktoré by útočník mohol telefón zneužiť','kijavítja azokat a hibákat, amelyeken keresztül egy támadó visszaélhetne a telefonnal']},
+  {id:'q2',l:['Nadstavba výrobcu','Gyártói felület (nadstavba)'],r:['vlastný vzhľad a funkcie výrobcu nad Androidom (One UI, HyperOS)','a gyártó saját megjelenése és funkciói az Android fölött (One UI, HyperOS)']},
+  {id:'q3',l:['Fragmentácia','Fragmentáció (fragmentácia)'],r:['v používaní je naraz veľa rôznych verzií systému','egyszerre sok különböző rendszerverzió van használatban']},
+  {id:'q4',l:['OTA aktualizácia','OTA-frissítés'],r:['stiahne a nainštaluje sa priamo v telefóne cez Wi-Fi alebo dáta','közvetlenül a telefonon töltődik le és települ, Wi-Fin vagy mobiladaton']},
+  {id:'q5',l:['Koniec podpory','A támogatás vége'],r:['zariadenie už nedostáva nové verzie ani opravy','az eszköz már nem kap új verziókat és javításokat']},
+  {id:'q6',l:['AOSP','AOSP'],r:['otvorený zdrojový kód Androidu, z ktorého vychádzajú výrobcovia','az Android nyílt forráskódja, amelyből a gyártók kiindulnak']},
+];
+pairAct('upairs','s2',UPAIRS);
+function barsHTML(list){return `<div class="bars">${list.map(b=>`<div class="bar"><span>${esc(tr(b[0]))}</span><span class="tr"><i style="width:${b[1]}%;background:${b[2]}"></i></span><span class="v">${fmt(b[1],1)} %</span></div>`).join('')}</div>`}
+SECR.s2=()=>{
+  const h=st('hyp');const s=st('upd');s.p=s.p||{};
+  return `<p class="lead">${tr(['Dávid rieši telefón, ktorý „funguje, tak načo ho aktualizovať“. Odpoveď: kvôli <b>bezpečnosti</b>.','Dávid egy olyan telefonnal foglalkozik, amely „működik, minek frissíteni”. A válasz: a <b>biztonság</b> miatt.'])}</p>
+  ${h.sealed?`<div class="env"><b>${tr(['Obálka zo šanónu 1','Boríték az 1. dossziéból'])}</b> – ${tr(['váš tip','a tippetek'])}: <b>${esc(tr((HYP.find(x=>x.id===h.pick)||{n:['–','–']}).n))}</b>
+    ${h.open?`<div class="fb ${h.pick==='c'?'ok':'info'}"><b>${tr(['Približne 70 %.','Körülbelül 70%.'])}</b> ${tr(['Podľa StatCounter mal v júni 2026 na Slovensku Android 71,3 % a iOS 28,7 % mobilných telefónov. Vo svete to bolo 69,1 % : 30,8 %.','A StatCounter szerint 2026 júniusában Szlovákiában a mobiltelefonok 71,3%-án Android, 28,7%-án iOS futott. Világszerte az arány 69,1% : 30,8% volt.'])}
+      ${barsHTML([[['SK Android','SK Android'],71.3,'var(--and)'],[['SK iOS','SK iOS'],28.7,'var(--ios)'],[['svet Android','világ Android'],69.1,'var(--and)'],[['svet iOS','világ iOS'],30.8,'var(--ios)']])}</div>`
+    :`<div class="row"><button class="btn small" data-a="hyp:open">${tr(['Otvoriť obálku','Boríték kinyitása'])}</button></div>`}</div>`:''}
+  <div class="explain"><h4>${tr(['Dva druhy aktualizácií','Kétféle frissítés'])}</h4>
+   <ul>
+    <li>${tr(['<span class="term">Nová verzia systému</span> (Android 16 → 17, iOS 26 → 27) prináša nové funkcie a vzhľad – raz ročne.','Az <span class="term">új rendszerverzió</span> (Android 16 → 17, iOS 26 → 27) új funkciókat és megjelenést hoz – évente egyszer.'])}</li>
+    <li>${tr(['<span class="term">Bezpečnostná oprava</span> zaplátá chyby, ktoré útočníci zneužívajú (napr. na ovládnutie telefónu cez podvodnú stránku). Pri Androide je v nastaveniach uvedený jej <b>dátum</b> – čím starší, tým horšie.','A <span class="term">biztonsági javítás (bezpečnostná oprava)</span> befoltozza azokat a hibákat, amelyeket a támadók kihasználnak (pl. egy csaló oldalon keresztül átveszik a telefon irányítását). Androidon a beállításokban a <b>dátuma</b> látható – minél régebbi, annál rosszabb.'])}</li>
+   </ul>
+   <h4>${tr(['Prečo je Android „roztrieštený“','Miért „töredezett” az Android?'])}</h4>
+   <p>${tr(['Google vydá verziu → výrobca ju prispôsobí svojej nadstavbe a svojim modelom → až potom príde do telefónu. Každý výrobca určuje, ako dlho svoje modely podporuje. Výsledok je <span class="term">fragmentácia</span>: v SR v auguste 2026 malo Android 16 len 38,5 % androidových telefónov, ďalšie mali verzie 15, 14, 13, 12 aj staršie. Pri iPhonoch malo v tom istom čase iOS 26 viac ako 80 % – Apple posiela aktualizáciu priamo a naraz.',
+     'A Google kiad egy verziót → a gyártó hozzáigazítja a saját felületéhez és modelljeihez → csak ezután érkezik meg a telefonra. Minden gyártó maga dönti el, meddig támogatja a modelljeit. Az eredmény a <span class="term">fragmentáció (fragmentácia)</span>: Szlovákiában 2026 augusztusában az androidos telefonoknak csak 38,5%-án futott Android 16, a többin 15-ös, 14-es, 13-as, 12-es vagy még régebbi verzió. Az iPhone-oknál ugyanekkor több mint 80%-on iOS 26 volt – az Apple közvetlenül és egyszerre küldi a frissítést.'])}</p>
+   ${barsHTML([[['Android 16','Android 16'],38.5,'var(--and)'],[['Android 15','Android 15'],14.7,'var(--and)'],[['Android 13','Android 13'],13.4,'var(--and)'],[['Android 14','Android 14'],12.8,'var(--and)'],[['Android 12','Android 12'],6.9,'var(--and)']])}
+   <p class="note">${tr(['StatCounter, Slovensko, august 2026 (pred vydaním iOS 27). Údaje sú z návštev webových stránok, nie z predaja telefónov.','StatCounter, Szlovákia, 2026. augusztus (az iOS 27 megjelenése előtt). Az adatok weboldal-látogatásokból származnak, nem telefoneladásokból.'])}</p>
+   <p>${tr(['<b>Pravidlo EÚ:</b> telefóny uvedené na trh od <b>20. 6. 2025</b> musia dostávať aktualizácie systému ešte najmenej <b>5 rokov po skončení predaja</b> daného modelu (nariadenie o ekodizajne). Pri kúpe sa preto oplatí pozrieť, dokedy výrobca sľubuje aktualizácie.','<b>Uniós szabály:</b> a <b>2025. 6. 20.</b> után forgalomba hozott telefonoknak az adott modell forgalmazásának befejezése után még legalább <b>5 évig</b> kell rendszerfrissítést kapniuk (környezettudatos tervezési, ún. ökodizájn-rendelet). Vásárláskor ezért érdemes megnézni, meddig ígér frissítést a gyártó.'])}</p>
+  </div>
+  ${actBox('upd','kindLight',['Semafor: je telefón aktuálny?','Közlekedési lámpa: naprakész a telefon?'],`
+   <p>${tr(['V poradni ste dostali tri telefóny (dnes je november 2026). Prečítajte údaje z obrazovky <b>Informácie o telefóne</b> a ku každému vyberte farbu semafora.','A tanácsadáson három telefont kaptatok (most 2026 novembere van). Olvassátok le az adatokat a <b>Telefon adatai</b> képernyőről, és mindegyikhez válasszatok lámpaszínt.'])} <span class="note">${esc(t('xpNote'))}</span></p>
+   <div class="phones">${PHONES.map(p=>{const pk=s.p[p.id];const c=pk==null?'':(pk===p.ok?'good':'badc');
+     return `<div class="phone ${c}"><div class="notch"></div><div class="ph">${ic('phone')} ${esc(tr(p.name))}<i>${p.os}</i></div>
+      <dl>${p.rows.map(r=>`<div><dt>${esc(tr(r[0]))}</dt><dd>${esc(tr(r[1]))}</dd></div>`).join('')}</dl>
+      <div class="lights">${LIGHTS.map(l=>{let cc='';if(pk!=null){if(l.id===p.ok)cc='good';else if(l.id===pk)cc='badc'}return `<button class="light ${cc}" data-a="upd:pick:${p.id}|${l.id}" aria-pressed="${pk===l.id}" ${pk!=null?'aria-disabled="true"':''}><i style="background:${l.c}"></i>${esc(tr(l.n))}</button>`}).join('')}</div>
+      ${pk!=null?`<div class="note" style="color:var(--ink)"><b>${pk===p.ok?esc(t('correct')):esc(t('wrong'))}</b> ${esc(tr(p.ex))}</div>`:''}</div>`}).join('')}</div>
+   ${S.pts.upd?`<div class="fb ok">${t('ptsFirst')}<b>${S.pts.upd[0]} / ${PHONES.length}</b></div>`:''}
+   <p class="note">${tr(['Obrazovky sú zjednodušené; presné názvy položiek sa líšia podľa výrobcu a verzie.','A képernyők egyszerűsítettek; a pontos menüpontnevek gyártónként és verziónként eltérnek.'])}</p>`)}
+  ${actBox('upairs','kindPair',['Pojem → vysvetlenie','Fogalom → magyarázat'],`
+   <p>${tr(['Ťuknite na pojem vľavo a potom na vysvetlenie vpravo – spojí ich čiara. Keď spojíte všetko, skontrolujte.','Koppintsatok egy fogalomra balra, majd a magyarázatra jobbra – vonal köti össze őket. Ha mindent összekötöttetek, ellenőrizzétek.'])}</p>
+   ${pairRender('upairs',UPAIRS,5)}`)}
+  ${plBox(2,['Pri každom z troch telefónov zapíšte verziu systému, farbu semafora a jednu vetu, čo poradíte majiteľovi. Vysvetlite vlastnými slovami, čo je fragmentácia.','Mindhárom telefonnál írjátok le a rendszerverziót, a lámpa színét és egy mondatot arról, mit tanácsoltok a tulajdonosnak. Magyarázzátok el a saját szavaitokkal, mi a fragmentáció.'])}`;
+};
+
+/* ================= Šanón 3: Aplikácie a povolenia ================= */
+const PERMS=[
+  {id:'r1',app:['Super Baterka','Szuper Zseblámpa'],ic:'torch',c:'var(--sun)',q:['chce prístup ku <b>kontaktom</b>','hozzá akar férni a <b>névjegyekhez</b>'],
+   o:[['Nepovoliť','Nem engedélyezem'],['Povoliť','Engedélyezem']],ex:['Baterka potrebuje len svetlo blesku. Kontakty nepotrebuje – takéto žiadosti sú varovný signál. Takú aplikáciu je lepšie odinštalovať.','A zseblámpának csak a vaku fénye kell. Névjegyekre nincs szüksége – az ilyen kérés figyelmeztető jel. Az ilyen alkalmazást jobb eltávolítani.']},
+  {id:'r2',app:['Mapy a navigácia','Térkép és navigáció'],ic:'pin',c:'var(--mint)',q:['chce prístup k <b>polohe</b>','hozzá akar férni a <b>helyadatokhoz</b>'],
+   o:[['Povoliť len pri používaní aplikácie','Csak az alkalmazás használata közben'],['Povoliť vždy, aj na pozadí','Mindig, a háttérben is'],['Nepovoliť','Nem engedélyezem']],ex:['Navigácia polohu potrebuje, ale len vtedy, keď ju používate. Poloha „vždy“ zbytočne prezradí, kde sa pohybujete, a míňa batériu.','A navigációnak kell a helyadat, de csak akkor, amikor használjátok. A „mindig” beállítás feleslegesen elárulja, merre jártok, és meríti az akkumulátort.']},
+  {id:'r3',app:['Počasie dnes','Mai időjárás'],ic:'sun',c:'var(--sky)',q:['chce prístup k <b>presnej polohe</b>','hozzá akar férni a <b>pontos helyadatokhoz</b>'],
+   o:[['Povoliť len približnú polohu pri používaní','Csak hozzávetőleges hely, használat közben'],['Povoliť presnú polohu vždy','Pontos hely, mindig'],['Povoliť presnú polohu pri používaní','Pontos hely, használat közben']],ex:['Na predpoveď stačí vedieť mesto – približná poloha. Oba systémy umožňujú vypnúť presnú polohu.','Az előrejelzéshez elég a város ismerete – a hozzávetőleges hely. Mindkét rendszerben kikapcsolható a pontos helymeghatározás.']},
+  {id:'r4',app:['Kvíz Mánia','Kvízmánia'],ic:'game',c:'var(--coral)',q:['chce prístup k <b>mikrofónu</b>','hozzá akar férni a <b>mikrofonhoz</b>'],
+   o:[['Nepovoliť','Nem engedélyezem'],['Povoliť','Engedélyezem']],ex:['Kvízová hra sa ovláda ťukaním, mikrofón nepotrebuje. Ak by funkcia (napr. hlasový chat) bez mikrofónu nefungovala, povolenie sa dá zapnúť neskôr.','A kvízjátékot koppintással kell kezelni, mikrofonra nincs szüksége. Ha egy funkció (pl. hangos csevegés) nélküle nem működne, az engedély később is bekapcsolható.']},
+  {id:'r5',app:['Fotoeditor','Fotószerkesztő'],ic:'img',c:'var(--lilac)',q:['chce prístup k <b>fotkám a videám</b>','hozzá akar férni a <b>fotókhoz és videókhoz</b>'],
+   o:[['Vybrať len niektoré fotky','Csak a kiválasztott fotók'],['Povoliť prístup ku všetkým fotkám','Hozzáférés az összes fotóhoz']],ex:['Upravujete jednu fotku – aplikácia nemusí vidieť celú galériu. Výber len niektorých fotiek majú Android aj iOS.','Egy fotót szerkesztetek – az alkalmazásnak nem kell látnia az egész galériát. Az Androidon és az iOS-en is lehet csak néhány fotót kiválasztani.']},
+  {id:'r6',app:['Rodinný chat','Családi csevegő'],ic:'bell',c:'var(--peach)',q:['chce posielať <b>upozornenia</b>','<b>értesítéseket</b> akar küldeni'],
+   o:[['Povoliť','Engedélyezem'],['Nepovoliť','Nem engedélyezem']],ex:['Pri chate chcete vedieť o nových správach – upozornenia dávajú zmysel. Pri hrách a e-shopoch ich naopak pokojne vypnite.','Csevegőnél tudni szeretnétek az új üzenetekről – az értesítéseknek van értelme. Játékoknál és webáruházaknál viszont nyugodtan kapcsoljátok ki.']},
+];
+decAct('perm','s3',PERMS);
+const ICATS=[{id:'ok',n:['bezpečnejšie','biztonságosabb']},{id:'bad',n:['rizikové','kockázatos']}];
+const IITEMS=[
+  {id:'i1',ok:'ok',n:['Aplikácia z Google Play alebo App Store od známeho vývojára, s mnohými hodnoteniami.','Alkalmazás a Google Playből vagy az App Store-ból, ismert fejlesztőtől, sok értékeléssel.'],ex:['Oficiálne obchody aplikácie kontrolujú. Stopercentná istota to nie je, ale riziko je oveľa menšie.','A hivatalos boltok ellenőrzik az alkalmazásokat. Ez nem százszázalékos biztonság, de a kockázat jóval kisebb.']},
+  {id:'i2',ok:'bad',n:['SMS: „Váš balík čaká. Nainštalujte si aplikáciu na sledovanie z tohto odkazu.“','SMS: „A csomagja várakozik. Telepítse a követőalkalmazást erről a linkről.”'],ex:['Typický podvod. Kuriéri nežiadajú inštalovať aplikácie z odkazu v SMS.','Tipikus csalás. A futárszolgálatok nem kérik, hogy SMS-ben kapott linkről telepítsetek alkalmazást.']},
+  {id:'i3',ok:'bad',n:['Súbor APK „Platená hra – plná verzia zadarmo“ z neznámej stránky.','APK-fájl „Fizetős játék – teljes verzió ingyen” egy ismeretlen oldalról.'],ex:['Pirátske verzie často obsahujú škodlivý softvér. Inštalácia z neznámych zdrojov obchádza kontrolu obchodu.','A kalózváltozatok gyakran kártevőt tartalmaznak. Az ismeretlen forrásból való telepítés megkerüli a bolt ellenőrzését.']},
+  {id:'i4',ok:'ok',n:['Aplikácia banky z oficiálneho obchodu cez odkaz na oficiálnej stránke banky.','A bank alkalmazása a hivatalos boltból, a bank hivatalos oldalán lévő linken keresztül.'],ex:['Správny postup – overte si aj názov vývojára v obchode.','Helyes eljárás – a boltban a fejlesztő nevét is ellenőrizzétek.']},
+  {id:'i5',ok:'bad',n:['Vyskakovacie okno na stránke: „Váš telefón je zavírený! Stiahnite si čistič.“','Felugró ablak egy oldalon: „A telefonja vírusos! Töltse le a tisztítót.”'],ex:['Strašiaca reklama. Webová stránka nevie skontrolovať váš telefón.','Ijesztgető reklám. Egy weboldal nem tudja átvizsgálni a telefonotokat.']},
+  {id:'i6',ok:'ok',n:['Aktualizácia systému v Nastaveniach telefónu.','Rendszerfrissítés a telefon Beállításaiban.'],ex:['Aktualizácie zo systémových nastavení prichádzajú priamo od výrobcu.','A rendszerbeállításokból érkező frissítések közvetlenül a gyártótól jönnek.']},
+  {id:'i7',ok:'bad',n:['Stránka vás vyzve: „Povoľte prehliadaču inštalovať neznáme aplikácie.“','Egy oldal arra kér: „Engedélyezze a böngészőnek ismeretlen alkalmazások telepítését.”'],ex:['Toto povolenie otvára dvere škodlivým aplikáciám. Ak ste ho niekedy zapli, vypnite ho.','Ez az engedély ajtót nyit a kártevőknek. Ha valaha bekapcsoltátok, kapcsoljátok ki.']},
+];
+sortAct('inst','s3',IITEMS);
+SECR.s3=()=>{
+  const s=st('perm');s.p=s.p||{};
+  return `<p class="lead">${tr(['Nóra pomáha pani Tóthovej. Aplikácia smie k fotoaparátu, polohe či kontaktom len vtedy, keď jej to <b>povolíte</b>.','Nóra Tóthnénak segít. Egy alkalmazás csak akkor férhet a kamerához, a helyadatokhoz vagy a névjegyekhez, ha <b>engedélyt</b> adtok neki.'])}</p>
+  <div class="explain"><h4>${tr(['Odkiaľ inštalovať','Honnan telepítsünk?'])}</h4>
+   <ul>
+    <li>${tr(['Najbezpečnejšie z oficiálnych obchodov: <b>Google Play</b> (Android) a <b>App Store</b> (iPhone). Aplikácie v nich prechádzajú kontrolou.','A legbiztonságosabb a hivatalos boltokból: <b>Google Play</b> (Android) és <b>App Store</b> (iPhone). Az ottani alkalmazásokat ellenőrzik.'])}</li>
+    <li>${tr(['Android dovolí inštalovať aj súbory <span class="term">APK</span> z <span class="term">neznámych zdrojov</span> – musíte to však výslovne povoliť. Práve takto sa najčastejšie šíri škodlivý softvér.','Az Android megengedi <span class="term">APK</span>-fájlok telepítését <span class="term">ismeretlen forrásból (z neznámych zdrojov)</span> is – ezt azonban kifejezetten engedélyezni kell. A kártevők leggyakrabban éppen így terjednek.'])}</li>
+    <li>${tr(['V EÚ môžu aj iPhony od iOS 17.4 inštalovať aplikácie z <span class="term">alternatívnych obchodov</span>. Tie však Apple nespravuje – zodpovednosť je viac na vás.','Az EU-ban az iOS 17.4 óta az iPhone-ok is telepíthetnek alkalmazást <span class="term">alternatív boltokból (alternatívne obchody)</span>. Ezeket azonban nem az Apple kezeli – a felelősség nagyobb része a tiétek.'])}</li>
+   </ul>
+   <h4>${tr(['Povolenia','Engedélyek'])}</h4>
+   <p>${tr(['Citlivé veci – <b>poloha, fotoaparát, mikrofón, kontakty, fotky, upozornenia</b> – sú chránené <span class="term">povoleniami</span>. Pri polohe môžete zvoliť „len pri používaní aplikácie“ alebo len <b>približnú polohu</b>, pri fotkách len vybrané fotky. Povolenia sa dajú kedykoľvek zmeniť v Nastaveniach; Android ich aplikáciám, ktoré dlho nepoužívate, aj sám odoberá.','Az érzékeny dolgokat – <b>helyadat, kamera, mikrofon, névjegyek, fotók, értesítések</b> – <span class="term">engedélyek (povolenia)</span> védik. A helyadatnál választhatjátok a „csak az alkalmazás használata közben” vagy a <b>hozzávetőleges hely</b> lehetőséget, a fotóknál csak a kiválasztott képeket. Az engedélyek bármikor módosíthatók a Beállításokban; az Android a régóta nem használt alkalmazásoktól magától is visszavonja őket.'])}</p>
+   <p class="note">${tr(['Zásada <b>najmenších oprávnení</b>: povoľte len to, čo aplikácia naozaj potrebuje na funkciu, ktorú používate.','A <b>legkisebb jogosultság</b> elve: csak azt engedélyezzétek, amire az alkalmazásnak a használt funkcióhoz valóban szüksége van.'])}</p>
+  </div>
+  ${actBox('perm','kindSim',['Žiadosti o povolenie','Engedélykérések'],`
+   <p>${tr(['V telefóne pani Tóthovej vyskočilo šesť žiadostí. Pri každej vyberte najrozumnejšiu odpoveď.','Tóthné telefonján hat engedélykérés jelent meg. Mindegyiknél válasszátok a legésszerűbb választ.'])} <span class="note">${esc(t('xpNote'))}</span></p>
+   ${PERMS.map(x=>{const p=s.p[x.id];const c=p==null?'':(p===0?'good':'badc');const order=dshuffle(x.o.map((_,j)=>j),'perm'+x.id);
+     return `<div class="perm ${c}" style="--c:${x.c}"><div class="pt"><span class="appic">${ic(x.ic)}</span><div><div class="pq">„${esc(tr(x.app))}“ ${tr(x.q)}</div></div></div>
+      <div class="pw">${tr(['Čo urobíte?','Mit tesztek?'])}</div>
+      <div class="chips">${order.map(j=>{let cc='';if(p!=null){if(j===0)cc='good';else if(j===p)cc='badc'}return `<button class="chip ${cc}" data-a="perm:pick:${x.id}|${j}" aria-pressed="${p===j}" ${p!=null?'aria-disabled="true"':''}>${esc(tr(x.o[j]))}</button>`}).join('')}</div>
+      ${p!=null?`<div class="ex"><b>${p===0?esc(t('correct')):esc(t('wrong'))}</b> ${esc(tr(x.ex))}</div>`:''}</div>`}).join('')}
+   ${S.pts.perm?`<div class="fb ok">${t('ptsFirst')}<b>${S.pts.perm[0]} / ${PERMS.length}</b></div>`:''}
+   <p class="note">${tr(['Okná sú zjednodušené – skutočné znenie sa líši podľa systému a verzie.','Az ablakok egyszerűsítettek – a valódi szöveg rendszerenként és verziónként eltér.'])}</p>`)}
+  ${actBox('inst','kindSort',['Bezpečnejšie, alebo rizikové?','Biztonságosabb vagy kockázatos?'],`
+   <p>${tr(['Návštevníci poradne ukazujú, odkiaľ chcú inštalovať. Zaraďte každú situáciu.','A tanácsadás látogatói megmutatják, honnan akarnak telepíteni. Soroljátok be az egyes helyzeteket.'])}</p>
+   ${sortRender('inst',IITEMS,ICATS,6)}`)}
+  ${plBox(3,['Pri štyroch žiadostiach o povolenie zapíšte, ako ste rozhodli, a krátky dôvod. Napíšte dva znaky, podľa ktorých spoznáte podvodnú výzvu na inštaláciu aplikácie.','Négy engedélykérésnél írjátok le, hogyan döntöttetek, és röviden miért. Írjatok két ismertetőjelet, amelyről felismeritek az alkalmazástelepítésre szólító csaló felhívást.'])}`;
+};
+/* ================= Šanón 4: test, výsledok, certifikát ================= */
+const TOPIC={two:['Android a iOS','Android és iOS'],upd:['Aktualizácie','Frissítések'],app:['Aplikácie a povolenia','Alkalmazások és engedélyek']};
+const TQ=[
+  {tp:'two',q:['Na akom jadre je postavený Android?','Milyen rendszermagra épül az Android?'],o:[['Linux','Linux'],['Windows NT','Windows NT'],['Na jadre od Apple','Az Apple rendszermagjára'],['Nemá žiadne jadro.','Nincs rendszermagja.']],ex:['Android používa jadro Linux; jeho základ (AOSP) je open source.','Az Android a Linux rendszermagot használja; az alapja (AOSP) nyílt forráskódú.']},
+  {tp:'two',q:['Ktoré tvrdenie o iOS platí?','Melyik állítás igaz az iOS-re?'],o:[['Beží len na iPhonoch – Apple vyrába hardvér aj softvér.','Csak iPhone-on fut – az Apple gyártja a hardvert és a szoftvert is.'],['Dá sa nainštalovať na telefóny Samsung.','Samsung telefonokra is telepíthető.'],['Vyvíja ho Google.','A Google fejleszti.'],['Jeho kód je celý verejný ako AOSP.','A teljes kódja nyilvános, mint az AOSP.']],ex:['iOS je uzavretý systém jedného výrobcu.','Az iOS egyetlen gyártó zárt rendszere.']},
+  {tp:'two',q:['Čo je One UI?','Mi a One UI?'],o:[['Nadstavba Samsungu nad Androidom.','A Samsung felülete az Android fölött.'],['Samostatný operačný systém od Apple.','Az Apple önálló operációs rendszere.'],['Obchod s aplikáciami.','Alkalmazásbolt.'],['Antivírusový program.','Vírusirtó program.']],ex:['Výrobcovia Androidu pridávajú vlastné nadstavby: Samsung One UI, Xiaomi HyperOS.','Az androidos gyártók saját felületet tesznek rá: Samsung – One UI, Xiaomi – HyperOS.']},
+  {tp:'upd',q:['Prečo inštalovať bezpečnostné opravy, aj keď telefón „funguje“?','Miért kell telepíteni a biztonsági javításokat, ha a telefon „működik”?'],o:[['Opravujú chyby, ktoré môžu zneužiť útočníci.','Kijavítják a támadók által kihasználható hibákat.'],['Zrýchlia nabíjanie batérie.','Gyorsabb lesz tőlük a töltés.'],['Bez nich sa nedá telefonovať.','Nélkülük nem lehet telefonálni.'],['Zväčšia úložisko telefónu.','Megnövelik a telefon tárhelyét.']],ex:['Neopravená chyba je otvorené okno – telefón môže fungovať a predsa byť zraniteľný.','A kijavítatlan hiba nyitott ablak – a telefon működhet, mégis sebezhető.']},
+  {tp:'upd',q:['Čo znamená fragmentácia Androidu?','Mit jelent az Android fragmentációja?'],o:[['V používaní je naraz veľa rôznych verzií systému.','Egyszerre sok különböző rendszerverzió van használatban.'],['Telefón sa pri páde rozbije na časti.','A telefon leejtve darabokra törik.'],['Aplikácie sú rozdelené do priečinkov.','Az alkalmazások mappákba vannak rendezve.'],['Pamäť je rozdelená na oddiely.','A memória partíciókra van osztva.']],ex:['O aktualizáciách rozhoduje každý výrobca, preto ľudia používajú veľa rôznych verzií.','A frissítésekről minden gyártó maga dönt, ezért sokféle verzió van használatban.']},
+  {tp:'upd',q:['Čo platí v EÚ pre telefóny uvedené na trh od 20. 6. 2025?','Mi érvényes az EU-ban a 2025. 6. 20. után forgalomba hozott telefonokra?'],o:[['Aktualizácie systému aspoň 5 rokov po skončení predaja modelu.','Rendszerfrissítés legalább 5 évig a modell forgalmazásának befejezése után.'],['Aktualizácie sú úplne dobrovoľné.','A frissítések teljesen önkéntesek.'],['Aktualizácie len 2 roky od kúpy.','Frissítés csak 2 évig a vásárlástól.'],['Aktualizovať sa smie len cez počítač.','Csak számítógépen keresztül szabad frissíteni.']],ex:['Vyplýva to z nariadenia EÚ o ekodizajne smartfónov a tabletov.','Ez az okostelefonokra és táblagépekre vonatkozó uniós ökodizájn-rendeletből következik.']},
+  {tp:'app',q:['Aplikácia baterka žiada prístup ku kontaktom. Čo je najrozumnejšie?','Egy zseblámpa-alkalmazás a névjegyekhez kér hozzáférést. Mi a legésszerűbb?'],o:[['Nepovoliť a zvážiť jej odinštalovanie.','Nem engedélyezni, és megfontolni az eltávolítását.'],['Povoliť, inak nebude svietiť.','Engedélyezni, különben nem világít.'],['Povoliť a zapnúť aj polohu.','Engedélyezni, és a helyadatot is bekapcsolni.'],['Reštartovať telefón a povoliť.','Újraindítani a telefont, és engedélyezni.']],ex:['Zásada najmenších oprávnení: baterka kontakty nepotrebuje.','A legkisebb jogosultság elve: a zseblámpának nincs szüksége a névjegyekre.']},
+  {tp:'app',q:['Ktorý zdroj aplikácií je najbezpečnejší?','Melyik alkalmazásforrás a legbiztonságosabb?'],o:[['Oficiálny obchod (Google Play, App Store).','A hivatalos bolt (Google Play, App Store).'],['Odkaz v SMS o balíku.','Csomagról szóló SMS-ben kapott link.'],['Súbor APK z neznámej stránky.','APK-fájl egy ismeretlen oldalról.'],['Vyskakovacie okno „Stiahnite si čistič“.','„Töltse le a tisztítót” felugró ablak.']],ex:['Oficiálne obchody aplikácie kontrolujú; ostatné tri sú typické cesty podvodov.','A hivatalos boltok ellenőrzik az alkalmazásokat; a másik három a csalások tipikus útja.']},
+];
+const gradeTxt=p=>tr(gradeOf(p)[1]);
+reg('test',{sec:'s4',max:0,also:['s5'],on(v,a){const s=S.test;
+  if(v==='pick'&&s.ans[s.i]==null){s.ans[s.i]=+a}
+  if(v==='next'&&s.ans[s.i]!=null){if(s.i<TQ.length-1)s.i++;else{s.fin=true;const c=TQ.filter((q,i)=>s.ans[i]===0).length;if(s.first==null){s.first=c;finish('test')}}}
+  if(v==='again'){s.i=0;s.ans=[];s.fin=false;s.round=(s.round||1)+1}
+  if(v==='dl'){downloadResult()}
+  if(v==='print'){printCert()}
+}});
+function resultObj(){
+  const r=results();
+  const o={lesson:LID,name:(S.name||'').trim(),cls:(S.cls||'').trim(),date:new Date().toISOString().slice(0,10),active:S.act.t,secs:SECS.filter(s=>S.done[s.id]).map(s=>s.id),
+    tasks:r.tasks,tasksPts:r.tasksGot+'/'+r.tasksMax,test:r.testRaw==null?null:r.testRaw,testMax:TQ.length,time:r.time,total:r.total,grade:r.grade,per:S.act.per,doneAt:S.act.doneAt};
+  o.code=signRes(o);return o;
+}
+function signRes(o){return hashStr([o.lesson,o.name,o.cls,o.active,o.secs.join(','),o.tasks,o.test,o.time,o.total,o.grade,'IIC#mobos'].join('|')).toString(36).toUpperCase()}
+const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ziak';
+function dlFile(name,text,type){
+  if(INFRAME){toast(tr(['V náhľade sa súbor stiahnuť nedá – otvorte žiacky súbor.','Az előnézetben nem lehet letölteni – nyissátok meg a diákfájlt.']));return}
+  const b=new Blob([text],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},500);
+}
+function downloadResult(){
+  if(!(S.name||'').trim()){toast(tr(['Najprv vyplňte meno.','Előbb írjátok be a nevet.']));return}
+  const o=resultObj();dlFile(`mobilne-os_${slug(o.cls)}_${slug(o.name)}.json`,JSON.stringify(o,null,1),'application/json');
+}
+function certHTML(){const r=results();return `<div class="cert"><div>${LOGO.replace('<svg','<svg width="56" height="56"')}</div><h3>${tr(['Osvedčenie','Oklevél'])}</h3>
+ <p>${tr(['Potvrdzujeme, že','Igazoljuk, hogy'])}</p><div class="nm" id="certName">${esc(S.name||'…')}</div>
+ <p>${tr(['radil(a) v mobilnej poradni a zvládol(a) misiu','tanácsot adott a mobiltanácsadáson, és teljesítette a küldetést:'])}<br><b>${esc(t('title'))}</b></p>
+ <p>${tr(['Výsledok','Eredmény'])}: <b>${r.total} %</b> · ${esc(gradeTxt(r.total))}</p><p class="note">${esc(t('author'))} · ${new Date().toLocaleDateString(loc())}</p></div>`}
+function printCert(){if(INFRAME){toast(tr(['V náhľade sa nedá tlačiť – certifikát si odfoťte.','Az előnézetben nem lehet nyomtatni – fényképezzétek le az oklevelet.']));return}$('#certPrint').innerHTML=certHTML();window.print()}
+SECR.s4=()=>{
+  const s=S.test;const q=TQ[s.i];const order=dshuffle([0,1,2,3],'q'+s.i);
+  let html=`<p class="lead">${tr(['Osem otázok, vždy jedna. Do známky sa počíta <b>prvý pokus</b>; potom môžete test precvičovať znova. Po teste sa odomkne mini hra.','Nyolc kérdés, egyszerre egy. Az érdemjegybe az <b>első próbálkozás</b> számít; utána újra gyakorolhatjátok. A teszt után feloldódik a minijáték.'])}</p>`;
+  let inner='';
+  if(!s.fin){const p=s.ans[s.i];
+    inner=`<div class="qcard"><div class="qmeta"><span>${tr(['Otázka','Kérdés'])} ${s.i+1} / ${TQ.length}</span><span>${esc(tr(TOPIC[q.tp]))}${s.first!=null?' · '+tr(['precvičovanie','gyakorlás']):''}</span></div><div class="qbar"><i style="width:${(s.i)/TQ.length*100}%"></i></div>
+     <h3>${esc(tr(q.q))}</h3><div class="opts">${order.map(oi=>{let c='';if(p!=null){if(oi===0)c='good';else if(oi===p)c='badc'}return `<button class="opt ${c}" data-a="test:pick:${oi}" aria-pressed="${p===oi}" ${p!=null?'aria-disabled="true"':''}>${esc(tr(q.o[oi]))}</button>`}).join('')}</div>
+     ${p!=null?`<div class="fb ${p===0?'ok':'no'}"><b>${p===0?esc(t('correct')):esc(t('wrong'))}</b> ${esc(tr(q.ex))}</div><div class="row"><button class="btn" data-a="test:next">${s.i<TQ.length-1?esc(t('next')):tr(['Vyhodnotiť','Kiértékelés'])}</button></div>`:''}</div>`;
+  }else{const c=TQ.filter((x,i)=>s.ans[i]===0).length;
+    const by={};TQ.forEach((x,i)=>{by[x.tp]=by[x.tp]||[0,0];by[x.tp][1]++;if(s.ans[i]===0)by[x.tp][0]++});
+    inner=`<div class="res"><h3>${tr(['Test: ','Teszt: '])}${c} / ${TQ.length}${s.round>1?' '+tr(['(precvičovanie)','(gyakorlás)']):''}</h3>
+     <p>${tr(['Do známky sa počíta prvý pokus: ','Az érdemjegybe az első próbálkozás számít: '])}<b>${s.first} / ${TQ.length}</b> → ${esc(gradeTxt(Math.round(s.first/TQ.length*100)))}</p>
+     <div class="topics">${Object.keys(by).map(k=>`<div><span>${esc(tr(TOPIC[k]))}</span><b>${by[k][0]} / ${by[k][1]}</b></div>`).join('')}</div>
+     <div class="row"><button class="btn ghost small" data-a="test:again">${tr(['Precvičiť znova','Újra gyakorlom'])}</button><a class="btn small" href="#s5">${ic('game')}${tr(['Mini hra je odomknutá','A minijáték feloldva'])}</a></div></div>`;
+  }
+  html+=actBox('test','kindTest',['Záverečný test','Záró teszt'],inner);
+  const r=results();
+  html+=`<div class="act" id="a-result"><div class="ahead"><span class="kind">${tr(['Výsledok','Eredmény'])}</span><h3>${tr(['Meno, výsledok a odovzdanie','Név, eredmény és leadás'])}</h3></div>
+   <div class="cards2"><div class="field"><label for="meName">${tr(['Meno a priezvisko','Név'])}</label><input class="inp" id="meName" data-in="me:name" value="${esc(S.name)}" autocomplete="name"></div>
+   <div class="field"><label for="meCls">${tr(['Trieda','Osztály'])}</label><input class="inp" id="meCls" data-in="me:cls" value="${esc(S.cls)}"></div></div>
+   <div class="resg"><div class="rbox"><b>${r.tasks} %</b><small>${tr(['úlohy (40 %)','feladatok (40%)'])}</small></div><div class="rbox"><b>${r.testRaw==null?'–':r.test+' %'}</b><small>${tr(['test (40 %)','teszt (40%)'])}</small></div><div class="rbox"><b>${mmss(S.act.t)}</b><small>${tr(['aktívny čas','aktív idő'])} · ${r.time} % (20 %)</small></div><div class="rbox"><b>${r.total} %</b><small>${tr(['spolu','összesen'])}</small></div></div>
+   <p class="grade">${tr(['Známka zo stránky: ','Érdemjegy az oldal alapján: '])}${esc(gradeTxt(r.total))}</p>
+   <p class="note">${tr(['Aktívny čas sa počíta, len keď je stránka otvorená a pracujete (klikanie, písanie, posúvanie). 15 minút = 100 %. Mini hra a bonusy sa do známky nepočítajú.','Az aktív idő csak akkor számít, ha az oldal nyitva van és dolgoztok (kattintás, írás, görgetés). 15 perc = 100%. A minijáték és a bónuszok nem számítanak bele a jegybe.'])} ${r.testRaw==null?tr(['Test ešte nie je dokončený.','A teszt még nincs befejezve.']):''}</p>
+   <div class="row"><button class="btn" data-a="test:dl">${ic('download')}${tr(['Stiahnuť výsledok (.json)','Eredmény letöltése (.json)'])}</button></div>
+   <p class="note">${tr(['Výsledok si stiahnite <b>ešte pred mini hrou</b> a odovzdajte podľa pokynov učiteľa (napr. úloha v EduPage). Stránka nič neposiela na internet.','Az eredményt <b>még a minijáték előtt</b> töltsétek le, és a tanár útmutatása szerint adjátok le (pl. EduPage-feladatként). Az oldal semmit nem küld az internetre.'])}${INFRAME?' '+tr(['V tomto náhľade sa sťahovanie nedá – slúži na to žiacky súbor.','Ebben az előnézetben nem lehet letölteni – erre a diákfájl szolgál.']):''}</p>
+   ${certHTML()}
+   <div class="row"><button class="btn ghost" data-a="test:print">${ic('print')}${tr(['Vytlačiť osvedčenie','Oklevél nyomtatása'])}</button>${INFRAME?`<span class="note">${tr(['Tip: osvedčenie si odfoťte.','Tipp: fényképezzétek le az oklevelet.'])}</span>`:''}</div></div>
+   <div class="act"><div class="ahead"><span class="kind">${esc(t('kindHome'))}</span><h3>${tr(['Domáca úloha','Házi feladat'])}</h3></div>
+   <p>${tr(['Pomôžte doma jednému členovi rodiny: zistite verziu systému v jeho telefóne a či sú k dispozícii aktualizácie. Pozrite sa, ktoré aplikácie majú prístup k polohe, a spolu odoberte aspoň jedno zbytočné povolenie. Zapíšte, čo ste zistili (bez osobných údajov).','Segítsetek otthon egy családtagnak: derítsétek ki, milyen rendszerverzió van a telefonján, és van-e elérhető frissítés. Nézzétek meg, mely alkalmazások férnek hozzá a helyadatokhoz, és közösen vonjatok vissza legalább egy felesleges engedélyt. Írjátok le, mit derítettetek ki (személyes adatok nélkül).'])}</p></div>`;
+  return html;
+};
+
+/* ================= Šanón 5: Mini hra – Mobilný triedič ================= */
+const GCATS=[{id:'m',n:['Výrobca telefónov','Telefongyártó']},{id:'o',n:['Operačný systém','Operációs rendszer']},{id:'s',n:['Obchod s aplikáciami','Alkalmazásbolt']},{id:'p',n:['Povolenie','Engedély']}];
+const GITEMS=[['Samsung','m'],['Xiaomi','m'],['Motorola','m'],['Honor','m'],['OnePlus','m'],['Oppo','m'],['Huawei','m'],
+  ['Android','o'],['iOS','o'],['iPadOS','o'],['HarmonyOS','o'],['Android 17','o'],['iOS 27','o'],
+  ['Google Play','s'],['App Store','s'],['Galaxy Store','s'],['AppGallery','s'],
+  [['Poloha','Helyadatok'],'p'],[['Fotoaparát','Kamera'],'p'],[['Mikrofón','Mikrofon'],'p'],[['Kontakty','Névjegyek'],'p'],[['Upozornenia','Értesítések'],'p'],[['Fotky a videá','Fotók és videók'],'p']];
+const GAMESEC=45;
+const GM={run:false,end:0,score:0,streak:0,miss:0,cur:-1,last:-1,iv:0,fb:null,res:null};
+function gmNext(){let i;do{i=Math.random()*GITEMS.length|0}while(i===GM.last&&GITEMS.length>1);GM.last=i;GM.cur=i}
+reg('game',{sec:'s5',max:5,on(v,a){
+  if(v==='start'){if(S.test.first==null)return;Object.assign(GM,{run:true,end:Date.now()+GAMESEC*1000,score:0,streak:0,miss:0,fb:null,res:null});gmNext();clearInterval(GM.iv);GM.iv=setInterval(gmTick,200)}
+  if(v==='pick'&&GM.run){if(a===GITEMS[GM.cur][1]){GM.score++;GM.streak++;GM.fb='ok';gmNext()}else{GM.miss++;GM.streak=0;GM.fb='no'}}
+}});
+function gmTick(){if(!GM.run)return;const left=GM.end-Date.now();if(left<=0){gmFinish();return}const el=$('#gmT');if(el)el.textContent=Math.ceil(left/1000)+' s'}
+function gmFinish(){
+  clearInterval(GM.iv);GM.run=false;GM.res={score:GM.score,miss:GM.miss};
+  S.game.runs=(S.game.runs||0)+1;S.game.best=Math.max(S.game.best??0,GM.score);save();
+  award('game',Math.min(5,Math.floor(GM.score/3)));finish('game');rerender('s5');
+  const b=$('#s5 [data-a="game:start"]');if(b)try{b.focus({preventScroll:true})}catch(e){}
+}
+SECR.s5=()=>{
+  const intro=`<p class="lead">${tr(['Odmena za test: hra na čas, ktorá precvičí pojmy z hodiny. Hrať ju môžete aj doma.','Jutalom a tesztért: időre menő játék, amely gyakoroltatja az óra fogalmait. Otthon is játszhatjátok.'])}</p>`;
+  if(S.test.first==null) return intro+`<div class="act"><div class="lockbox">${ic('lock')}<div><b>${tr(['Mini hra je zamknutá.','A minijáték zárolva van.'])}</b><br>${tr(['Odomkne sa po dokončení testu v šanóne 4.','A 4. dosszié tesztjének befejezése után oldódik fel.'])} <a href="#s4">${tr(['Ísť na test','Irány a teszt'])}</a></div></div></div>`;
+  let st2;
+  if(GM.run){const it=GITEMS[GM.cur];
+    st2=`<div class="gm-top"><span class="gm-t">${ic('clock')} <span id="gmT">${Math.ceil(Math.max(0,GM.end-Date.now())/1000)} s</span></span><span>${tr(['Body','Pontok'])}: <b>${GM.score}</b></span><span>${tr(['Séria','Sorozat'])}: <b>${GM.streak}</b></span></div>
+     <div class="gm-order"><small>${tr(['Čo je to?','Mi ez?'])}</small><b>${esc(tr(it[0]))}</b></div>
+     <div class="gm-tools" role="group">${GCATS.map(c=>`<button class="gm-tool" data-a="game:pick:${c.id}">${esc(tr(c.n))}</button>`).join('')}</div>
+     <p class="note" role="status">${GM.fb==='ok'?tr(['Správne!','Helyes!']):GM.fb==='no'?tr(['Vedľa – skúste inú kategóriu.','Mellé – próbáljatok másik kategóriát.']):'&nbsp;'}</p>`;
+  }else{
+    st2=`${GM.res?`<h3>${tr(['Koniec! Body: ','Vége! Pontok: '])}${GM.res.score}</h3><p>${GM.res.score>=15?tr(['Mobilný expert!','Igazi mobilszakértő!']):GM.res.score>=9?tr(['Výborne, ste rýchli!','Nagyszerű, gyorsak vagytok!']):tr(['Dobrý začiatok – skúste to ešte raz.','Jó kezdet – próbáljátok újra.'])} ${tr(['Chyby','Hibák'])}: ${GM.res.miss}.</p>`
+      :`<h3>${tr(['Mobilný triedič','Mobilválogató'])}</h3><p>${tr(['Za 45 sekúnd zaraďte čo najviac názvov: je to výrobca telefónov, operačný systém, obchod s aplikáciami, alebo povolenie? Za chybu sa body neodpočítavajú.','45 másodperc alatt soroljatok be minél több nevet: telefongyártó, operációs rendszer, alkalmazásbolt vagy engedély? A hibáért nem jár pontlevonás.'])}</p>`}
+     ${S.game.best!=null?`<p class="note">${tr(['Najlepší výsledok: ','Legjobb eredmény: '])}<b>${S.game.best}</b> · ${tr(['odohrané hry: ','lejátszott játékok: '])}${S.game.runs}</p>`:''}
+     <div class="row"><button class="btn" data-a="game:start">${ic('play')}${GM.res||S.game.runs?tr(['Hrať znova','Újra']):tr(['Štart','Start'])}</button></div>
+     <p class="note">${tr(['XP sa počíta len z prvej hry (max. 50 XP). Do známky sa hra nepočíta.','XP csak az első játékért jár (legfeljebb 50 XP). A játék nem számít bele a jegybe.'])}</p>`;
+  }
+  return intro+actBox('game','kindGame',['Mobilný triedič','Mobilválogató'],`<div class="gm">${st2}</div>`);
+};
+
+/* ================= Bonus 6: Kontrola vlastného telefónu ================= */
+const REAL=[
+  {id:'c1',n:['Zistil(a) som verziu systému.','Megnéztem a rendszerverziót.'],w:['Android: Nastavenia › Informácie o telefóne · iPhone: Nastavenia › Všeobecné › Informácie','Android: Beállítások › A telefonról · iPhone: Beállítások › Általános › Névjegy']},
+  {id:'c2',n:['Skontroloval(a) som, či čaká aktualizácia.','Ellenőriztem, vár-e frissítés.'],w:['Android: Nastavenia › Systém › Aktualizácia softvéru · iPhone: Nastavenia › Všeobecné › Aktualizácia softvéru','Android: Beállítások › Rendszer › Szoftverfrissítés · iPhone: Beállítások › Általános › Szoftverfrissítés']},
+  {id:'c3',n:['Pri Androide som našiel(a) dátum bezpečnostnej opravy.','Androidon megtaláltam a biztonsági javítás dátumát.'],w:['býva v Informáciách o telefóne pri verzii Androidu; iPhone tento riadok nemá','általában a telefon adatai között, az Android-verzió mellett; iPhone-on nincs ilyen sor']},
+  {id:'c4',n:['Pozrel(a) som, ktoré aplikácie majú prístup k polohe.','Megnéztem, mely alkalmazások férnek hozzá a helyadatokhoz.'],w:['Android: Nastavenia › Poloha › Povolenia aplikácií · iPhone: Nastavenia › Súkromie a bezpečnosť › Polohové služby','Android: Beállítások › Helyadatok › Alkalmazásengedélyek · iPhone: Beállítások › Adatvédelem és biztonság › Helymeghatározás']},
+  {id:'c5',n:['Odobral(a) som aspoň jedno zbytočné povolenie.','Visszavontam legalább egy felesleges engedélyt.'],w:['napr. mikrofón hre alebo poloha aplikácii, ktorú nepoužívate','pl. a mikrofont egy játéktól vagy a helyadatot egy nem használt alkalmazástól']},
+  {id:'c6',n:['Mám zapnutý zámok obrazovky (PIN, odtlačok prsta alebo tvár).','Be van kapcsolva a képernyőzár (PIN, ujjlenyomat vagy arc).'],w:['bez zámky má k vašim údajom prístup ktokoľvek, kto telefón nájde','zár nélkül bárki hozzáfér az adataitokhoz, aki megtalálja a telefont']},
+];
+reg('real',{sec:'s6',max:REAL.length,on(v,a){const s=st('real');s.c=s.c||{};
+  if(v==='tog'&&!s.saved){s.c[a]=!s.c[a]}
+  if(v==='save'&&!s.saved){s.saved=1;award('real',REAL.filter(x=>s.c[x.id]).length);finish('real')}
+  if(v==='reset'){s.c={};s.saved=0}
+}});
+SECR.s6=()=>{const s=st('real');s.c=s.c||{};
+  return `<p class="lead">${tr(['Bence si kontroluje vlastný telefón. Ak máte pri sebe mobil a učiteľ to dovolí, urobte to s ním – alebo doma.','Bence a saját telefonját ellenőrzi. Ha nálatok van a mobil, és a tanár megengedi, csináljátok vele együtt – vagy otthon.'])}</p>
+  ${actBox('real','kindReal',['Šesť krokov kontroly','Az ellenőrzés hat lépése'],`
+   <p class="note">${tr(['Cesty v menu sú orientačné – presné názvy sa líšia podľa výrobcu, verzie a jazyka. Ak položku nenájdete, použite vyhľadávanie v Nastaveniach.','A menüutak tájékoztató jellegűek – a pontos nevek gyártótól, verziótól és nyelvtől függően eltérnek. Ha nem találjátok, használjátok a Beállítások keresőjét.'])}</p>
+   ${REAL.map(x=>`<button class="chk" role="checkbox" data-a="real:tog:${x.id}" aria-checked="${!!s.c[x.id]}" ${s.saved?'aria-disabled="true"':''}><span class="box">${s.c[x.id]?ic('check'):''}</span><span class="nm">${esc(tr(x.n))}<small>${esc(tr(x.w))}</small></span></button>`).join('')}
+   <div class="row">${s.saved?`<div class="fb ok"><b>${tr(['Uložené.','Elmentve.'])}</b> ${REAL.filter(x=>s.c[x.id]).length} / ${REAL.length}</div><button class="btn ghost small" data-a="real:reset">${esc(t('again'))}</button>`:`<button class="btn" data-a="real:save">${tr(['Hotovo – uložiť','Kész – mentés'])}</button>`}</div>`)}`;
+};
+
+/* ================= Bonus 7: Pravda, či mýtus ================= */
+const MYTHS=[
+  {id:'m1',tru:0,s:['iPhone netreba aktualizovať, lebo naň neexistuje žiadny škodlivý softvér.','Az iPhone-t nem kell frissíteni, mert nincs rá semmilyen kártevő.'],ex:['Mýtus. Aj v iOS sa nachádzajú chyby, ktoré útočníci zneužívajú, a Apple ich pravidelne opravuje.','Tévhit. Az iOS-ben is vannak hibák, amelyeket a támadók kihasználnak, és az Apple rendszeresen javítja őket.']},
+  {id:'m2',tru:1,s:['Telefón môže fungovať bez problémov, a predsa byť nebezpečný.','Egy telefon hibátlanul működhet, mégis veszélyes lehet.'],ex:['Pravda. Ak už nedostáva bezpečnostné opravy, známe chyby v ňom ostávajú otvorené.','Igaz. Ha már nem kap biztonsági javításokat, az ismert hibák nyitva maradnak benne.']},
+  {id:'m3',tru:0,s:['Keď aplikácie stále zatváram v prehľade spustených aplikácií, vždy ušetrím batériu.','Ha folyton bezárom az alkalmazásokat a futó alkalmazások listájában, mindig akkumulátort spórolok.'],ex:['Mýtus. Systém aplikácie na pozadí sám uspáva; ich opätovné spúšťanie môže spotrebovať viac energie.','Tévhit. A rendszer magától altatja a háttérben lévő alkalmazásokat; az újraindításuk akár több energiát is fogyaszthat.']},
+  {id:'m4',tru:1,s:['Väčšina populárnych aplikácií existuje pre Android aj pre iOS.','A legtöbb népszerű alkalmazás Androidra és iOS-re is létezik.'],ex:['Pravda. Pri výbere telefónu preto rozhodujú skôr cena, podpora aktualizácií a zvyk.','Igaz. Telefonválasztásnál ezért inkább az ár, a frissítési támogatás és a megszokás dönt.']},
+  {id:'m5',tru:0,s:['Režim inkognito v prehliadači skryje moju polohu pred všetkými aplikáciami a webmi.','A böngésző inkognitómódja minden alkalmazás és weboldal elől elrejti a helyzetemet.'],ex:['Mýtus. Inkognito len neukladá históriu v tomto zariadení. Polohu ovládajú povolenia.','Tévhit. Az inkognitómód csak nem menti az előzményeket az adott eszközön. A helyadatokat az engedélyek szabályozzák.']},
+  {id:'m6',tru:1,s:['Povolenie, ktoré som aplikácii dal, môžem neskôr odobrať.','Egy alkalmazásnak adott engedélyt később visszavonhatok.'],ex:['Pravda. V Nastaveniach pri aplikácii alebo v prehľade povolení / súkromia.','Igaz. A Beállításokban az alkalmazásnál vagy az engedélyek/adatvédelem áttekintésében.']},
+];
+tfAct('myths','s7',MYTHS);
+SECR.s7=()=>`<p class="lead">${tr(['Pre rýchlych: rozoznáte pravdu od mýtu? O mobiloch koluje veľa povier.','A gyorsaknak: meg tudjátok különböztetni az igazat a tévhittől? A mobilokról sok babona kering.'])}</p>${actBox('myths','kindMyth',['Pravda, či mýtus?','Igaz vagy tévhit?'],tfRender('myths',MYTHS))}`;
+/* ================= Panel Pre učiteľa (po slovensky), výsledky triedy, init ================= */
+let CLASS=[];let resetArm=0;
+const SRC=[
+  ['Android Authority: Android 17 stable vydaný 16. 6. 2026','https://www.androidauthority.com/android-17-3561251/'],
+  ['MacRumors: Apple oznámil vydanie iOS 27 (14. 9. 2026)','https://macrumors.com/2026/09/09/apple-announces-ios-27-release-date/'],
+  ['Beebom: iOS 27 podporuje rovnaké iPhony ako iOS 26 – od iPhone 11','https://gadgets.beebom.com/news/apple-confirms-ios-27-stable-release-date'],
+  ['StatCounter: mobilné OS na Slovensku (jún 2026: Android 71,3 %, iOS 28,7 %; máj 2026: 68,1 % / 31,9 %)','https://gs.statcounter.com/os-market-share/mobile/slovakia-(slovak-republic)/'],
+  ['StatCounter: mobilné OS vo svete (jún 2026: Android 69,1 %, iOS 30,8 %)','https://gs.statcounter.com/os-market-share/mobile/worldwide'],
+  ['StatCounter: verzie Androidu na Slovensku (august 2026)','https://gs.statcounter.com/android-version-market-share/mobile/slovakia-(slovak-republic)'],
+  ['StatCounter: verzie iOS na Slovensku (august 2026)','https://gs.statcounter.com/ios-version-market-share/mobile/slovakia-(slovak-republic)'],
+  ['Európska komisia: ekodizajn smartfónov a tabletov od 20. 6. 2025 (aktualizácie min. 5 rokov po skončení predaja modelu)','https://single-market-economy.ec.europa.eu/news/new-eu-rules-durable-energy-efficient-and-repairable-smartphones-and-tablets-start-applying-2025-06-20_en'],
+  ['Apple Support: alternatívna distribúcia aplikácií v EÚ','https://support.apple.com/en-mide/118110'],
+  ['MacRumors: iOS 17.4 – alternatívne obchody v EÚ (DMA)','https://www.macrumors.com/2024/01/25/ios-17-4-alternative-app-marketplaces-eu/'],
+  ['Android Developers: overovanie vývojárov (od 30. 9. 2026 v 4 krajinách, globálne od 2027)','https://developer.android.com/developer-verification/guides'],
+  ['ŠPÚ: ŠVP Informatika – gymnázium so 4-ročným programom (2015)','https://www.gymparnr.edu.sk//obsah/predmety/subory/informatika/svp4god2015.pdf'],
+];
+function teacherHTML(){
+  const rows=CLASS.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.cls)}</td><td>${mmss(c.active||0)}</td><td>${(c.secs||[]).length}</td><td>${c.tasks??'–'} %</td><td>${c.test==null?'–':c.test+'/'+(c.testMax||8)}</td><td>${c.time??'–'} %</td><td><b>${c.total??'–'} %</b></td><td>${c.grade??'–'}</td><td class="${c.chk==='OK'?'ok-t':c.chk==='upravený'?'bad-t':'warn-t'}">${esc(c.chk)}</td></tr>`).join('');
+  return `<div class="dh"><h2 id="tdlgT">Pre učiteľa</h2><button class="btn small ghost" data-a="tp:close">Zavrieť</button></div><div class="db">
+  <h3>Ciele hodiny</h3><ul><li>Žiak porovná Android a iOS: vývojár, zariadenia, otvorenosť kódu (AOSP × uzavretý), obchod s aplikáciami, nadstavby výrobcov.</li><li>Vysvetlí rozdiel medzi novou verziou systému a bezpečnostnou opravou, pojem fragmentácia a koniec podpory; z obrazovky Informácie o telefóne posúdi, či je telefón aktuálny.</li><li>Rozhodne, ktoré povolenia aplikácia potrebuje (zásada najmenších oprávnení, približná poloha, výber fotiek).</li><li>Rozozná bezpečný a rizikový zdroj aplikácií (oficiálny obchod × APK z neznámych zdrojov, podvodné SMS a vyskakovacie okná).</li></ul>
+  <h3>Súvis so štandardom (ŠVP gymnázium, 4-ročné štúdium, 2015)</h3>
+  <p><b>Softvér a hardvér – operačný systém:</b> úloha OS, jeho služby, porovnanie OS rôznych zariadení (počítač × mobilné zariadenie), aktualizácie. Výkonový štandard: porovnať OS, skúmať nastavenia a možnosti OS, používať nástroje OS.<br>
+  <b>Informačná spoločnosť – bezpečnosť a riziká:</b> ochrana osobných údajov, škodlivý softvér, podvody, bezpečné správanie pri inštalácii softvéru; licencie (open source × proprietárny softvér).<br>
+  <span class="warn-t">Overte</span> presné formulácie a zaradenie podľa vášho TVVP (v projekte zatiaľ nie je nahraný). Hodina uzatvára celok o operačných systémoch (Windows → systémové nástroje → Linux → mobilné OS). Nad rámec: pravidlo EÚ o ekodizajne a overovanie vývojárov Androidu – len ako zaujímavosť, v teste je iba pravidlo EÚ.</p>
+  <h3>Priebeh (25 min)</h3><div class="tblw"><table><tr><th>Čas</th><th>Šanón</th><th>Čo robia žiaci</th></tr>
+   <tr><td>0 – 5</td><td>1 Dva svety</td><td>úloha mobilného OS, Android × iOS; tip do obálky (podiel Androidu v SR); triedenie 10 tvrdení; PL 1</td></tr>
+   <tr><td>5 – 10</td><td>2 Aktualizácie</td><td>otvorenie obálky (grafy SR/svet), verzia × bezpečnostná oprava, fragmentácia, pravidlo EÚ; semafor 3 telefónov; spájanie 6 pojmov; PL 2</td></tr>
+   <tr><td>10 – 15</td><td>3 Aplikácie</td><td>zdroje aplikácií, povolenia; 6 simulovaných žiadostí o povolenie; triedenie bezpečné × rizikové (7 situácií); PL 3</td></tr>
+   <tr><td>15 – 22</td><td>4 Test</td><td>8 otázok, meno, stiahnutie výsledku (.json) – ešte pred hrou, osvedčenie</td></tr>
+   <tr><td>22 – 25</td><td>5 Mini hra</td><td>Mobilný triedič (45 s: výrobca / OS / obchod / povolenie), do známky sa nepočíta</td></tr>
+   <tr><td>rýchli / doma</td><td>6 – 7 bonus</td><td>kontrola vlastného telefónu (6 krokov), pravda/mýtus</td></tr></table></div>
+  <h3>Čo povedať pri výklade</h3><ul>
+   <li><b>Šanón 1:</b> telefón je počítač – OS riadi hardvér (displej, senzory, GPS, siete), spúšťa aplikácie a izoluje ich od seba, šetrí batériu, chráni údaje. Android (Google, 2008) = jadro Linux z minulej hodiny + AOSP open source + nadstavby výrobcov (One UI, HyperOS) + služby Google (tie nie sú open source). iOS (Apple, 2007) = jeden výrobca hardvéru aj softvéru, uzavretý kód, App Store. Android = výber, iOS = jednotnosť. Aktuálne: Android 17 (16. 6. 2026), iOS 27 (14. 9. 2026, od iPhone 11).</li>
+   <li><b>Šanón 2:</b> nová verzia = funkcie raz ročne; bezpečnostná oprava = záplata chýb (Android ukazuje jej dátum). Cesta aktualizácie Androidu: Google → výrobca → telefón, preto fragmentácia (SR 8/2026: Android 16 len 38,5 %), pri iOS viac ako 80 % na iOS 26. „Systém je aktuálny“ pri starom telefóne neznamená bezpečný – len že výrobca už nič neposiela. EÚ: modely uvedené na trh od 20. 6. 2025 – aktualizácie min. 5 rokov po skončení predaja. Pri kúpe sa pýtať: dokedy dostane aktualizácie?</li>
+   <li><b>Šanón 3:</b> inštalovať z oficiálnych obchodov; APK z neznámych zdrojov a odkazy v SMS sú hlavná cesta škodlivého softvéru. iPhone v EÚ od iOS 17.4 umožňuje alternatívne obchody (DMA). Povolenia: najmenšie oprávnenia, „len pri používaní“, približná poloha, výber fotiek; povolenia sa dajú odobrať. Zaujímavosť: Google od 30. 9. 2026 v Brazílii, Indonézii, Singapure a Thajsku vyžaduje pri inštalácii mimo Google Play overeného vývojára, globálne od 2027 (v SR to zatiaľ neplatí).</li></ul>
+  <h3>5-minútová rozcvička na začiatok ďalšej hodiny</h3><ol>
+   <li>Kto vyvíja Android a kto iOS? Na akom jadre je postavený Android? (Google, Apple; Linux)</li>
+   <li>Čo je nadstavba výrobcu? Uveďte príklad. (One UI – Samsung, HyperOS – Xiaomi)</li>
+   <li>Aký je rozdiel medzi novou verziou systému a bezpečnostnou opravou?</li>
+   <li>Čo znamená fragmentácia Androidu a prečo vzniká? (veľa verzií naraz; aktualizácie posiela každý výrobca)</li>
+   <li>Baterka žiada polohu a kontakty. Čo urobíte? (nepovoliť, zvážiť odinštalovanie)</li></ol>
+   <p class="note">Po rozcvičke odporúčam súhrnný test z celku Operačné systémy (Windows, systémové nástroje, Linux, mobilné OS).</p>
+  <h3>Hodnotenie a pracovný list</h3>
+  <p><b>Stránka:</b> test 40 % (prvý pokus, 8 otázok) + úlohy povinných šanónov 1 – 3 40 % (body na prvý pokus, spolu 33 b.) + aktívny čas 20 % (15 min = 100 %). Mini hra a bonusy sa nepočítajú.<br>
+  <b>Stupnica INF:</b> výborný 100 – 90 %, chválitebný 89 – 75 %, dobrý 74 – 50 %, dostatočný 49 – 25 %, nedostatočný 24 – 0 %.<br>
+  <b>Pracovný list:</b> 20 b. (1: 6 b., 2: 6 b., 3: 8 b.), stupnica 20 – 18 / 17 – 15 / 14 – 10 / 9 – 5 / 4 – 0 b. Kľúč je v samostatnom súbore.</p>
+  <h3>Výsledky triedy</h3>
+  <p>Načítajte súbory <code>.json</code>, ktoré žiaci stiahli v šanóne 4 (naraz aj viac).${INFRAME?' <span class="warn-t">V tomto náhľade (artifact) súbory načítate, ale export CSV sa stiahnuť nedá – na export otvorte učiteľský súbor alebo žiacky súbor s adresou končiacou #ucitel.</span>':''}</p>
+  <div class="row"><input type="file" id="tpFiles" accept=".json,application/json" multiple><button class="btn small" data-a="tp:csv" ${CLASS.length?'':'aria-disabled="true"'}>${ic('download')}Export CSV (Excel)</button><button class="btn small ghost" data-a="tp:clear" ${CLASS.length?'':'aria-disabled="true"'}>Vyprázdniť tabuľku</button></div>
+  ${CLASS.length?`<div class="tblw"><table><tr><th>Meno</th><th>Trieda</th><th>Aktívny čas</th><th>Šanóny</th><th>Úlohy</th><th>Test</th><th>Čas</th><th>Spolu</th><th>Známka</th><th>Kontrola</th></tr>${rows}</table></div>`:'<p class="note">Zatiaľ nič nenačítané.</p>'}
+  <h3>Tipy</h3><ul>
+   <li><b>Žiacky súbor</b> nemá tlačidlo Pre učiteľa. Panel otvoríte <b>piatimi rýchlymi kliknutiami na logo</b> vľavo hore alebo adresou končiacou <code>#ucitel</code>.</li>
+   <li><b>Aktívny čas</b> sa počíta len vtedy, keď je stránka viditeľná, okno má fokus a žiak za poslednú minútu klikol, písal alebo posúval.</li>
+   <li>Postup sa ukladá len v prehliadači. Na spoločných počítačoch ho medzi triedami vymažte (nižšie) alebo nech žiaci pracujú v súkromnom okne.</li>
+   <li>Bonus 6 (vlastný telefón) robte len ak to dovoľuje školský poriadok; žiaci nič neodosielajú, odškrtávanie je sebahodnotenie.</li>
+   <li>Obrazovky telefónov a žiadosti o povolenie sú zjednodušené ilustrácie, nie snímky obrazovky. Cesty v menu v bonuse 6 sú orientačné – <span class="warn-t">overte</span> na svojom telefóne (líšia sa podľa výrobcu, verzie a jazyka).</li>
+   <li><b>Maďarské termíny na kontrolu:</b> „biztonsági javítás“ (bezpečnostná oprava; v Androide sa môže zobrazovať aj ako „biztonsági frissítés“), „gyártói felület“ (nadstavba – ustálený termín nie je, v tlači aj „kezelőfelület“), „fragmentáció“, „ismeretlen forrás“, „engedély“, „hozzávetőleges hely“, „ökodizájn-rendelet“. Názvy menu v iOS/Androide v maďarčine (napr. „Adatvédelem és biztonság“, „Helymeghatározás“, „Névjegy“) overte v telefóne.</li>
+   <li>Údaje StatCounter sa menia mesiac po mesiaci (napr. SR máj 2026: Android 68,1 %, jún 2026: 71,3 %) a merajú návštevy webov, nie predaj. Odpoveď v obálke „približne 70 %“ platí pre oba mesiace.</li>
+   <li>Maďarské názvy známok sú podľa slovenskej stupnice: jeles (1), dicséretes (2), jó (3), elégséges (4), elégtelen (5).</li></ul>
+  <h3>Režim tabule a vymazanie postupu</h3>
+  <div class="row"><button class="btn small ghost" data-a="tp:board">${document.documentElement.classList.contains('board')?'Vypnúť':'Zapnúť'} režim tabule (väčšie písmo)</button>
+   <button class="btn small ${resetArm?'':'ghost'}" data-a="tp:reset">${resetArm?'Naozaj vymazať? Kliknite znova':'Vymazať postup v tomto prehliadači'}</button></div>
+  <h3>Zdroje (overené november 2026)</h3><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
+  <p class="note">${esc(T.author[0])}</p></div>`;
+}
+function openTeacher(){const d=$('#tdlg');d.innerHTML=teacherHTML();if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}}
+function onTeacher(v){
+  if(v==='close'){$('#tdlg').close();return}
+  if(v==='board'){document.documentElement.classList.toggle('board');openTeacher();requestAnimationFrame(afterRender);return}
+  if(v==='reset'){if(!resetArm){resetArm=1;openTeacher();setTimeout(()=>{if(resetArm){resetArm=0;if($('#tdlg').open)openTeacher()}},5000);return}
+    resetArm=0;store.del(SKEY);S=S0();GM.run=false;GM.res=null;clearInterval(GM.iv);renderAll();openTeacher();toast('Postup vymazaný.');return}
+  if(v==='clear'){CLASS=[];openTeacher();return}
+  if(v==='csv'){const h=['Meno','Trieda','Dátum','Aktívny čas (min)','Hotové šanóny','Úlohy %','Body úloh','Test (z 8)','Čas %','Spolu %','Známka','Kontrola'];
+    const lines=[h].concat(CLASS.map(c=>[c.name,c.cls,c.date,((c.active||0)/60).toFixed(1).replace('.',','),(c.secs||[]).length,c.tasks,c.tasksPts,c.test??'',c.time,c.total,c.grade,c.chk]))
+      .map(r=>r.map(x=>{x=String(x??'');return /[;"\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(';'));
+    dlFile('vysledky_mobilne-os.csv','﻿'+lines.join('\r\n'),'text/csv;charset=utf-8');return}
+}
+document.addEventListener('change',e=>{
+  if(e.target.id!=='tpFiles')return;const fs=[...e.target.files];let left=fs.length;
+  fs.forEach(f=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);let chk='OK';
+      if(o.lesson!==LID)chk='iná hodina';else if(signRes(o)!==o.code)chk='upravený';
+      o.chk=chk;CLASS=CLASS.filter(c=>!(c.name===o.name&&c.cls===o.cls&&c.code===o.code));CLASS.push(o)}catch(err){CLASS.push({name:f.name,cls:'',chk:'chybný súbor'})}
+      if(--left===0){CLASS.sort((a,b)=>String(a.name).localeCompare(String(b.name),'sk'));openTeacher()}};r.readAsText(f)});
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-a]:not(button):not(a)')){e.preventDefault();e.target.click()}});
+function checkHash(){if(false){showTeacher=true;renderTop();openTeacher()}}
+window.addEventListener('hashchange',checkHash);
+
+/* ---------- init ---------- */
+(function init(){
+  load();
+  const l=store.get(LKEY);if(l==='0'||l==='1')LI=+l;document.documentElement.lang=LI?'hu':'sk';
+  const th=store.get(THKEY);if(th==='dark'||th==='light')document.documentElement.dataset.theme=th;
+  renderAll();checkHash();
+  window.addEventListener('beforeunload',()=>store.set(SKEY,JSON.stringify(S)));
+})();
+</script>
+<div class="ml-author" style="font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:14px 16px 18px;opacity:.75;color:inherit">© 2026 Miroslav Lajgút · Informatika · Gymnázium Ivana Kraska – Ivan Krasko Gimnázium a Obchodná akadémia – Kereskedelmi Akadémia, Rimavská Sobota<br>Všetky práva vyhradené · Použitie len so súhlasom autora · <a href="../" style="color:inherit">Všetky hodiny</a></div>
+</body></html>
