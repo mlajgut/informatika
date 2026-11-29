@@ -34,6 +34,7 @@ Materiál vznikol ako digitálny učebný materiál v rámci záverečnej práce
 | 2 | [Súbory a priečinky](https://mlajgut.github.io/informatika/hodiny/iic-subory-a-priecinky.html) | Organizácia súborov, prípony, práca s priečinkami |
 | 3 | [Systémové nástroje a nastavenie OS](https://mlajgut.github.io/informatika/hodiny/iic-systemove-nastroje.html) | Systémové nástroje a bezpečné nastavenia operačného systému |
 | 4 | [OS Linux – distribúcie a prostredie](https://mlajgut.github.io/informatika/hodiny/iic-linux-distribucie-prostredie.html) | Linux, distribúcie, grafické prostredie a terminál |
+| 5 | [Mobilné OS – Android a iOS](https://mlajgut.github.io/informatika/hodiny/iic-mobilne-os-android-ios.html) | Mobilné operačné systémy Android a iOS, porovnanie, test z celku Operačné systémy |
 
 ## Ako hodiny fungujú
 
