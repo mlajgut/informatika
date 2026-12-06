@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Miroslav Lajgút">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Od textu k logu: opakovanie a Skicár</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --desk:#EDF1FA;--paper:#FFFFFF;--paper2:#F5F7FD;--ink:#1E1B3A;--muted:#55527A;--line:#1E1B3A;--hair:#D2D8EC;--soft:#E3E8FA;--shadow:#1E1B3A;
+  --doc:#2B5FD9;--draw:#C2410C;--test:#7E47DB;
+  --sun:#FFC93C;--mint:#2EC4B6;--coral:#FF8A80;--sky:#62D2F3;--lilac:#CDAEF7;--peach:#FFB98F;--lime:#C3E670;--rose:#F8AED3;
+  --on-bright:#1E1B3A;
+  --ok:#11743C;--okbg:#DCF2E4;--bad:#BF2830;--badbg:#FBE3E3;--warn:#8A5700;--warnbg:#FFF0C9;--stamp:#C3233F;
+  --fh:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --fb:"Nunito","Segoe UI",system-ui,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --doc:#8AABFF;--draw:#FF9A62;--test:#BC9BFF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --doc:#8AABFF;--draw:#FF9A62;--test:#BC9BFF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{font-size:17px;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 128px)}
+html.board{font-size:20px}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--fb);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.15;margin:0;text-wrap:balance;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.18em}
+.mono{font-family:var(--fm);font-size:.92em}
+kbd{font-family:var(--fh);font-weight:600;font-size:.92em;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:7px;padding:0 .45em;white-space:nowrap}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:var(--paper);border-bottom:3px solid var(--line)}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-block:9px 6px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0;border:0;background:none;padding:0;text-align:left;color:var(--ink)}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-family:var(--fh);font-weight:700;font-size:1.06rem;line-height:1.1}
+.brand small{display:block;font-size:.76rem;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.xp{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:4px 10px 4px 6px;background:var(--paper2);font-weight:800;font-size:.86rem;font-variant-numeric:tabular-nums}
+.xp-rank{font-family:var(--fh);font-weight:600;background:var(--sun);color:var(--on-bright);border-radius:8px;padding:1px 8px;white-space:nowrap}
+.xp-num b{font-family:var(--fh);font-size:1.05rem}
+.xp-bar{width:64px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--hair)}
+.xp-bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .5s}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:5px 10px;font-weight:800;font-size:.85rem;min-height:36px;color:var(--ink)}
+.iconbtn.sq{width:38px;justify-content:center;padding:0}
+.path{display:flex;gap:6px;overflow-x:auto;padding-block:2px 9px;scrollbar-width:thin}
+.path a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:.82rem;padding:3px 10px 3px 3px;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
+.path a .n,.plan a .n{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--c);color:var(--on-bright);font-family:var(--fh);font-weight:600;font-size:.82rem}
+.path a.done{background:color-mix(in srgb,var(--ok) 12%,var(--paper));border-color:var(--ok)}
+.path a.done .n{background:var(--ok);color:var(--paper)}
+.path a.locked{opacity:.55}
+@media (max-width:640px){.brand .bt{display:none}.xp-bar{display:none}.top-row{gap:6px}}
+/* hero */
+main{padding-block:26px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+.kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hero h1{font-weight:700;font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:-.02em}
+.hero .h1b{display:block;font-size:.48em;font-weight:600;letter-spacing:0;margin-top:6px}
+.hero .h1b .a{color:var(--doc)}.hero .h1b .b{color:var(--draw)}
+.story{font-size:1.08rem;max-width:62ch;margin-top:14px}
+.hero-art{width:100%;max-width:420px;height:auto;justify-self:center;overflow:visible}
+.ha-float{animation:float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ha-float.f2{animation-delay:-1.6s}.ha-float.f3{animation-delay:-3.2s}
+@keyframes float{50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team-h{font-family:var(--fh);font-weight:600;font-size:1.05rem;margin:22px 0 10px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.member{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 6px 9px;text-align:center;color:var(--ink)}
+.member .ava{width:58px;height:58px}
+.member b{font-family:var(--fh);font-weight:600;font-size:1.02rem}
+.member small{font-size:.76rem;font-weight:800;color:var(--muted);line-height:1.2}
+.member[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 28%,var(--paper));box-shadow:3px 3px 0 var(--shadow)}
+.bubble{margin-top:12px;border:2px solid var(--line);border-radius:16px;background:var(--paper);padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.bubble .ava{width:46px;height:46px;flex:none}
+.bubble q{font-family:var(--fh);font-weight:500;font-size:1.1rem;quotes:"„" "“"}
+.bubble .go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:800;font-size:.86rem;color:var(--muted);text-decoration:none;border-bottom:2px dotted var(--hair)}
+.goals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:26px}
+.panel{border:2px solid var(--line);border-radius:18px;background:var(--paper);padding:16px 18px}
+.panel h3{font-size:1.15rem;margin-bottom:8px}
+.goals ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.plan{display:flex;flex-wrap:wrap;gap:6px}
+.plan a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:2px solid var(--line);border-radius:10px;padding:3px 9px 3px 3px;font-weight:800;font-size:.84rem;background:var(--paper)}
+.plan a em{font-style:normal;color:var(--muted);font-weight:700}
+.plan-note{font-size:.86rem;color:var(--muted);margin-top:8px}
+.part{display:flex;align-items:center;gap:10px;margin-top:56px;font-family:var(--fh);font-weight:600;font-size:1.05rem;color:var(--muted)}
+.part::after{content:"";flex:1;border-top:3px dotted var(--hair)}
+.part b{color:var(--ink);background:var(--c);border:2px solid var(--line);border-radius:10px;padding:2px 12px;color:var(--on-bright)}
+/* folders */
+.lvl{position:relative;margin-top:62px;background:var(--paper);border:3px solid var(--line);border-radius:0 22px 22px 22px;box-shadow:7px 7px 0 var(--shadow);padding:22px 24px 26px}
+.part+.lvl{margin-top:58px}
+.lvl-tab{position:absolute;left:-3px;bottom:100%;display:flex;align-items:center;gap:9px;background:var(--c);color:var(--on-bright);border:3px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:5px 16px 4px 6px;font-family:var(--fh);font-weight:600;font-size:1rem;max-width:calc(100% - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvl-tab .n{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:700;flex:none}
+.stamp{position:absolute;right:20px;top:-26px;transform:rotate(-7deg);border:3px solid var(--stamp);color:var(--stamp);background:color-mix(in srgb,var(--paper) 88%,transparent);font-family:var(--fh);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:1rem;padding:2px 12px;border-radius:9px;pointer-events:none}
+.stamp.new{animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{0%{transform:rotate(-7deg) scale(2.4);opacity:0}60%{opacity:1}100%{transform:rotate(-7deg) scale(1)}}
+.lvl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 18px;flex-wrap:wrap}
+.lvl-ttl{min-width:0;flex:1 1 420px}
+.lvl-head h2{font-size:clamp(1.45rem,3.4vw,2rem)}
+.lead{color:var(--muted);max-width:70ch;margin-top:8px;font-size:1.02rem}
+.tchip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--paper2);border-radius:10px;padding:4px 10px;font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
+.tchip em{font-style:normal;background:var(--c);color:var(--on-bright);border-radius:6px;padding:0 6px;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+.lockmsg{margin-top:14px;padding:12px 14px;border:2px dashed var(--hair);border-radius:14px;font-weight:700;color:var(--muted)}
+/* activities */
+.act{border-top:2px dashed var(--hair);padding-top:20px;margin-top:22px}
+.act-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.act-h h3{font-size:1.22rem}
+.kind{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.how{color:var(--muted);font-size:.94rem;margin:0 0 12px;max-width:75ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mt{margin-top:14px}
+.small{font-size:.88rem;color:var(--muted)}
+.wl{border:2px dashed var(--warn);background:var(--warnbg);border-radius:14px;padding:10px 14px;margin:18px 0 0;font-weight:700}
+.wl b{font-family:var(--fh);font-weight:600;margin-right:6px}
+.note{border-left:6px solid var(--sky);background:color-mix(in srgb,var(--sky) 14%,var(--paper));border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0;max-width:80ch}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--fh);font-weight:600;font-size:1rem;border:3px solid var(--line);border-radius:12px;padding:7px 16px;background:var(--sun);color:var(--on-bright);box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.mint{background:var(--mint)}.btn.sky{background:var(--sky)}.btn.coral{background:var(--coral)}
+.btn.small-b{font-size:.9rem;padding:4px 11px;border-width:2px;box-shadow:2px 2px 0 var(--shadow)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* options */
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 13px;font-weight:700;color:var(--ink)}
+.opt:hover:not([aria-disabled="true"]){background:var(--paper2)}
+.opt .mk{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);font-family:var(--fh);font-weight:600;font-size:.85rem;background:var(--paper2)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.opt.no{background:var(--badbg);border-color:var(--bad)}
+.opt.no .mk{background:var(--bad);border-color:var(--bad);color:var(--paper)}
+.opt[aria-disabled="true"]{cursor:default}
+.opt[aria-disabled="true"]:not(.ok):not(.no){opacity:.6}
+.fb{margin-top:12px;padding:10px 14px;border-radius:12px;border:2px solid var(--hair);background:var(--paper2);font-weight:600;max-width:80ch}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb.warn{border-color:var(--warn);background:var(--warnbg)}
+.fb b{font-family:var(--fh);font-weight:600}
+.shake{animation:shake .38s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+/* sorting */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:46px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font-weight:800;color:var(--ink);font-size:.95rem;text-align:left}
+.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 35%,var(--paper));box-shadow:3px 3px 0 var(--shadow);transform:translate(-1px,-1px)}
+.chip.placed{border-color:var(--ok);cursor:default;font-size:.86rem;padding:3px 10px}
+.chip.missed{border-color:var(--warn)}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.zone{display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:left;border:3px dashed var(--zc,var(--line));border-radius:16px;padding:12px;min-height:120px;background:color-mix(in srgb,var(--zc,var(--soft)) 7%,var(--paper));color:var(--ink)}
+.zone.armed{border-style:solid;box-shadow:0 0 0 4px color-mix(in srgb,var(--zc,var(--sun)) 25%,transparent)}
+.zone h4{font-size:1.05rem}
+.zone .in{display:flex;flex-wrap:wrap;gap:6px}
+/* word window */
+.win{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);max-width:640px}
+.win svg{display:block;width:100%;height:auto}
+.wsv .fr{fill:var(--paper);stroke:var(--line);stroke-width:2}
+.wsv .t1{fill:var(--doc)}.wsv .t2{fill:color-mix(in srgb,var(--doc) 12%,var(--paper))}
+.wsv .ln{stroke:var(--hair);stroke-width:5;stroke-linecap:round}
+.wsv .tx{fill:var(--ink);font:700 12px var(--fb)}.wsv .txw{fill:#fff;font:700 12px var(--fb)}
+.wsv .pg{fill:#fff;stroke:var(--hair);stroke-width:2}
+.wsv .bg{fill:var(--paper2)}
+.wsv .ic{fill:var(--soft);stroke:var(--hair)}
+.wsv .num circle{fill:var(--sun);stroke:var(--line);stroke-width:2}.wsv .num text{fill:var(--on-bright);font:700 14px var(--fh);text-anchor:middle}
+.labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:12px;max-width:640px}
+.lab{display:flex;align-items:center;gap:8px}
+.lab .no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);border:2px solid var(--line);font-family:var(--fh);font-weight:700;flex:none;color:var(--on-bright)}
+.lab select{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);font-weight:700}
+.lab select.ok{border-color:var(--ok);background:var(--okbg)}.lab select.no{border-color:var(--bad);background:var(--badbg)}
+/* quiz rows */
+.qrow{border:2px solid var(--hair);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--paper2)}
+.qrow .q{font-weight:800;margin-bottom:8px}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-top:8px}
+.pair select{border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);font-weight:700;min-width:0;width:100%}
+.pair select.ok{border-color:var(--ok);background:var(--okbg)}.pair select.no{border-color:var(--bad);background:var(--badbg)}
+/* test */
+.tcard{border:3px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--paper2);max-width:760px}
+.tprog{display:flex;gap:5px;margin-bottom:12px}
+.tprog i{flex:1;height:8px;border-radius:99px;background:var(--soft)}
+.tprog i.ok{background:var(--ok)}.tprog i.no{background:var(--bad)}.tprog i.cur{background:var(--sun)}
+.ttop{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tq{font-family:var(--fh);font-size:1.25rem;font-weight:500;margin:6px 0 12px}
+.grade{display:inline-block;font-family:var(--fh);font-weight:700;font-size:1.4rem;border:3px solid var(--line);border-radius:12px;padding:2px 14px;background:var(--sun);color:var(--on-bright)}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.topics div{border:2px solid var(--hair);border-radius:12px;padding:8px;text-align:center;font-weight:800;font-size:.85rem;background:var(--paper)}
+.topics b{display:block;font-family:var(--fh);font-size:1.2rem}
+/* envelope */
+.env{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:620px}
+.sealed{display:flex;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px;background:var(--paper2);font-weight:800;max-width:620px}
+/* zoom */
+.zoomwrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:center}
+.zoombox{width:100%;aspect-ratio:1;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.zoombox svg{width:100%;height:100%;display:block}
+input[type=range]{width:100%;accent-color:var(--draw)}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 4px;font-weight:800;font-size:.85rem;color:var(--ink);text-align:center}
+.tool svg{width:30px;height:30px;color:var(--draw);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool.ok{background:var(--okbg);border-color:var(--ok)}.tool.no{background:var(--badbg);border-color:var(--bad)}
+.tool[aria-disabled="true"]{cursor:default}
+.taskbox{border:3px solid var(--line);border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--draw) 10%,var(--paper));font-family:var(--fh);font-size:1.15rem;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* logo builder */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:18px;align-items:start}
+.bgrp{margin-bottom:10px}
+.bgrp h4{font-size:.95rem;margin-bottom:6px}
+.bgrp .row{gap:6px}
+.pick{border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:4px 10px;font-weight:800;font-size:.88rem;color:var(--ink)}
+.pick[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 40%,var(--paper));box-shadow:2px 2px 0 var(--shadow)}
+.sw{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.preview{border:3px solid var(--line);border-radius:16px;background:#fff;padding:8px}
+.preview svg{width:100%;height:auto;display:block}
+.minis{display:flex;gap:10px;align-items:end;margin-top:8px;justify-content:center}
+.minis div{background:#fff;border:2px solid var(--hair);border-radius:8px;padding:3px}
+.checks{display:grid;gap:4px;margin-top:10px;font-weight:700;font-size:.92rem}
+.checks span{display:flex;gap:8px;align-items:center}
+.checks .y{color:var(--ok)}.checks .n{color:var(--warn)}
+.textin{border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:var(--paper);font-weight:800;width:110px;font-family:var(--fm)}
+/* order */
+.steps{display:grid;gap:8px;max-width:640px}
+.step{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper);font-weight:700;text-align:left;color:var(--ink);width:100%}
+.step .o{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:2px dashed var(--line);font-family:var(--fh);font-weight:700;flex:none}
+.step.set .o{border-style:solid;background:var(--sun);color:var(--on-bright)}
+.step.ok{border-color:var(--ok);background:var(--okbg)}.step.no{border-color:var(--bad);background:var(--badbg)}
+/* final */
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px);gap:10px;max-width:520px}
+.form label{display:grid;gap:4px;font-weight:800;font-size:.9rem}
+.form input{border:2px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--paper);min-width:0}
+.sum{width:100%;max-width:620px;border-collapse:collapse;margin-top:12px}
+.sum td,.sum th{border-bottom:2px solid var(--hair);padding:6px 8px;text-align:left}
+.sum td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.cert{margin-top:16px;border:4px double var(--line);border-radius:18px;padding:22px;text-align:center;background:var(--paper2);max-width:620px}
+.cert h3{font-size:1.6rem}.cert .nm{font-family:var(--fh);font-size:1.8rem;font-weight:700;margin:6px 0}
+/* game */
+.arena{border:3px solid var(--line);border-radius:18px;padding:16px;background:var(--paper2);max-width:640px;text-align:center}
+.gq{font-family:var(--fh);font-size:1.35rem;margin:10px 0 14px;min-height:2.6em}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtns .btn{font-size:1.15rem;padding:14px}
+.gbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--coral);width:100%}
+/* teacher */
+.tpanel{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--shadow) 55%,transparent);display:flex;justify-content:flex-end}
+.tpanel .tp{width:min(760px,100%);height:100%;overflow:auto;background:var(--paper);border-left:3px solid var(--line);padding:20px max(20px,env(safe-area-inset-right,0px)) 40px 20px}
+.tp h2{font-size:1.5rem}.tp h3{font-size:1.12rem;margin:20px 0 6px}
+.tp ul,.tp ol{margin:0;padding-left:1.2em}
+.tp p{margin-bottom:6px}
+.tt{width:100%;border-collapse:collapse;font-size:.9rem}
+.tt th,.tt td{border:1px solid var(--hair);padding:5px 7px;text-align:left;vertical-align:top}
+.tt th{background:var(--paper2)}
+.tscroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;font-weight:800;opacity:0;visibility:hidden;transition:.25s;z-index:95;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;padding:20px 16px 40px}
+@media (max-width:760px){
+  .hero,.goals,.builder,.zoomwrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:300px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zones{grid-template-columns:minmax(0,1fr)}
+  .labels,.opts.two,.env{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lvl{padding:18px 14px 22px;box-shadow:4px 4px 0 var(--shadow)}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .gbtns{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  body *{visibility:hidden}
+  #cert,#cert *{visibility:visible}
+  #cert{position:absolute;left:0;top:0;width:100%;border-color:#000}
+  .top{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-teach" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-env" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="t-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+  <symbol id="t-brush" viewBox="0 0 24 24"><path d="M14 4l6 6-7 7-6-6z"/><path d="M7 11c-3 1-3 5-4 8 3-1 7-1 8-4"/></symbol>
+  <symbol id="t-fill" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7-7 7z"/><path d="M19 15c0 2 1 3 1 4a1 1 0 0 1-2 0c0-1 1-2 1-4z"/></symbol>
+  <symbol id="t-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+  <symbol id="t-eraser" viewBox="0 0 24 24"><path d="M4 15l8-8 6 6-6 6H8z"/><path d="M10 19h10"/></symbol>
+  <symbol id="t-picker" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="M12 9l-7 7v3h3l7-7"/></symbol>
+  <symbol id="t-shapes" viewBox="0 0 24 24"><rect x="3" y="12" width="9" height="9" rx="1"/><circle cx="16" cy="8" r="5"/></symbol>
+  <symbol id="t-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5M8 10h4M10 8v4"/></symbol>
+ </defs>
+</svg>
+
+<header class="top">
+ <div class="wrap">
+  <div class="top-row">
+   <button class="brand" id="brand" type="button" aria-label="Logo hodiny">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="11" fill="var(--sky)" stroke="var(--line)" stroke-width="3"/><rect x="11" y="10" width="17" height="22" rx="2" fill="#fff" stroke="var(--line)" stroke-width="2.5"/><path d="M14 16h10M14 21h10M14 26h6" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/><circle cx="32" cy="31" r="9" fill="var(--peach)" stroke="var(--line)" stroke-width="2.5"/><path d="M28 31h8M32 27v8" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/></svg>
+    <span class="bt"><b>Od textu k logu</b><small>Informatika · Sekunda</small></span>
+   </button>
+   <div class="xp" aria-live="polite"><span class="xp-rank" id="rank">Nováčik</span><span class="xp-num"><b id="xp">0</b> XP</span><span class="xp-bar"><i id="xpbar"></i></span></div>
+   <button class="iconbtn" id="teachBtn" type="button" data-a="teacher"><svg class="i"><use href="#i-teach"/></svg>Pre učiteľa</button>
+   <button class="iconbtn sq" id="themeBtn" type="button" data-a="theme" aria-label="Svetlé alebo tmavé farby"><svg class="i"><use href="#i-moon"/></svg></button>
+  </div>
+  <nav class="path" id="path" aria-label="Šanóny"></nav>
+ </div>
+</header>
+
+<main class="wrap" id="main">
+ <section class="hero" aria-labelledby="h1">
+  <div>
+   <span class="kicker">Opakovanie celku + nová téma · december 2026</span>
+   <h1 id="h1">Od textu k logu<span class="h1b"><span class="a">Textové informácie</span> → <span class="b">Skicár</span></span></h1>
+   <p class="story">Trieda pripravuje <b>pozvánku na Deň otvorených dverí</b>. Text vo Worde už zvládneme – len si ho treba rýchlo zopakovať, lebo budúci týždeň píšeme test. Pozvánke však chýba <b>logo</b>. Kubo navrhol: „Nakreslime ho v Skicári!“ Dnes si urobíme jeho prvý <b>náčrt</b>.</p>
+   <h3 class="team-h">Redakcia pozvánky – ťukni na postavu</h3>
+   <div class="team" id="team"></div>
+   <div class="bubble" id="bubble" hidden></div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 400 340" aria-hidden="true">
+   <ellipse cx="200" cy="318" rx="160" ry="14" fill="var(--hair)"/>
+   <g class="ha-float"><rect x="40" y="40" width="170" height="230" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="3.5"/>
+    <rect x="40" y="40" width="170" height="34" rx="12" fill="var(--sky)" stroke="var(--line)" stroke-width="3.5"/>
+    <path d="M64 102h120M64 124h120M64 146h90M64 190h120M64 212h104M64 234h70" stroke="var(--hair)" stroke-width="7" stroke-linecap="round"/>
+    <text x="125" y="63" text-anchor="middle" font-family="var(--fh)" font-weight="700" font-size="15" fill="var(--on-bright)">POZVÁNKA</text></g>
+   <g class="ha-float f2"><circle cx="285" cy="170" r="78" fill="var(--peach)" stroke="var(--line)" stroke-width="4"/>
+    <circle cx="285" cy="170" r="56" fill="var(--paper)" stroke="var(--line)" stroke-width="3" stroke-dasharray="8 7"/>
+    <text x="285" y="182" text-anchor="middle" font-family="var(--fh)" font-weight="700" font-size="34" fill="var(--ink)">?</text></g>
+   <g class="ha-float f3" transform="translate(300 40) rotate(35)"><rect x="0" y="0" width="22" height="110" rx="4" fill="var(--sun)" stroke="var(--line)" stroke-width="3"/><path d="M0 110l11 26 11-26z" fill="var(--peach)" stroke="var(--line)" stroke-width="3"/></g>
+  </svg>
+ </section>
+
+ <div class="goals">
+  <div class="panel"><h3>Dnes sa naučíš</h3>
+   <ul>
+    <li>zopakovať si prostredie Wordu a prácu s dokumentom,</li>
+    <li>vedieť, kde nájdeš formátovanie, nastavenie strany a vkladanie objektov,</li>
+    <li>vyskúšať si cvičný test – takto bude vyzerať ten skutočný,</li>
+    <li>spoznať nástroje Skicára a naplánovať náčrt loga.</li>
+   </ul></div>
+  <div class="panel"><h3>Plán (25 minút)</h3>
+   <div class="plan" id="plan"></div>
+   <p class="plan-note">Najprv opakovanie (šanóny 1 – 3), potom nová téma (4). Mini hra sa odomkne po teste. Doma: malá úloha z grafiky a <b>Trenažér na test</b> – cvič, koľko chceš. Ostrý test: <b>streda 16. decembra</b>.</p>
+  </div>
+ </div>
+
+ <div class="part" style="--c:var(--sky)"><b>1. časť</b> Opakovanie: Textové informácie</div>
+
+ <section class="lvl" id="s1" style="--c:var(--sky)">
+  <div class="lvl-tab"><span class="n">1</span>Word a dokument</div>
+  <div class="stamp" data-stamp="s1" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Prostredie Wordu a práca s dokumentom</h2>
+   <p class="lead">Zopakuj si témy 2.1 a 2.2: ako sa volajú časti okna a ako dokument vytvoríš, uložíš a otvoríš.</p></div>
+   <span class="tchip" data-timer="s1"></span></div>
+  <div class="act"><div class="act-h"><h3>Popíš okno Wordu</h3><span class="kind">Popis obrázka</span></div>
+   <p class="how">Ku každému číslu vyber správny názov. Potom stlač Skontrolovať – body sa počítajú len na prvý pokus.</p>
+   <div id="a-win"></div></div>
+  <div class="act"><div class="act-h"><h3>Uložiť, či uložiť ako?</h3><span class="kind">Rozhodovanie</span></div>
+   <p class="how">Ema pracuje na pozvánke. Pomôž jej rozhodnúť sa.</p>
+   <div id="a-save"></div></div>
+  <div class="wl"><b>Pracovný list – úloha 1</b>K číslam 1 – 8 na obrázku okna Wordu napíš názvy častí. Potom doplň, ako uložíš nový dokument prvýkrát.</div>
+ </section>
+
+ <section class="lvl" id="s2" style="--c:var(--sky)">
+  <div class="lvl-tab"><span class="n">2</span>Formát a objekty</div>
+  <div class="stamp" data-stamp="s2" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Kde to nájdem? Formátovanie a objekty</h2>
+   <p class="lead">Témy 2.3 a 2.4: písmo, riadkovanie, tabulátory, nastavenie strany, vkladanie obrázkov a kopírovanie či presúvanie textu.</p></div>
+   <span class="tchip" data-timer="s2"></span></div>
+  <div class="act"><div class="act-h"><h3>Na ktorej karte?</h3><span class="kind">Triedenie</span></div>
+   <p class="how">Ťukni na príkaz a potom na kartu, na ktorej ho nájdeš. Za každý príkaz umiestnený hneď na prvý raz dostaneš bod.</p>
+   <div id="a-sort"></div></div>
+  <div class="act"><div class="act-h"><h3>Skratky, ktoré šetria čas</h3><span class="kind">Spájanie</span></div>
+   <p class="how">Ku každej skratke vyber, čo robí.</p>
+   <div id="a-keys"></div></div>
+  <div class="wl"><b>Pracovný list – úloha 2</b>Doplň tabuľku: príkaz → karta. Potom k skratkám napíš, čo robia.</div>
+ </section>
+
+ <section class="lvl" id="s3" style="--c:var(--lilac)">
+  <div class="lvl-tab"><span class="n">3</span>Cvičný test</div>
+  <div class="stamp" data-stamp="s3" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Skúška nanečisto: Textové informácie</h2>
+   <p class="lead">Takto bude vyzerať test budúci týždeň. Osem otázok, po jednej. Do známky sa nepočíta – uvidíš, na koľko % by si písal teraz. Opakovať ho môžeš, koľkokrát chceš.</p></div>
+   <span class="tchip" data-timer="s3"></span></div>
+  <div class="act"><div id="a-test"></div></div>
+ </section>
+
+ <div class="part" style="--c:var(--peach)"><b>2. časť</b> Nová téma: Grafické informácie</div>
+
+ <section class="lvl" id="s4" style="--c:var(--peach)">
+  <div class="lvl-tab"><span class="n">4</span>Skicár: náčrt loga</div>
+  <div class="stamp" data-stamp="s4" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>3.1 Tvorba loga školy v Skicári – prvý náčrt</h2>
+   <p class="lead">Logo je malý obrázok, podľa ktorého školu hneď spoznáš. Dnes spoznáme nástroje Skicára a naplánujeme náčrt. Celé logo dokončíme nabudúce.</p></div>
+   <span class="tchip" data-timer="s4"></span></div>
+  <div class="act"><div class="act-h"><h3>Z čoho je obrázok v Skicári?</h3><span class="kind">Hypotéza</span></div>
+   <p class="how">Najprv tipni a tip zalep do obálky. Potom ho over lupou.</p>
+   <div id="a-hyp"></div></div>
+  <div class="act"><div class="act-h"><h3>Ktorý nástroj použiješ?</h3><span class="kind">Výber nástroja</span></div>
+   <p class="how">Kubo kreslí logo. Pri každej úlohe ťukni na nástroj, ktorý mu pomôže.</p>
+   <div id="a-tools"></div></div>
+  <div class="act"><div class="act-h"><h3>Poskladaj náčrt loga</h3><span class="kind">Návrh</span></div>
+   <p class="how">Vyber tvar, farby, text a symbol. Sleduj, ako logo vyzerá aj v malom. Keď si spokojný, ulož náčrt.</p>
+   <div id="a-logo"></div></div>
+  <div class="act"><div class="act-h"><h3>V akom poradí v Skicári?</h3><span class="kind">Postup</span></div>
+   <p class="how">Ťukaj na kroky v poradí, v akom ich v Skicári urobíš (1, 2, 3, 4). Potom skontroluj.</p>
+   <div id="a-order"></div></div>
+  <div class="note"><b>Vyskúšaj v Skicári (ak zostane čas):</b> otvor Skicár, nakresli tvar loga, vyfarbi ho a napíš doň skratku. Ulož ako <span class="mono">logo_priezvisko.png</span>. Nabudúce pokračujeme.</div>
+  <div class="wl"><b>Pracovný list – úloha 3</b>Nakresli ceruzkou náčrt svojho loga do rámčeka a napíš, ktoré nástroje Skicára použiješ a v akom poradí.</div>
+ </section>
+
+ <section class="lvl" id="s5" style="--c:var(--lime)">
+  <div class="lvl-tab"><span class="n">5</span>Odovzdanie</div>
+  <div class="stamp" data-stamp="s5" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Tvoj výsledok</h2>
+   <p class="lead">Vyplň meno a triedu, pozri si súhrn a stiahni výsledkový súbor. Ten odovzdáš podľa pokynov učiteľa (napr. do úlohy v EduPage).</p></div>
+   <span class="tchip" data-timer="s5"></span></div>
+  <div class="act"><div id="a-final"></div></div>
+ </section>
+
+ <section class="lvl" id="s6" style="--c:var(--coral)">
+  <div class="lvl-tab"><span class="n">6</span>Mini hra</div>
+  <div class="stamp" data-stamp="s6" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Word, alebo Skicár?</h2>
+   <p class="lead">45 sekúnd. Ku každej úlohe ťukni na program, v ktorom ju urobíš. Hra dáva len XP, do známky sa nepočíta. Hrať môžeš aj doma.</p></div>
+   <span class="tchip" data-timer="s6"></span></div>
+  <div class="act"><div id="a-game"></div></div>
+ </section>
+
+ <section class="lvl" id="s7" style="--c:var(--rose)">
+  <div class="lvl-tab"><span class="n">D</span>Doma: logo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Domáca úloha z grafiky: dokonči náčrt loga</h2>
+   <p class="lead">Malá úloha, aby ti zostal čas na prípravu na test. Stačí papier a ceruzka; kto má doma Windows, môže skúsiť aj Skicár.</p></div>
+   <span class="tchip" data-timer="s7"></span></div>
+  <div class="act"><div class="act-h"><h3>Čo urobiť</h3><span class="kind">Domáca úloha</span></div>
+   <ol id="a-hw" style="max-width:75ch;padding-left:1.3em;display:grid;gap:6px"></ol></div>
+  <div class="act"><div class="act-h"><h3>Ak máš Skicár: postup krok za krokom</h3><span class="kind">Návod · dobrovoľné</span></div>
+   <ol id="a-bonus" style="max-width:75ch;padding-left:1.3em;display:grid;gap:6px"></ol>
+   <div class="note">Názvy nástrojov sa v rôznych verziách Skicára môžu mierne líšiť (napr. nástroj na výplň sa volá <b>Vyplniť farbou</b> alebo <b>Farebná výplň</b>). Keď podržíš myš nad ikonou, zobrazí sa názov nástroja.</div>
+  </div>
+ </section>
+
+ <section class="lvl" id="s8" style="--c:var(--mint)">
+  <div class="lvl-tab"><span class="n">T</span>Trenažér na test</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Trenažér na test: Textové informácie</h2>
+   <p class="lead"><b>Trenažér</b> je ako simulátor, na ktorom sa pilot učí lietať: cvičí nanečisto, kým to nevie naisto. Tu si nacvičíš test z Wordu (témy 2.1 – 2.4). Každé kolo má iné otázky, pri chybe ti povie, prečo to nie je dobre, a otázky, ktoré ti nejdú, ti bude dávať častejšie.</p></div>
+   <span class="tchip" data-timer="s8"></span></div>
+  <div class="act"><div id="a-trainer"></div></div>
+ </section>
+</main>
+<footer>Miroslav Lajgút - Informatika - Sekunda</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tpanel" id="tpanel" hidden></div>
+<script>window.KB_STUDENT=true;</script>
+<script>
+(function(){
+"use strict";
+/* ===== core ===== */
+var LESSON = 'opakovanie-text-skicar-logo';
+var KEY = 'inf-sek-opak-skicar-v1';
+var STUDENT = !!window.KB_STUDENT;
+var IN_FRAME = (function(){ try { return window.self !== window.top; } catch (e) { return true; } })();
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+var SECS = [
+  {id:'s1', n:'1', name:'Word a dokument', min:4, c:'var(--sky)', req:true},
+  {id:'s2', n:'2', name:'Formát a objekty', min:4, c:'var(--sky)', req:true},
+  {id:'s3', n:'3', name:'Cvičný test', min:5, c:'var(--lilac)', req:true},
+  {id:'s4', n:'4', name:'Skicár: náčrt loga', min:8, c:'var(--peach)', req:true},
+  {id:'s5', n:'5', name:'Odovzdanie', min:2, c:'var(--lime)', req:true},
+  {id:'s6', n:'6', name:'Mini hra', min:2, c:'var(--coral)', req:false},
+  {id:'s7', n:'D', name:'Doma: logo', min:0, c:'var(--rose)', req:false},
+  {id:'s8', n:'T', name:'Trenažér na test', min:0, c:'var(--mint)', req:false}
+];
+var RANKS = [[0,'Nováčik'],[120,'Pisár'],[260,'Editor'],[400,'Grafik'],[540,'Šéfredaktor']];
+
+function fresh() {
+  return { v:1, xp:0, done:{}, doneAt:{}, pts:{}, ans:{}, time:{total:0, per:{}}, test:null, name:'', cls:'', dl:false, game:{best:null, played:0}, theme:'',
+    tr:{box:{}, seen:{}, wrong:{}, total:0, correct:0, streak:0, best:0, rounds:0} };
+}
+var S = fresh();
+function load() {
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.v === 1) S = Object.assign(fresh(), o); } } catch (e) {}
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function toast(msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+}
+function addXP(n, why) {
+  if (!n) return;
+  S.xp += n; save(); renderXP();
+  toast('+' + n + ' XP' + (why ? ' · ' + why : ''));
+}
+function rankOf(xp) { var r = RANKS[0]; RANKS.forEach(function (x) { if (xp >= x[0]) r = x; }); return r; }
+function renderXP() {
+  $('#xp').textContent = S.xp;
+  var r = rankOf(S.xp), idx = RANKS.indexOf(r), nx = RANKS[idx + 1];
+  $('#rank').textContent = r[1];
+  $('#xpbar').style.width = (nx ? Math.round((S.xp - r[0]) / (nx[0] - r[0]) * 100) : 100) + '%';
+}
+
+/* record first-attempt points of a task: key -> [got, max] (only once) */
+function setPts(key, got, max) {
+  if (S.pts[key]) return false;
+  S.pts[key] = [got, max]; save();
+  addXP(got * 10, 'prvý pokus');
+  return true;
+}
+function markDone(id) {
+  if (S.done[id]) return;
+  S.done[id] = true; S.doneAt[id] = S.time.total; save();
+  addXP(20, 'šanón hotový');
+  renderPath(); renderStamps(true, id);
+  if (id === 's3') rr('game'); rr('final');
+}
+function renderStamps(anim, which) {
+  $$('[data-stamp]').forEach(function (el) {
+    var id = el.getAttribute('data-stamp');
+    el.hidden = !S.done[id];
+    if (anim && id === which) { el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); }
+  });
+}
+function renderPath() {
+  var unlocked = !!S.done.s3;
+  $('#path').innerHTML = SECS.map(function (s) {
+    var cls = S.done[s.id] ? 'done' : (s.id === 's6' && !unlocked ? 'locked' : '');
+    return '<a href="#' + s.id + '" class="' + cls + '" style="--c:' + s.c + '"><span class="n">' + s.n + '</span>' + esc(s.name) + '</a>';
+  }).join('');
+  $('#plan').innerHTML = SECS.map(function (s) {
+    return '<a href="#' + s.id + '" style="--c:' + s.c + '"><span class="n">' + s.n + '</span>' + esc(s.name) + (s.min ? ' <em>' + s.min + ' min</em>' : ' <em>doma</em>') + '</a>';
+  }).join('');
+}
+
+/* ---- active time ---- */
+var lastAct = Date.now(), curSec = 's1';
+['click','keydown','scroll','pointerdown','input','touchstart'].forEach(function (ev) {
+  window.addEventListener(ev, function () { lastAct = Date.now(); }, {passive:true, capture:true});
+});
+function currentSection() {
+  var best = null, bestV = 0, h = window.innerHeight;
+  SECS.forEach(function (s) {
+    var el = document.getElementById(s.id); if (!el) return;
+    var r = el.getBoundingClientRect();
+    var v = Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0));
+    if (v > bestV) { bestV = v; best = s.id; }
+  });
+  return best;
+}
+function fmt(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+var tickN = 0;
+function tick() {
+  var active = document.visibilityState === 'visible' && document.hasFocus() && (Date.now() - lastAct < 60000);
+  if (active) {
+    S.time.total++;
+    var cs = currentSection();
+    if (cs) { curSec = cs; S.time.per[cs] = (S.time.per[cs] || 0) + 1; }
+    if (++tickN % 5 === 0) save();
+    renderTimers();
+  }
+}
+function renderTimers() {
+  $$('[data-timer]').forEach(function (el) {
+    var id = el.getAttribute('data-timer'), s = SECS.filter(function (x) { return x.id === id; })[0];
+    var t = S.time.per[id] || 0;
+    el.innerHTML = '<svg class="i"><use href="#i-clock"/></svg>' + fmt(t) + (s && s.min ? ' / ' + s.min + ' min' : '') + ' <em>aktívne</em>';
+  });
+}
+
+/* ---- grading ---- */
+function gradeOf(p) {
+  if (p >= 90) return [1, 'výborný'];
+  if (p >= 75) return [2, 'chválitebný'];
+  if (p >= 50) return [3, 'dobrý'];
+  if (p >= 25) return [4, 'dostatočný'];
+  return [5, 'nedostatočný'];
+}
+var TASK_KEYS = { win:8, save:4, sort:9, keys:5, tools:6, order:4 };
+function taskPct() {
+  var g = 0, m = 0;
+  Object.keys(TASK_KEYS).forEach(function (k) { m += TASK_KEYS[k]; if (S.pts[k]) g += S.pts[k][0]; });
+  return m ? Math.round(g / m * 100) : 0;
+}
+function testPct() { return S.test && S.test.first ? Math.round(S.test.first.filter(Boolean).length / 8 * 100) : 0; }
+function timePct() { return Math.min(100, Math.round(S.time.total / (15 * 60) * 100)); }
+function totalPct() { return Math.round(taskPct() * 0.8 + timePct() * 0.2); } /* practice test is shown but not graded */
+function reqDone() { return SECS.filter(function (s) { return s.req && S.done[s.id]; }).length; }
+
+/* deterministic shuffle */
+function seeded(seed) { var x = 0; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
+function shuffle(arr, seed) { var a = arr.slice(), r = seeded(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* checksum for result file */
+function checksum(o) {
+  var s = [o.lesson, o.name, o.cls, o.active_s, o.tasks_pct, o.test_pct, o.time_pct, o.total_pct, o.grade, o.sections_done].join('|') + '|gik-inf';
+  var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h.toString(36).toUpperCase();
+}
+
+/* theme */
+function applyTheme() {
+  if (S.theme) document.documentElement.setAttribute('data-theme', S.theme); else document.documentElement.removeAttribute('data-theme');
+  var dark = S.theme ? S.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  $('#themeBtn').innerHTML = '<svg class="i"><use href="#' + (dark ? 'i-sun' : 'i-moon') + '"/></svg>';
+}
+
+/* ===== handlers registry ===== */
+var A = {}, CH = {}, R = {};
+function rr(id) { if (R[id]) R[id](); }
+
+/* ===== S1: Word window ===== */
+var WIN_PARTS = ['panel s nástrojmi Rýchly prístup','titulný pruh','karty','pás s nástrojmi','pravítko','pracovná plocha (dokument)','stavový riadok','lupa'];
+function wordWindowSVG(hideNums) {
+  var tabs = ['Súbor','Domov','Vložiť','Návrh','Rozloženie','Referencie','Korešpondencia','Revízia','Zobraziť'];
+  var x = 12, tabsSvg = tabs.map(function (t, i) {
+    var w = t.length * 6.2 + 10, s = '<text class="tx" x="' + (x + 7) + '" y="47"' + (i === 1 ? ' style="text-decoration:underline"' : '') + '>' + t + '</text>';
+    x += w; return s;
+  }).join('');
+  var nums = [[86,16],[450,16],[600,42],[560,82],[560,120],[470,240],[230,373],[560,373]];
+  var numSvg = hideNums ? '' : nums.map(function (p, i) { return '<g class="num"><circle cx="' + p[0] + '" cy="' + p[1] + '" r="12"/><text x="' + p[0] + '" y="' + (p[1] + 5) + '">' + (i + 1) + '</text></g>'; }).join('');
+  var groups = '';
+  [[12,'Schránka',2],[96,'Písmo',5],[262,'Odsek',5],[428,'Štýly',3]].forEach(function (g) {
+    for (var k = 0; k < g[2]; k++) groups += '<rect class="ic" x="' + (g[0] + k * 30) + '" y="60" width="24" height="24" rx="4"/>';
+    groups += '<text class="tx" x="' + g[0] + '" y="102" style="font-size:10px;opacity:.7">' + g[1] + '</text>';
+  });
+  return '<svg class="wsv" viewBox="0 0 640 392" role="img" aria-label="Zjednodušené okno Wordu s očíslovanými časťami">' +
+    '<rect class="fr" x="1" y="1" width="638" height="390" rx="10"/>' +
+    '<rect class="t1" x="1" y="1" width="638" height="30" rx="10"/><rect class="t1" x="1" y="20" width="638" height="11"/>' +
+    '<rect x="14" y="8" width="14" height="14" rx="3" fill="#fff" opacity=".85"/><rect x="34" y="8" width="14" height="14" rx="3" fill="#fff" opacity=".85"/><rect x="54" y="8" width="14" height="14" rx="3" fill="#fff" opacity=".6"/>' +
+    '<text class="txw" x="230" y="21">Pozvanka_DOD.docx – Word</text>' +
+    '<rect class="t2" x="1" y="31" width="638" height="22"/>' + tabsSvg +
+    '<rect class="bg" x="1" y="53" width="638" height="56"/>' + groups +
+    '<line x1="1" y1="109" x2="639" y2="109" stroke="var(--hair)" stroke-width="2"/>' +
+    '<rect class="bg" x="1" y="110" width="638" height="18"/><rect class="pg" x="150" y="113" width="340" height="12"/>' +
+    (function () { var t = ''; for (var i = 0; i < 17; i++) t += '<line x1="' + (160 + i * 20) + '" y1="116" x2="' + (160 + i * 20) + '" y2="' + (i % 2 ? 120 : 123) + '" stroke="var(--muted)" stroke-width="1"/>'; return t; })() +
+    '<rect class="bg" x="1" y="128" width="638" height="232" style="opacity:.6"/>' +
+    '<rect class="pg" x="150" y="138" width="340" height="222"/>' +
+    '<text x="320" y="172" text-anchor="middle" style="font:700 17px var(--fh);fill:#1E1B3A">Pozvánka</text>' +
+    '<line class="ln" x1="185" y1="196" x2="455" y2="196"/><line class="ln" x1="185" y1="214" x2="440" y2="214"/><line class="ln" x1="185" y1="232" x2="400" y2="232"/><line x1="404" y1="224" x2="404" y2="240" stroke="#1E1B3A" stroke-width="2"/>' +
+    '<rect class="t2" x="1" y="360" width="638" height="30"/><rect x="1" y="380" width="638" height="10" class="t2"/>' +
+    '<text class="tx" x="14" y="379" style="font-size:11px">Strana 1 z 1</text><text class="tx" x="90" y="379" style="font-size:11px">45 slov</text><text class="tx" x="145" y="379" style="font-size:11px">slovenčina</text>' +
+    '<line x1="480" y1="375" x2="590" y2="375" stroke="var(--muted)" stroke-width="2"/><rect x="530" y="369" width="6" height="12" fill="var(--muted)"/><text class="tx" x="598" y="379" style="font-size:11px">100 %</text>' +
+    numSvg + '</svg>';
+}
+R.win = function () {
+  var a = S.ans.win || {}, checked = !!S.pts.win, opts = shuffle(WIN_PARTS, 'win');
+  var h = '<div class="win">' + wordWindowSVG(false) + '</div><div class="labels">';
+  for (var i = 0; i < 8; i++) {
+    var v = a[i] == null ? '' : a[i], cls = checked ? (v === WIN_PARTS[i] ? 'ok' : 'no') : '';
+    h += '<label class="lab"><span class="no">' + (i + 1) + '</span><select data-ch="win" data-i="' + i + '" class="' + cls + '"' + (checked ? ' disabled' : '') + ' aria-label="Časť ' + (i + 1) + '"><option value="">— vyber —</option>' +
+      opts.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>';
+  }
+  h += '</div><div class="row mt">' + (checked ? '' : '<button class="btn" data-a="winChk">Skontrolovať</button>') + '</div>';
+  if (checked) {
+    var wrong = []; for (var j = 0; j < 8; j++) if (a[j] !== WIN_PARTS[j]) wrong.push((j + 1) + ' = ' + WIN_PARTS[j]);
+    h += '<div class="fb ' + (wrong.length ? 'warn' : 'ok') + '" role="status"><b>' + S.pts.win[0] + ' z 8 bodov.</b> ' +
+      (wrong.length ? 'Správne je: ' + wrong.join(' · ') + '. Zapíš si to správne aj do pracovného listu.' : 'Výborne, okno Wordu poznáš naspamäť!') + '</div>';
+  }
+  $('#a-win').innerHTML = h;
+};
+CH.win = function (el) { S.ans.win = S.ans.win || {}; S.ans.win[el.getAttribute('data-i')] = el.value; save(); };
+A.winChk = function () {
+  var a = S.ans.win || {}, filled = 0; for (var i = 0; i < 8; i++) if (a[i]) filled++;
+  if (filled < 8) { toast('Najprv vyber názov ku každému číslu (' + filled + '/8).'); return; }
+  var g = 0; for (var k = 0; k < 8; k++) if (a[k] === WIN_PARTS[k]) g++;
+  setPts('win', g, 8); rr('win'); checkS1();
+};
+
+var SAVEQ = [
+  {q:'Ema otvorila Word a chce začať písať novú pozvánku. Čo vyberie?', o:['Prázdny dokument','Súbor → Otvoriť','Rozloženie → Okraje','Zobraziť → Pravítko'],
+   fb:['Áno. Prázdny dokument je nový čistý papier.','Otvoriť slúži na už uložený dokument, nie na nový.','Okraje menia stranu, nový dokument nevytvoria.','Pravítko len zapne pomôcku v okne.']},
+  {q:'Pozvánku ukladá úplne prvýkrát. Čo urobí?', o:['Súbor → Uložiť ako – vyberie miesto a napíše názov','Ctrl + C','Zavrie okno krížikom','Domov → Kopírovať'],
+   fb:['Áno. Pri prvom uložení treba vybrať, kam a pod akým názvom.','Ctrl + C kopíruje označený text do schránky, neukladá.','Word sa síce opýta, či uložiť, ale správny postup je uložiť vopred cez Uložiť ako.','Kopírovať ukladá do schránky, nie do súboru.']},
+  {q:'Pri písaní chce priebežne ukladať. Ktorá skratka to urobí?', o:['Ctrl + S','Ctrl + V','Ctrl + Z','Ctrl + X'],
+   fb:['Áno. Ctrl + S = Uložiť. Používaj ju často.','Ctrl + V prilepí obsah schránky.','Ctrl + Z vráti poslednú akciu späť.','Ctrl + X vystrihne označený text.']},
+  {q:'Zajtra chce pozvánku dopísať. Ako ju vo Worde nájde?', o:['Súbor → Otvoriť a vyberie súbor','Vložiť → Obrázky','Vytvorí Prázdny dokument','Revízia → Pravopis a gramatika'],
+   fb:['Áno. Uložený dokument otvoríš cez Súbor → Otvoriť (alebo dvojklikom na súbor).','Obrázky vkladajú obrázok do dokumentu, súbor neotvoria.','Prázdny dokument je nový, jej pozvánka v ňom nebude.','Pravopis kontroluje chyby v texte, ktorý je už otvorený.']}
+];
+function mcq(key, q, chosen, act) {
+  var order = shuffle(q.o.map(function (_, i) { return i; }), key), L = 'ABCD', ans = chosen != null;
+  var h = '<div class="opts two" role="group">' + order.map(function (oi, k) {
+    var cls = '', mk = L[k];
+    if (ans) { if (oi === 0) { cls = 'ok'; mk = '✓'; } else if (oi === chosen) { cls = 'no'; mk = '✗'; } }
+    return '<button class="opt ' + cls + '" data-a="' + act + '" data-k="' + key + '" data-v="' + oi + '"' + (ans ? ' aria-disabled="true"' : '') + '><span class="mk">' + mk + '</span><span>' + esc(q.o[oi]) + '</span></button>';
+  }).join('') + '</div>';
+  if (ans) h += '<div class="fb ' + (chosen === 0 ? 'ok' : 'no') + '" role="status">' + (chosen === 0 ? '' : '<b>Nie.</b> ' + esc(q.fb[chosen]) + ' ') + (chosen === 0 ? esc(q.fb[0]) : 'Správne: <b>' + esc(q.o[0]) + '</b>.') + '</div>';
+  return h;
+}
+R.save = function () {
+  var a = S.ans.save || {};
+  $('#a-save').innerHTML = SAVEQ.map(function (q, i) { return '<div class="qrow"><p class="q">' + (i + 1) + '. ' + esc(q.q) + '</p>' + mcq('save' + i, q, a[i], 'saveAns') + '</div>'; }).join('');
+};
+A.saveAns = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  var i = +el.getAttribute('data-k').slice(4); S.ans.save = S.ans.save || {};
+  if (S.ans.save[i] != null) return;
+  S.ans.save[i] = +el.getAttribute('data-v'); save();
+  if (Object.keys(S.ans.save).length === SAVEQ.length) {
+    var g = 0; SAVEQ.forEach(function (_, k) { if (S.ans.save[k] === 0) g++; }); setPts('save', g, 4);
+  }
+  rr('save'); checkS1();
+};
+function checkS1() { if (S.pts.win && S.pts.save) markDone('s1'); }
+
+/* ===== S2: sorting ===== */
+var SORT = [
+  {id:'font', n:'Typ písma', z:'dom', ex:'Domov → skupina Písmo.'},
+  {id:'line', n:'Riadkovanie', z:'dom', ex:'Domov → skupina Odsek.'},
+  {id:'center', n:'Zarovnanie na stred', z:'dom', ex:'Domov → skupina Odsek.'},
+  {id:'marg', n:'Okraje', z:'roz', ex:'Rozloženie → Nastavenie strany.'},
+  {id:'orient', n:'Orientácia', z:'roz', ex:'Rozloženie → Nastavenie strany.'},
+  {id:'size', n:'Veľkosť (papiera)', z:'roz', ex:'Rozloženie → Nastavenie strany. Nie je to veľkosť písma!'},
+  {id:'pic', n:'Obrázky', z:'vlo', ex:'Všetko, čo do dokumentu pridávaš, je na karte Vložiť.'},
+  {id:'shape', n:'Tvary', z:'vlo', ex:'Karta Vložiť.'},
+  {id:'table', n:'Tabuľka', z:'vlo', ex:'Karta Vložiť.'}
+];
+var ZONES = [{id:'dom', n:'Domov', d:'písmo a odsek', c:'var(--sky)'}, {id:'roz', n:'Rozloženie', d:'nastavenie strany', c:'var(--peach)'}, {id:'vlo', n:'Vložiť', d:'objekty do dokumentu', c:'var(--lime)'}];
+var sortSel = null, sortFb = null;
+R.sort = function () {
+  var placed = S.ans.sort || {}, first = S.ans.sortFirst || {};
+  var pool = shuffle(SORT, 'sort').filter(function (x) { return !placed[x.id]; });
+  var h = '<div class="pool" role="group" aria-label="Príkazy">' + (pool.length ? pool.map(function (x) {
+    return '<button class="chip" data-a="sortPick" data-v="' + x.id + '" aria-pressed="' + (sortSel === x.id) + '">' + esc(x.n) + '</button>';
+  }).join('') : '<span class="small">Všetko roztriedené.</span>') + '</div><div class="zones">';
+  h += ZONES.map(function (z) {
+    var inz = SORT.filter(function (x) { return placed[x.id] && x.z === z.id; });
+    return '<button class="zone' + (sortSel ? ' armed' : '') + '" style="--zc:' + z.c + '" data-a="sortDrop" data-v="' + z.id + '"><h4>' + z.n + ' <small class="small">' + z.d + '</small></h4><span class="in">' +
+      inz.map(function (x) { return '<span class="chip placed' + (first[x.id] === 0 ? ' missed' : '') + '">' + esc(x.n) + '</span>'; }).join('') + '</span></button>';
+  }).join('') + '</div>';
+  if (sortFb) h += '<div class="fb ' + (sortFb.ok ? 'ok' : 'no') + '" role="status">' + sortFb.t + '</div>';
+  if (S.pts.sort) h += '<p class="small mt">Body na prvý pokus: <b>' + S.pts.sort[0] + ' / 9</b> (oranžový okraj = nepodarilo sa na prvý raz).</p>';
+  $('#a-sort').innerHTML = h;
+};
+A.sortPick = function (el) { sortSel = el.getAttribute('data-v') === sortSel ? null : el.getAttribute('data-v'); sortFb = null; rr('sort'); };
+A.sortDrop = function (el) {
+  if (!sortSel) { toast('Najprv ťukni na príkaz.'); return; }
+  var x = SORT.filter(function (s) { return s.id === sortSel; })[0], z = el.getAttribute('data-v');
+  S.ans.sort = S.ans.sort || {}; S.ans.sortFirst = S.ans.sortFirst || {};
+  var ok = x.z === z;
+  if (S.ans.sortFirst[x.id] == null) S.ans.sortFirst[x.id] = ok ? 1 : 0;
+  if (ok) { S.ans.sort[x.id] = 1; sortSel = null; sortFb = {ok:true, t:'<b>' + esc(x.n) + '</b> – správne. ' + esc(x.ex)}; }
+  else { var zn = ZONES.filter(function (q) { return q.id === z; })[0]; sortFb = {ok:false, t:'<b>' + esc(x.n) + '</b> nie je na karte ' + zn.n + ' (tam je ' + zn.d + '). Skús inú kartu.'}; }
+  save();
+  if (Object.keys(S.ans.sort).length === SORT.length && !S.pts.sort) {
+    var g = 0; SORT.forEach(function (s) { g += S.ans.sortFirst[s.id] || 0; }); setPts('sort', g, 9);
+  }
+  rr('sort'); checkS2();
+  if (!ok) { var b = $('#a-sort .fb'); if (b) b.classList.add('shake'); }
+};
+
+var KEYS = [['C','Kopírovať'],['X','Vystrihnúť'],['V','Prilepiť'],['Z','Späť'],['S','Uložiť']];
+var KEYEX = {C:'Kopírovať – originál ostane, kópia čaká v schránke.', X:'Vystrihnúť – text zmizne z miesta a čaká v schránke.', V:'Prilepiť – vloží obsah schránky tam, kde je kurzor.', Z:'Späť – vráti poslednú akciu.', S:'Uložiť – uloží dokument.'};
+R.keys = function () {
+  var a = S.ans.keys || {}, checked = !!S.pts.keys, opts = shuffle(KEYS.map(function (k) { return k[1]; }), 'keys');
+  var h = KEYS.map(function (k) {
+    var v = a[k[0]] || '', cls = checked ? (v === k[1] ? 'ok' : 'no') : '';
+    return '<div class="pair"><kbd>Ctrl + ' + k[0] + '</kbd><select data-ch="keys" data-k="' + k[0] + '" class="' + cls + '"' + (checked ? ' disabled' : '') + ' aria-label="Ctrl + ' + k[0] + '"><option value="">— čo robí? —</option>' +
+      opts.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></div>';
+  }).join('');
+  h += checked ? '<div class="fb ' + (S.pts.keys[0] === 5 ? 'ok' : 'warn') + '" role="status"><b>' + S.pts.keys[0] + ' z 5.</b> ' + KEYS.map(function (k) { return '<kbd>Ctrl + ' + k[0] + '</kbd> ' + KEYEX[k[0]]; }).join('<br>') + '</div>'
+    : '<div class="row mt"><button class="btn" data-a="keysChk">Skontrolovať</button></div>';
+  $('#a-keys').innerHTML = h;
+};
+CH.keys = function (el) { S.ans.keys = S.ans.keys || {}; S.ans.keys[el.getAttribute('data-k')] = el.value; save(); };
+A.keysChk = function () {
+  var a = S.ans.keys || {}, n = KEYS.filter(function (k) { return a[k[0]]; }).length;
+  if (n < 5) { toast('Vyber význam pri každej skratke (' + n + '/5).'); return; }
+  setPts('keys', KEYS.filter(function (k) { return a[k[0]] === k[1]; }).length, 5); rr('keys'); checkS2();
+};
+function checkS2() { if (S.pts.sort && S.pts.keys) markDone('s2'); }
+
+/* ===== question bank (Textové informácie 2.1 – 2.4) =====
+   o[0] is always the correct answer; fb[i] explains option i (fb[0] = why it is right).
+   tf:true = pravda/nepravda, shown in fixed order. */
+var TOPICS = {okno:'2.1 Prostredie Wordu', dok:'2.2 Dokument: vytvoriť, uložiť, otvoriť', form:'2.3 Strana, písmo, riadkovanie, tabulátory', obj:'2.4 Objekty, kopírovanie, presúvanie'};
+var TOPSHORT = {okno:'2.1 Prostredie', dok:'2.2 Dokument', form:'2.3 Formát', obj:'2.4 Objekty'};
+function TF(id, t, q, isTrue, whyTrue, whyFalse) {
+  return isTrue ? {id:id, t:t, q:q, tf:true, o:['Pravda','Nepravda'], fb:[whyTrue, whyFalse]}
+                : {id:id, t:t, q:q, tf:true, o:['Nepravda','Pravda'], fb:[whyTrue, whyFalse]};
+}
+var BANK = [
+ /* ---- 2.1 okno ---- */
+ {id:'o1', t:'okno', q:'Ako sa volá spodný pruh okna, ktorý ukazuje číslo strany a počet slov?', o:['stavový riadok','titulný pruh','pás s nástrojmi','pravítko'],
+  fb:['Stavový riadok je úplne dole v okne – strana, počet slov, jazyk.','Titulný pruh je úplne hore a ukazuje názov dokumentu.','Pás s nástrojmi je hore pod kartami a sú na ňom tlačidlá.','Pravítko je nad dokumentom a ukazuje okraje a zarážky.']},
+ {id:'o2', t:'okno', q:'Čo ukazuje titulný pruh?', o:['názov dokumentu a programu','počet slov','okraje strany','zoznam kariet'],
+  fb:['Napríklad „Pozvanka.docx – Word“.','Počet slov je dole v stavovom riadku.','Okraje uvidíš na pravítku, nastavíš na karte Rozloženie.','Karty sú v riadku pod titulným pruhom.']},
+ {id:'o3', t:'okno', q:'Kde sú malé tlačidlá Uložiť, Späť a Znova úplne hore v okne?', o:['na paneli s nástrojmi Rýchly prístup','v stavovom riadku','na karte Referencie','na pravítku'],
+  fb:['Rýchly prístup = malé tlačidlá úplne hore. Dajú sa doň pridať aj ďalšie príkazy.','Stavový riadok je dole a tlačidlá Uložiť ani Späť na ňom nie sú.','Referencie slúžia napr. na obsah a poznámky pod čiarou.','Pravítko ukazuje okraje a zarážky, nie sú na ňom tlačidlá.']},
+ {id:'o4', t:'okno', q:'Ako sa volá široký pás s tlačidlami pod kartami?', o:['pás s nástrojmi','stavový riadok','titulný pruh','pracovná plocha'],
+  fb:['Pás s nástrojmi ukazuje tlačidlá karty, ktorú máš vybratú.','Stavový riadok je úplne dole.','Titulný pruh je úplne hore s názvom dokumentu.','Pracovná plocha je biela strana, kam píšeš.']},
+ {id:'o5', t:'okno', q:'Adamovi zmizli tlačidlá, ostali len názvy kariet. Čo pomôže?', o:['dvojklik na kartu alebo Ctrl + F1','preinštalovať Word','reštartovať počítač','zatvoriť dokument bez uloženia'],
+  fb:['Pás s nástrojmi bol len zbalený. Dvojklik na kartu alebo Ctrl + F1 ho vráti.','Word nie je pokazený, pás je len zbalený.','Reštart nepomôže a stratíš čas aj neuložený text.','Prídeš o prácu a pás bude stále zbalený.']},
+ {id:'o6', t:'okno', q:'Čo je blikajúca zvislá čiarka v dokumente?', o:['kurzor – ukazuje, kam sa napíše text','chyba v texte','okraj strany','pravítko'],
+  fb:['Kurzor presunieš kliknutím myšou alebo šípkami.','Chyby Word podčiarkne vlnovkou, neblikajú.','Okraj je prázdne miesto pri kraji strany.','Pravítko je stupnica nad stranou.']},
+ {id:'o7', t:'okno', q:'Lupu nastavíš na 200 %. Čo sa stane pri tlači?', o:['nič – text sa vytlačí v normálnej veľkosti','text bude dvakrát väčší','vytlačia sa dve strany','tlač nebude fungovať'],
+  fb:['Lupa mení len pohľad na obrazovke. Veľkosť písma meníš na karte Domov.','Lupa nemení písmo, len to, ako veľko ho vidíš.','Počet strán sa lupou nezmení.','Lupa s tlačou vôbec nesúvisí.']},
+ {id:'o8', t:'okno', q:'Na ktorej karte zapneš pravítko?', o:['Zobraziť','Návrh','Revízia','Súbor'],
+  fb:['Zobraziť → Pravítko.','Návrh mení vzhľad dokumentu (motívy, farby).','Revízia je na pravopis, počet slov a komentáre.','Súbor je na ukladanie, otváranie a tlač.']},
+ {id:'o9', t:'okno', q:'Ktoré zobrazenie používaš pri bežnom písaní a úprave dokumentu?', o:['Rozloženie pri tlači','Režim čítania','Webové rozloženie','Lupa 500 %'],
+  fb:['Rozloženie pri tlači ukazuje stranu tak, ako bude na papieri.','V Režime čítania sa nedá písať.','Webové rozloženie ukazuje dokument ako webovú stránku.','Lupa nie je zobrazenie, len zväčšenie.']},
+ {id:'o10', t:'okno', q:'Na ktorej karte je príkaz Pravopis a gramatika?', o:['Revízia','Domov','Vložiť','Zobraziť'],
+  fb:['Revízia = kontrola textu: pravopis, počet slov, komentáre.','Domov je na písmo a odsek.','Vložiť pridáva objekty: obrázky, tabuľky, tvary.','Zobraziť mení pohľad: pravítko, zobrazenia, lupa.']},
+ {id:'o11', t:'okno', q:'Na ktorej karte nájdeš Tlačiť a Uložiť ako?', o:['Súbor','Domov','Rozloženie','Revízia'],
+  fb:['Karta Súbor otvorí celú obrazovku s príkazmi ako Uložiť ako, Otvoriť či Tlačiť.','Domov je na písmo a odsek.','Rozloženie nastavuje stranu.','Revízia kontroluje text.']},
+ TF('o12','okno','Pás s nástrojmi sa dá schovať a znova zobraziť.', true, 'Pravda. Dvojklik na kartu ho zbalí aj vráti (alebo Ctrl + F1).', 'Nie je to tak – pás sa dá zbaliť, a preto Adamovi „zmizli“ tlačidlá.'),
+ TF('o13','okno','V Režime čítania môžem pohodlne písať a upravovať text.', false, 'Nepravda. V Režime čítania sa nedá písať – vráť sa do Rozloženia pri tlači.', 'Režim čítania je len na čítanie, písať sa v ňom nedá.'),
+ TF('o14','okno','Stavový riadok ukazuje počet slov v dokumente.', true, 'Pravda. Stačí sa pozrieť dole, slová nemusíš počítať.', 'Ukazuje – pozri sa dole do stavového riadka.'),
+ TF('o15','okno','Keď nastavím lupu na 200 %, vytlačí sa text dvakrát väčší.', false, 'Nepravda. Lupa mení len pohľad na obrazovke.', 'Lupa nemení veľkosť písma na papieri.'),
+ /* ---- 2.2 dokument ---- */
+ {id:'d1', t:'dok', q:'Chceš začať písať úplne nový dokument. Čo vo Worde vyberieš?', o:['Prázdny dokument','Súbor → Otvoriť','Rozloženie → Okraje','Vložiť → Tabuľka'],
+  fb:['Prázdny dokument je nový čistý papier.','Otvoriť je na dokument, ktorý už máš uložený.','Okraje nastavujú stranu, dokument nevytvoria.','Tabuľka sa vkladá do dokumentu, ktorý už máš otvorený.']},
+ {id:'d2', t:'dok', q:'Dokument ukladáš úplne prvýkrát. Ktorý príkaz použiješ?', o:['Súbor → Uložiť ako','Domov → Kopírovať','Zobraziť → Pravítko','Ctrl + Z'],
+  fb:['Pri prvom uložení vyberieš miesto a napíšeš názov súboru.','Kopírovať dáva text do schránky, nie do súboru.','Pravítko len zapne pomôcku.','Ctrl + Z vráti poslednú akciu späť.']},
+ {id:'d3', t:'dok', q:'Ktorou skratkou priebežne uložíš dokument?', o:['Ctrl + S','Ctrl + V','Ctrl + C','Ctrl + X'],
+  fb:['Ctrl + S = Uložiť. Ukladaj často, nech o prácu neprídeš.','Ctrl + V prilepí obsah schránky.','Ctrl + C kopíruje označený text.','Ctrl + X vystrihne označený text.']},
+ {id:'d4', t:'dok', q:'Čím sa líši Uložiť ako od Uložiť?', o:['Uložiť ako sa opýta na miesto a názov, Uložiť len prepíše ten istý súbor','Uložiť ako dokument vytlačí','Uložiť zmaže starú verziu z počítača','nelíšia sa vôbec'],
+  fb:['Uložiť ako použiješ pri prvom uložení alebo keď chceš kópiu pod iným názvom.','Tlač je samostatný príkaz Tlačiť.','Uložiť len uloží zmeny do toho istého súboru.','Líšia sa – Uložiť ako sa pýta na názov a miesto.']},
+ {id:'d5', t:'dok', q:'Chceš dopísať pozvánku, ktorú si uložil včera. Čo urobíš?', o:['Súbor → Otvoriť a vyberiem súbor','vytvorím Prázdny dokument','Vložiť → Obrázky','Revízia → Pravopis a gramatika'],
+  fb:['Uložený dokument otvoríš cez Súbor → Otvoriť (alebo dvojklikom na súbor v priečinku).','V prázdnom dokumente tvoja pozvánka nebude.','Obrázky vkladajú obrázok, súbor neotvoria.','Pravopis kontroluje text, ktorý už je otvorený.']},
+ {id:'d6', t:'dok', q:'Akú príponu má bežný dokument z Wordu?', o:['.docx','.png','.xlsx','.pptx'],
+  fb:['Napríklad Pozvanka.docx.','.png je obrázok – napríklad zo Skicára.','.xlsx je tabuľka z Excelu.','.pptx je prezentácia z PowerPointu.']},
+ {id:'d7', t:'dok', q:'Ktorý názov súboru je pri ukladaní najlepší?', o:['Sekundar_Novak','dokument1','asdf','nový nový FINAL2'],
+  fb:['Z názvu je jasné, čo to je a kto to robil.','„dokument1“ nič nehovorí, o týždeň nebudeš vedieť, čo v ňom je.','Náhodné písmená nič nehovoria.','Takýto názov mätie – nevieš, ktorá verzia je posledná.']},
+ TF('d8','dok','Pri prvom uložení dokumentu musím vybrať miesto a napísať názov súboru.', true, 'Pravda. Preto pri prvom uložení použiješ Uložiť ako.', 'Je to pravda – Word potrebuje vedieť, kam a pod akým názvom súbor uložiť.'),
+ TF('d9','dok','Ctrl + S dokument vytlačí.', false, 'Nepravda. Ctrl + S dokument uloží. Tlač je na karte Súbor → Tlačiť.', 'Ctrl + S neukladá na papier, ale do súboru.'),
+ /* ---- 2.3 formát ---- */
+ {id:'f1', t:'form', q:'Na ktorej karte nájdeš tlačidlá Okraje, Orientácia a Veľkosť?', o:['Rozloženie','Domov','Vložiť','Revízia'],
+  fb:['Rozloženie → skupina Nastavenie strany.','Domov je na písmo a odsek.','Vložiť pridáva objekty.','Revízia kontroluje text.']},
+ {id:'f2', t:'form', q:'Čo znamená orientácia „Na šírku“?', o:['strana je širšia ako vyššia','strana má väčšie okraje','písmo je širšie','strana je väčšia ako A4'],
+  fb:['Strana „leží“ – hodí sa napríklad na plagát alebo diplom.','Okraje sa nastavujú tlačidlom Okraje.','Orientácia písmo nemení.','Veľkosť papiera sa mení tlačidlom Veľkosť.']},
+ {id:'f3', t:'form', q:'Aké veľké sú okraje „Normálne“ vo Worde?', o:['2,54 cm zo všetkých strán','1,27 cm zo všetkých strán','5 cm len vľavo','0 cm – bez okrajov'],
+  fb:['Normálne okraje majú 2,54 cm (1 palec) hore, dole, vľavo aj vpravo.','1,27 cm sú okraje Úzke.','Taký okraj vo Worde nie je predvolený.','Bez okrajov by tlačiareň časť textu nevytlačila.']},
+ {id:'f4', t:'form', q:'V akých jednotkách sa udáva veľkosť písma?', o:['v bodoch (pt)','v centimetroch','v percentách','v riadkoch'],
+  fb:['pt je z anglického point (bod). Napríklad písmo 12 pt.','Centimetre sú napr. pri okrajoch.','Percentá sú pri lupe.','Riadky súvisia s riadkovaním, nie s veľkosťou písma.']},
+ {id:'f5', t:'form', q:'Čo urobí riadkovanie 2,0 oproti riadkovaniu 1,0?', o:['riadky budú od seba asi dvakrát ďalej','písmo bude dvakrát väčšie','text bude v dvoch stĺpcoch','každý riadok sa napíše dvakrát'],
+  fb:['Medzery medzi riadkami sa zväčšia, písmo ostane rovnaké.','Veľkosť písma sa mení v skupine Písmo.','Stĺpce sú iné nastavenie.','Riadkovanie text neopakuje.']},
+ {id:'f6', t:'form', q:'Ktoré nastavenie patrí do skupiny Odsek?', o:['riadkovanie','typ písma','farba písma','tučné písmo'],
+  fb:['Riadkovanie a zarovnanie menia celý odsek.','Typ písma je v skupine Písmo.','Farba písma je v skupine Písmo.','Tučné písmo je v skupine Písmo.']},
+ {id:'f7', t:'form', q:'Kde nájdeš príkaz Typ písma?', o:['Domov → skupina Písmo','Rozloženie → Nastavenie strany','Vložiť → Symbol','Zobraziť → Lupa'],
+  fb:['Typ, veľkosť, farba aj tučné písmo sú na karte Domov v skupine Písmo.','Nastavenie strany je na okraje, orientáciu a veľkosť papiera.','Symbol vloží znak, nemení písmo.','Lupa len zväčší pohľad.']},
+ {id:'f8', t:'form', q:'Prečo nezarovnávame stĺpce medzerníkom?', o:['po zmene písma sa stĺpce rozídu','medzery sa nedajú vytlačiť','medzerník je pomalší ako myš','Word medzery zakazuje'],
+  fb:['Medzera má v každom písme inú šírku. Tabulátor skočí vždy na rovnakú zarážku.','Medzery sa vytlačia, len stĺpce nebudú rovné.','Nejde o rýchlosť, ale o presnosť.','Word medzery nezakazuje, len nie sú na stĺpce vhodné.']},
+ {id:'f9', t:'form', q:'Ceny 0,50 € a 12,00 € chceš mať pod sebou podľa desatinnej čiarky. Ktorú zarážku použiješ?', o:['desatinnú','ľavú','strednú','žiadnu, stačia medzery'],
+  fb:['Desatinná zarážka zarovná čísla podľa čiarky.','Ľavá zarovná začiatky – čiarky by neboli pod sebou.','Stredná zarovná stredy textu.','Medzery sa po zmene písma rozídu.']},
+ {id:'f10', t:'form', q:'Čísla strán v obsahu (3, 12, 105) chceš zarovnať doprava. Ktorá zarážka?', o:['pravá','ľavá','stredná','desatinná'],
+  fb:['Pravá zarážka zarovná konce čísel pod seba.','Ľavá by zarovnala začiatky, čísla by „skákali“.','Stredná zarovná stredy.','Desatinná je na čísla s čiarkou, napr. ceny.']},
+ {id:'f11', t:'form', q:'Ktorým klávesom skočíš na zarážku tabulátora?', o:['Tab','medzerník','Enter','Shift'],
+  fb:['Kláves Tab posunie kurzor na najbližšiu zarážku.','Medzerník pridá len jednu medzeru.','Enter začne nový odsek.','Shift píše veľké písmená.']},
+ {id:'f12', t:'form', q:'Aké písmo a riadkovanie odporúčame na referát na papieri?', o:['11 – 12 pt a riadkovanie 1,15 – 1,5','6 pt a riadkovanie 1,0','36 pt a riadkovanie 3,0','veľkosť nie je dôležitá'],
+  fb:['Text sa tak dobre číta.','6 pt je príliš drobné – nik to neprečíta.','36 pt je na nadpis plagátu, nie na referát.','Veľkosť je dôležitá – rozhoduje o tom, či sa text dá čítať.']},
+ {id:'f13', t:'form', q:'Ako zapneš skryté znaky ¶, aby si videl tabulátory ako šípky →?', o:['Domov → skupina Odsek → tlačidlo ¶','Vložiť → Symbol','Zobraziť → Lupa','Súbor → Tlačiť'],
+  fb:['Tlačidlo ¶ je na karte Domov v skupine Odsek. Tabulátor uvidíš ako šípku →.','Symbol vloží znak do textu, skryté znaky nezapne.','Lupa len zväčší pohľad.','Tlač skryté znaky neukáže.']},
+ {id:'f14', t:'form', q:'Aké rozmery má papier A4?', o:['21 × 29,7 cm','14,8 × 21 cm','29,7 × 42 cm','10 × 15 cm'],
+  fb:['A4 je bežný papier do tlačiarne.','14,8 × 21 cm je A5 – polovica A4.','29,7 × 42 cm je A3 – dvojnásobok A4.','To je veľkosť fotky, nie A4.']},
+ TF('f15','form','Okraje „Úzke“ sú menšie ako okraje „Normálne“.', true, 'Pravda. Úzke majú 1,27 cm, Normálne 2,54 cm.', 'Je to pravda – Úzke 1,27 cm, Normálne 2,54 cm.'),
+ TF('f16','form','Riadkovanie zmení veľkosť písma.', false, 'Nepravda. Riadkovanie mení len medzery medzi riadkami.', 'Riadkovanie písmo nezväčší – mení len medzery medzi riadkami.'),
+ /* ---- 2.4 objekty ---- */
+ {id:'b1', t:'obj', q:'Na ktorej karte nájdeš tlačidlá Obrázky, Tvary a Tabuľka?', o:['Vložiť','Domov','Rozloženie','Revízia'],
+  fb:['Všetko, čo do dokumentu pridávaš, je na karte Vložiť.','Domov je na písmo a odsek.','Rozloženie nastavuje stranu.','Revízia kontroluje text.']},
+ {id:'b2', t:'obj', q:'Ako sa správa obrázok, ktorý vložíš do textu a nič iné nenastavíš?', o:['ako veľké písmeno v riadku (Zarovno s textom)','text ho sám obteká zo všetkých strán','položí sa cez text a zakryje ho','presunie sa na novú stranu'],
+  fb:['Predvolene je obrázok Zarovno s textom – správa sa ako jedno veľké písmeno.','Obtekanie treba nastaviť cez Zalomiť text → Štvorec.','To by bolo nastavenie Pred textom.','Obrázok sa sám nepresúva.']},
+ {id:'b3', t:'obj', q:'Chceš, aby text obtekal okolo fotky. Čo nastavíš?', o:['Zalomiť text → Štvorec','Zalomiť text → Pred textom','Vložiť → Symbol','Domov → Kopírovať'],
+  fb:['Pri možnosti Štvorec text obteká okolo obrázka.','Pred textom fotka text zakryje.','Symbol vloží znak, nie obtekanie.','Kopírovať dá obrázok do schránky.']},
+ {id:'b4', t:'obj', q:'Bledé logo má byť v pozadí a text cez neho má byť vidno. Čo nastavíš?', o:['Zalomiť text → Za textom','Zalomiť text → Pred textom','Zalomiť text → Štvorec','Vložiť → Tabuľka'],
+  fb:['Za textom – obrázok je pod textom ako pozadie.','Pred textom by logo text zakrylo.','Štvorec by text odsunul okolo loga.','Tabuľka s pozadím nesúvisí.']},
+ {id:'b5', t:'obj', q:'Ktorá klávesová skratka text skopíruje?', o:['Ctrl + C','Ctrl + V','Ctrl + X','Ctrl + Z'],
+  fb:['Ctrl + C = Kopírovať.','Ctrl + V = Prilepiť.','Ctrl + X = Vystrihnúť.','Ctrl + Z = Späť.']},
+ {id:'b6', t:'obj', q:'Čo urobí Vystrihnúť (Ctrl + X)?', o:['text zmizne z miesta a čaká v schránke','text sa vymaže a nedá sa vrátiť','text sa zdvojí','text sa vytlačí'],
+  fb:['Vystrihnutý text prilepíš inam cez Ctrl + V.','Nie je navždy preč – je v schránke a dá sa aj vrátiť cez Ctrl + Z.','Zdvojenie je kopírovanie a prilepenie.','Tlač s tým nesúvisí.']},
+ {id:'b7', t:'obj', q:'Čo je schránka?', o:['odkladacie miesto, kde čaká skopírovaný alebo vystrihnutý obsah','priečinok na ploche','kôš s vymazanými súbormi','iný názov pre kartu Vložiť'],
+  fb:['Schránka drží obsah, kým ho neprilepíš.','Schránku na ploche neuvidíš.','Kôš je na vymazané súbory, nie na kopírovaný text.','Vložiť je karta na objekty.']},
+ {id:'b8', t:'obj', q:'Ako myšou skopíruješ označený text na iné miesto?', o:['potiahnem ho a pri tom držím Ctrl','potiahnem ho bez klávesov','kliknem naň dvakrát','stlačím Delete'],
+  fb:['Ťahanie myšou presúva, ťahanie s Ctrl kopíruje.','Bez Ctrl sa text presunie, nie skopíruje.','Dvojklik len označí slovo.','Delete text vymaže.']},
+ {id:'b9', t:'obj', q:'Čo urobí možnosť prilepenia „Ponechať len text“?', o:['vloží čistý text bez formátovania','vloží text aj s farbou a veľkosťou z webu','vloží text ako obrázok','vloží text dvakrát'],
+  fb:['Text dostane vzhľad okolitého odseku – hodí sa pri texte z webu.','To robí Ponechať formátovanie zdroja.','Obrázok sa z textu nestane.','Text sa vloží raz.']},
+ {id:'b10', t:'obj', q:'Odsek o súťaži je v strede článku, ale patrí na koniec. Ako ho dostaneš na koniec?', o:['Vystrihnúť (Ctrl + X) a Prilepiť (Ctrl + V) na koniec','Kopírovať (Ctrl + C) a Prilepiť na koniec','vymazať ho a napísať znova','Ctrl + Z'],
+  fb:['Presúvanie = vystrihnúť a prilepiť. Odsek bude len na konci.','Pri kopírovaní ostane odsek aj v strede – bol by tam dvakrát.','Funguje to, ale zbytočne pomaly.','Ctrl + Z len vráti poslednú akciu.']},
+ {id:'b11', t:'obj', q:'Podpis „Redakcia“ potrebuješ na troch miestach. Čo je najrýchlejšie?', o:['raz ho skopírujem (Ctrl + C) a 3× prilepím (Ctrl + V)','napíšem ho trikrát','vystrihnem ho trikrát','vložím ho ako Tvar'],
+  fb:['Zo schránky môžeš prilepiť ten istý text koľkokrát chceš.','Ide to, ale pomalšie a s rizikom preklepu.','Vystrihnutie text z pôvodného miesta odstráni.','Tvar je obrázok, nie text podpisu.']},
+ {id:'b12', t:'obj', q:'Ktoré tlačidlo na karte Vložiť vloží rámček s textom, ktorý môžeš posúvať po strane?', o:['Textové pole','Symbol','Tabuľka','Obrázky'],
+  fb:['Textové pole je rámček s textom, ktorý sa dá premiestniť kamkoľvek.','Symbol vloží jeden znak, napr. ©.','Tabuľka vloží riadky a stĺpce.','Obrázky vložia obrázok zo súboru.']},
+ {id:'b13', t:'obj', q:'Ktorá skratka vráti poslednú akciu späť?', o:['Ctrl + Z','Ctrl + S','Ctrl + V','Ctrl + C'],
+  fb:['Ctrl + Z = Späť. Zachráni ťa, keď sa pomýliš.','Ctrl + S uloží.','Ctrl + V prilepí.','Ctrl + C kopíruje.']},
+ TF('b14','obj','Po Ctrl + X je text navždy preč a nedá sa zachrániť.', false, 'Nepravda. Text je v schránke – prilepíš ho cez Ctrl + V, alebo vrátiš cez Ctrl + Z.', 'Text nie je preč – čaká v schránke.'),
+ TF('b15','obj','Ten istý text zo schránky môžem prilepiť viackrát za sebou.', true, 'Pravda. Schránka ho drží, kým neskopíruješ niečo iné.', 'Je to pravda – prilepiť môžeš viackrát.'),
+ TF('b16','obj','Keď označený text chytím myšou a potiahnem inam, presuniem ho.', true, 'Pravda. Ak pri ťahaní držíš Ctrl, text sa skopíruje.', 'Je to pravda – ťahaním myšou text presunieš.')
+];
+var BANK_BY_ID = {}; BANK.forEach(function (q) { BANK_BY_ID[q.id] = q; });
+/* in-lesson practice test: 2 questions per topic */
+var LESSON_TEST = ['o1','o5','d2','d3','f1','f9','b3','b6'];
+
+/* ===== shared single question renderer (test + trainer) ===== */
+function qOrder(q, seed) { return q.tf ? q.o.map(function (_, i) { return i; }).sort(function (a, b) { return q.o[a] === 'Pravda' ? -1 : q.o[b] === 'Pravda' ? 1 : 0; }) : shuffle(q.o.map(function (_, i) { return i; }), seed); }
+function qBlock(q, perm, chosen, act) {
+  var L = 'ABCD', ans = chosen != null;
+  var h = '<div class="opts' + (q.tf ? ' two' : '') + '" role="group">' + perm.map(function (oi, k) {
+    var cls = '', mk = q.tf ? (q.o[oi] === 'Pravda' ? 'P' : 'N') : L[k];
+    if (ans) { if (oi === 0) { cls = 'ok'; mk = '✓'; } else if (oi === chosen) { cls = 'no'; mk = '✗'; } }
+    return '<button class="opt ' + cls + '" data-a="' + act + '" data-v="' + oi + '"' + (ans ? ' aria-disabled="true"' : '') + '><span class="mk">' + mk + '</span><span>' + esc(q.o[oi]) + '</span></button>';
+  }).join('') + '</div>';
+  if (ans) {
+    h += chosen === 0 ? '<div class="fb ok" role="status"><b>Správne.</b> ' + esc(q.fb[0]) + '</div>'
+      : '<div class="fb no" role="status"><b>Prečo nie „' + esc(q.o[chosen]) + '“?</b> ' + esc(q.fb[chosen]) + '<br><b>Správne je: ' + esc(q.o[0]) + '.</b> ' + esc(q.fb[0]) + '</div>';
+  }
+  return h;
+}
+
+/* ===== S3: practice test ===== */
+function testInit() {
+  var seed = 'test' + (S.test && S.test.round || 0);
+  S.test = S.test || {};
+  S.test.round = (S.test.round || 0) + 1;
+  S.test.order = shuffle(LESSON_TEST, seed).map(function (id) { return {q:id, p:qOrder(BANK_BY_ID[id], seed + id)}; });
+  S.test.i = 0; S.test.a = []; S.test.done = false; save();
+}
+R.test = function () {
+  var T = S.test, n = LESSON_TEST.length, h = '';
+  if (!T || !T.order) {
+    h = '<div class="panel" style="max-width:760px"><h3>Dohoda o ostrom teste</h3><ul>' +
+      '<li>Ostrý test bude v <b>stredu 16. decembra</b> z tém <b>2.1 – 2.4</b> (Word).</li>' +
+      '<li>Dnešný test je cvičný: ukáže, aké typy otázok čakať. V ostrom teste budú otázky podobné, nie rovnaké.</li>' +
+      '<li>Doma si môžeš cvičiť v <a href="#s8">Trenažéri na test</a> – koľko chceš.</li></ul>' +
+      '<div class="row mt"><button class="btn" data-a="tStart">Začať cvičný test (8 otázok)</button></div></div>';
+    $('#a-test').innerHTML = h; return;
+  }
+  var dots = '<div class="tprog" aria-hidden="true">' + T.order.map(function (x, k) {
+    var a = T.a[k]; return '<i class="' + (a == null ? (k === T.i && !T.done ? 'cur' : '') : a === 0 ? 'ok' : 'no') + '"></i>';
+  }).join('') + '</div>';
+  if (T.done) {
+    var s = T.a.filter(function (a) { return a === 0; }).length, p = Math.round(s / n * 100), g = gradeOf(p);
+    var by = Object.keys(TOPSHORT).map(function (t) {
+      var idx = T.order.map(function (x, i) { return [x, i]; }).filter(function (y) { return BANK_BY_ID[y[0].q].t === t; });
+      return '<div>' + TOPSHORT[t] + '<b>' + idx.filter(function (y) { return T.a[y[1]] === 0; }).length + ' / ' + idx.length + '</b></div>';
+    }).join('');
+    var f = T.first.filter(Boolean).length;
+    h = '<div class="tcard">' + dots + '<div class="row"><span class="grade">' + p + ' %</span><div><h3>Tento pokus: ' + s + ' z ' + n + ' – na ostrom teste by to bolo orientačne „' + g[1] + '“</h3>' +
+      '<p class="small">Cvičný test sa <b>nepočíta do známky</b> – ukazuje, na koľko % by si písal teraz. Prvý pokus: <b>' + f + ' / ' + n + ' (' + Math.round(f / n * 100) + ' %)</b>.</p></div></div><div class="topics">' + by + '</div>' +
+      '<p class="mt">' + (g[0] <= 2 ? 'Výborne! Na ostrý test si doma len občas zacvič v trenažéri.' : 'Pozri sa, v ktorej téme si chyboval, a práve tú si doma precvič v trenažéri (dá sa vybrať len jedna téma).') + '</p>' +
+      '<div class="row mt"><button class="btn ghost small-b" data-a="tStart">Precvičiť znova</button><a class="btn mint small-b" href="#s4" style="text-decoration:none">Ďalej: Skicár →</a></div></div>';
+    $('#a-test').innerHTML = h; return;
+  }
+  var it = T.order[T.i], q = BANK_BY_ID[it.q], a = T.a[T.i];
+  h = '<div class="tcard">' + dots + '<div class="ttop">Otázka ' + (T.i + 1) + ' / ' + n + ' · ' + TOPICS[q.t] + '</div><p class="tq">' + esc(q.q) + '</p>' + qBlock(q, it.p, a, 'tAns');
+  if (a != null) h += '<div class="row mt"><button class="btn" data-a="tNext">' + (T.i + 1 < n ? 'Ďalšia otázka' : 'Vyhodnotiť') + '</button></div>';
+  $('#a-test').innerHTML = h + '</div>';
+};
+A.tStart = function () { testInit(); rr('test'); var c = $('#a-test'); if (c) c.scrollIntoView({block:'nearest'}); };
+A.tAns = function (el) {
+  var T = S.test; if (!T || T.done || T.a[T.i] != null) return;
+  T.a[T.i] = +el.getAttribute('data-v'); save(); rr('test');
+  var b = $('#a-test [data-a="tNext"]'); if (b) b.focus({preventScroll:true});
+};
+A.tNext = function () {
+  var T = S.test; if (T.a[T.i] == null) return;
+  if (T.i + 1 < T.order.length) { T.i++; save(); rr('test'); var o = $('#a-test .opt'); if (o) o.focus({preventScroll:true}); return; }
+  T.done = true;
+  if (!T.first) {
+    T.first = T.order.map(function (x, k) { return T.a[k] === 0; });
+    var g = T.first.filter(Boolean).length; addXP(g * 10, 'cvičný test');
+  }
+  save(); rr('test'); markDone('s3');
+};
+
+/* ===== S4: Skicár ===== */
+/* hypothesis + zoom */
+var PIX = (function () { /* 32×32 raster: blue circle ring with white inside and letter */
+  var g = [], cx = 15.5, cy = 15.5;
+  for (var y = 0; y < 32; y++) { g[y] = []; for (var x = 0; x < 32; x++) {
+    var d = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+    g[y][x] = d <= 14 ? (d >= 11 ? 1 : 2) : 0;
+  } }
+  /* simple letter G in the middle */
+  var L = ['01110','10000','10011','10001','01110'];
+  for (var r = 0; r < 5; r++) for (var c = 0; c < 5; c++) if (L[r][c] === '1') { g[11 + r * 2][11 + c * 2] = 3; g[12 + r * 2][11 + c * 2] = 3; g[11 + r * 2][12 + c * 2] = 3; g[12 + r * 2][12 + c * 2] = 3; }
+  return g;
+})();
+function pixSVG(z) {
+  var col = ['#ffffff','#2B5FD9','#DDE8FF','#1E1B3A'], k = Math.min(1, (z - 100) / 1500);
+  var w = 128 / (z / 100), cx = 16 - 13 * k, cy = 16;
+  var vx = cx - w / 2, vy = cy - w / 2, rects = '';
+  for (var y = 0; y < 32; y++) for (var x = 0; x < 32; x++) if (PIX[y][x]) rects += '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02" fill="' + col[PIX[y][x]] + '"/>';
+  var grid = z >= 800 ? '<g stroke="#00000022" stroke-width="0.04">' + (function () { var s = ''; for (var i = 0; i <= 32; i++) s += '<line x1="' + i + '" y1="0" x2="' + i + '" y2="32"/><line x1="0" y1="' + i + '" x2="32" y2="' + i + '"/>'; return s; })() + '</g>' : '';
+  return '<svg viewBox="' + vx.toFixed(2) + ' ' + vy.toFixed(2) + ' ' + w.toFixed(2) + ' ' + w.toFixed(2) + '" shape-rendering="crispEdges" aria-hidden="true"><rect x="-200" y="-200" width="432" height="432" fill="#fff"/>' + rects + grid + '</svg>';
+}
+var HYP = [['pix','z malých farebných bodiek (štvorčekov)'],['obj','z hotových tvarov, ktoré si program pamätá a dajú sa neskôr meniť']];
+var zoom = 100;
+R.hyp = function () {
+  var h = S.ans.hyp;
+  var out = h ? '<div class="sealed"><svg class="i"><use href="#i-env"/></svg>Tvoj tip je v obálke: „' + esc(HYP.filter(function (x) { return x[0] === h; })[0][1]) + '“. Teraz ho over lupou.</div>'
+    : '<p class="q" style="font-weight:800">Z čoho sa skladá obrázok, ktorý nakreslíš v Skicári?</p><div class="env">' + HYP.map(function (x) { return '<button class="opt" data-a="hyp" data-v="' + x[0] + '"><span class="mk">?</span>' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+  out += '<div class="zoomwrap mt"' + (h ? '' : ' hidden') + '><div class="zoombox" id="zbox">' + pixSVG(zoom) + '</div><div><label for="zr" style="font-weight:800">Lupa: <span id="zv">' + zoom + ' %</span></label><input id="zr" type="range" min="100" max="1600" step="100" value="' + zoom + '" data-in="zoom"><p class="small">Potiahni lupu až na 800 % a sleduj okraj kruhu.</p><div id="zres"></div></div></div>';
+  $('#a-hyp').innerHTML = out; renderZres();
+};
+function renderZres() {
+  var el = $('#zres'); if (!el) return;
+  if (!S.ans.hypSeen) { el.innerHTML = ''; return; }
+  var ok = S.ans.hyp === 'pix';
+  el.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'warn') + '" role="status"><b>' + (ok ? 'Tip sedí!' : 'Tip nesedí – nevadí, preto overujeme.') + '</b> Obrázok v Skicári sa skladá z malých štvorčekov – <b>pixelov</b>. Takému obrázku hovoríme <b>rastrový</b>. Keď kruh nakreslíš a klikneš inam, Skicár si ho už nepamätá ako kruh – zostanú len farebné body.</div>';
+}
+A.hyp = function (el) { if (S.ans.hyp) return; S.ans.hyp = el.getAttribute('data-v'); save(); toast('Tip je zalepený v obálke.'); rr('hyp'); };
+var IN = {};
+IN.zoom = function (el) {
+  zoom = +el.value; $('#zbox').innerHTML = pixSVG(zoom); $('#zv').textContent = zoom + ' %';
+  if (zoom >= 800 && !S.ans.hypSeen) { S.ans.hypSeen = 1; save(); addXP(10, 'overená hypotéza'); renderZres(); }
+};
+
+/* tools */
+var TOOLS = [
+  {id:'pencil', n:'Ceruzka', ic:'t-pencil', d:'kreslí voľnou rukou tenkú čiaru'},
+  {id:'brush', n:'Štetce', ic:'t-brush', d:'maľuje rôznymi štýlmi a hrúbkou'},
+  {id:'fill', n:'Vyplniť farbou', ic:'t-fill', d:'vyfarbí celú uzavretú plochu jedným kliknutím'},
+  {id:'text', n:'Text', ic:'t-text', d:'napíše do obrázka text'},
+  {id:'eraser', n:'Guma', ic:'t-eraser', d:'zmaže časť kresby'},
+  {id:'picker', n:'Výber farby', ic:'t-picker', d:'vezme farbu priamo z obrázka (ako kvapkadlo)'},
+  {id:'shapes', n:'Tvary', ic:'t-shapes', d:'nakreslí presnú čiaru, obdĺžnik, elipsu (kruh) a ďalšie tvary'},
+  {id:'zoom', n:'Lupa', ic:'t-zoom', d:'zväčší pohľad, obrázok sa nezmení'}
+];
+var TTASK = [
+  {t:'Nakresli presný kruh ako základ loga.', a:'shapes', tip:'Pri kreslení elipsy drž Shift – vznikne presný kruh.'},
+  {t:'Vyfarbi vnútro kruhu modrou farbou.', a:'fill', tip:'Pozor: plocha musí byť uzavretá. Ak má obrys medzeru, farba „vytečie“ von.'},
+  {t:'Napíš do loga skratku školy.', a:'text'},
+  {t:'Zmaž malú čiaru, ktorá ti ušla mimo kruhu.', a:'eraser'},
+  {t:'Potrebuješ presne tú istú modrú, akú už máš v obrázku.', a:'picker'},
+  {t:'Chceš si pozrieť malý detail zblízka.', a:'zoom'}
+];
+var toolFb = null;
+R.tools = function () {
+  var a = S.ans.tools || {}, i = 0; while (i < TTASK.length && a[i] && a[i].ok) i++;
+  var h = '';
+  if (i < TTASK.length) h += '<div class="taskbox"><span>Úloha ' + (i + 1) + ' / ' + TTASK.length + ': ' + esc(TTASK[i].t) + '</span></div>';
+  else h += '<div class="fb ok" role="status"><b>Všetky úlohy splnené – ' + (S.pts.tools ? S.pts.tools[0] : 0) + ' z 6 na prvý pokus.</b></div>';
+  h += '<div class="tools mt">' + TOOLS.map(function (t) {
+    return '<button class="tool" data-a="tool" data-v="' + t.id + '"' + (i >= TTASK.length ? ' aria-disabled="true"' : '') + ' title="' + esc(t.d) + '"><svg aria-hidden="true"><use href="#' + t.ic + '"/></svg>' + t.n + '</button>';
+  }).join('') + '</div>';
+  if (toolFb) h += '<div class="fb ' + (toolFb.ok ? 'ok' : 'no') + '" role="status">' + toolFb.t + '</div>';
+  $('#a-tools').innerHTML = h;
+};
+A.tool = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  S.ans.tools = S.ans.tools || {};
+  var a = S.ans.tools, i = 0; while (i < TTASK.length && a[i] && a[i].ok) i++;
+  if (i >= TTASK.length) return;
+  var id = el.getAttribute('data-v'), task = TTASK[i], tool = TOOLS.filter(function (t) { return t.id === id; })[0], ok = id === task.a;
+  if (!a[i]) a[i] = {first: ok ? 1 : 0};
+  if (ok) { a[i].ok = 1; toolFb = {ok:true, t:'<b>' + tool.n + '</b> – áno, ' + tool.d + '.' + (task.tip ? ' ' + task.tip : '')}; }
+  else { toolFb = {ok:false, t:'<b>' + tool.n + '</b> ' + tool.d + '. Na túto úlohu to nie je – skús iný nástroj.'}; }
+  save();
+  if (TTASK.every(function (_, k) { return a[k] && a[k].ok; }) && !S.pts.tools) {
+    var g = 0; TTASK.forEach(function (_, k) { g += a[k].first; }); setPts('tools', g, 6);
+  }
+  rr('tools'); checkS4();
+};
+
+/* logo builder */
+var LSHAPE = [['circle','Kruh'],['shield','Štít'],['square','Štvorec']];
+var LCOL = ['#2B5FD9','#0F8A45','#C3233F','#7E47DB','#D9561A'];
+var LSYM = [['book','Kniha'],['pen','Pero'],['star','Hviezda'],['none','Bez symbolu']];
+function logoCfg() { return Object.assign({shape:'circle', col:LCOL[0], txt:'GIK', sym:'book'}, S.ans.logoDraft || {}); }
+function logoSVG(c, size) {
+  var s = '', col = c.col, txt = esc((c.txt || '').toUpperCase().slice(0, 6));
+  if (c.shape === 'circle') s += '<circle cx="50" cy="50" r="44" fill="' + col + '" stroke="#1E1B3A" stroke-width="3"/>';
+  else if (c.shape === 'shield') s += '<path d="M50 5 L90 18 L86 58 Q78 84 50 96 Q22 84 14 58 L10 18 Z" fill="' + col + '" stroke="#1E1B3A" stroke-width="3"/>';
+  else s += '<rect x="8" y="8" width="84" height="84" rx="16" fill="' + col + '" stroke="#1E1B3A" stroke-width="3"/>';
+  var ty = c.sym === 'none' ? 60 : 72, fs = txt.length > 4 ? 15 : txt.length > 3 ? 19 : 24;
+  if (c.sym === 'book') s += '<path d="M28 44 Q39 38 50 44 Q61 38 72 44 L72 22 Q61 16 50 22 Q39 16 28 22 Z" fill="#fff"/><path d="M50 22v22" stroke="' + col + '" stroke-width="2"/>';
+  if (c.sym === 'pen') s += '<path d="M60 14 L68 22 L44 46 L34 48 L36 38 Z" fill="#fff"/>';
+  if (c.sym === 'star') s += '<path d="M50 14 L55 27 L69 27 L58 35 L62 48 L50 40 L38 48 L42 35 L31 27 L45 27 Z" fill="#fff"/>';
+  s += '<text x="50" y="' + ty + '" text-anchor="middle" font-family="Fredoka,Trebuchet MS,sans-serif" font-weight="700" font-size="' + fs + '" fill="#fff">' + txt + '</text>';
+  return '<svg viewBox="0 0 100 100" width="' + size + '" height="' + size + '" role="img" aria-label="Náhľad loga">' + s + '</svg>';
+}
+R.logo = function () {
+  var c = logoCfg(), saved = !!S.ans.logo, tl = (c.txt || '').trim().length;
+  var h = '<div class="builder"><div>' +
+    '<div class="bgrp"><h4>Tvar</h4><div class="row">' + LSHAPE.map(function (x) { return '<button class="pick" data-a="lg" data-k="shape" data-v="' + x[0] + '" aria-pressed="' + (c.shape === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+    '<div class="bgrp"><h4>Hlavná farba</h4><div class="row">' + LCOL.map(function (x, i) { return '<button class="sw" style="background:' + x + '" data-a="lg" data-k="col" data-v="' + x + '" aria-pressed="' + (c.col === x) + '" aria-label="Farba ' + (i + 1) + '"></button>'; }).join('') + '</div></div>' +
+    '<div class="bgrp"><h4>Text (skratka)</h4><input class="textin" maxlength="6" value="' + esc(c.txt) + '" data-in="lgtxt" aria-label="Text loga"></div>' +
+    '<div class="bgrp"><h4>Symbol</h4><div class="row">' + LSYM.map(function (x) { return '<button class="pick" data-a="lg" data-k="sym" data-v="' + x[0] + '" aria-pressed="' + (c.sym === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
+    '<div class="checks" id="lgchk">' + logoChecks(c) + '</div>' +
+    '<div class="row mt"><button class="btn mint" data-a="lgSave"' + (tl ? '' : ' disabled') + '>' + (saved ? 'Uložiť zmeny náčrtu' : 'Uložiť náčrt') + '</button>' + (saved ? '<span class="small">Náčrt je uložený. Nakresli si ho aj na pracovný list.</span>' : '') + '</div>' +
+    '</div><div><div class="preview" id="lgprev">' + logoSVG(c, 220) + '</div><div class="minis" id="lgmini"><div>' + logoSVG(c, 64) + '</div><div>' + logoSVG(c, 32) + '</div><div>' + logoSVG(c, 20) + '</div></div><p class="small" style="text-align:center">Tak bude logo vyzerať v malom (napr. na pečiatke či ikone).</p></div></div>';
+  $('#a-logo').innerHTML = h;
+};
+function logoChecks(c) {
+  var t = (c.txt || '').trim(), rows = [
+    [true, 'Najviac 3 farby (hlavná, biela, obrys) – logo je jednoduché.'],
+    [t.length > 0 && t.length <= 4, t.length > 4 ? 'Text je dlhý – v malom sa nedá prečítať. Skús najviac 4 znaky.' : t.length ? 'Krátky text – prečítaš ho aj v malom.' : 'Dopíš skratku.'],
+    [c.sym !== 'none' || t.length <= 3, c.sym === 'none' ? 'Bez symbolu: logo stojí len na písmenách – musia byť výrazné.' : 'Symbol hovorí, čo škola robí (učenie, písanie, úspech).']
+  ];
+  return rows.map(function (r) { return '<span class="' + (r[0] ? 'y' : 'n') + '">' + (r[0] ? '✓' : '!') + ' ' + esc(r[1]) + '</span>'; }).join('');
+}
+A.lg = function (el) { S.ans.logoDraft = logoCfg(); S.ans.logoDraft[el.getAttribute('data-k')] = el.getAttribute('data-v'); save(); rr('logo'); };
+IN.lgtxt = function (el) {
+  S.ans.logoDraft = logoCfg(); S.ans.logoDraft.txt = el.value.slice(0, 6); save();
+  var c = logoCfg(); $('#lgprev').innerHTML = logoSVG(c, 220);
+  $('#lgmini').innerHTML = '<div>' + logoSVG(c, 64) + '</div><div>' + logoSVG(c, 32) + '</div><div>' + logoSVG(c, 20) + '</div>';
+  $('#lgchk').innerHTML = logoChecks(c);
+  var b = $('#a-logo [data-a="lgSave"]'); if (b) b.disabled = !c.txt.trim();
+};
+A.lgSave = function () {
+  var first = !S.ans.logo; S.ans.logo = logoCfg(); save();
+  if (first) addXP(20, 'náčrt loga'); else toast('Náčrt uložený.');
+  rr('logo'); checkS4();
+};
+
+/* order */
+var OSTEPS = [
+  {id:'a', t:'Tvary: nakreslím kruh (obrys loga).'},
+  {id:'b', t:'Vyplniť farbou: vyfarbím vnútro kruhu.'},
+  {id:'c', t:'Text: napíšem skratku do stredu.'},
+  {id:'d', t:'Súbor → Uložiť ako: uložím obrázok PNG.'}
+];
+R.order = function () {
+  var seq = S.ans.order || [], checked = !!S.pts.order, list = shuffle(OSTEPS, 'order');
+  var h = '<div class="steps">' + list.map(function (s) {
+    var pos = seq.indexOf(s.id), cls = pos >= 0 ? 'set' : '';
+    if (checked) cls += OSTEPS[pos] && OSTEPS[pos].id === s.id ? ' ok' : ' no';
+    return '<button class="step ' + cls + '" data-a="ord" data-v="' + s.id + '"' + (checked ? ' aria-disabled="true"' : '') + '><span class="o">' + (pos >= 0 ? pos + 1 : '') + '</span>' + esc(s.t) + '</button>';
+  }).join('') + '</div>';
+  if (!checked) h += '<div class="row mt"><button class="btn" data-a="ordChk"' + (seq.length < 4 ? ' disabled' : '') + '>Skontrolovať</button><button class="btn ghost small-b" data-a="ordReset">Začať odznova</button></div>';
+  else h += '<div class="fb ' + (S.pts.order[0] === 4 ? 'ok' : 'warn') + '" role="status"><b>' + S.pts.order[0] + ' z 4 na správnom mieste.</b> Správne poradie: najprv <b>tvar</b>, potom <b>výplň</b> (potrebuje uzavretú plochu), potom <b>text</b> navrch a nakoniec <b>uložiť</b>. Keby si najprv napísal text a potom vypĺňal, farba by sa vliala aj do písmen.</div>';
+  $('#a-order').innerHTML = h;
+};
+A.ord = function (el) {
+  if (S.pts.order) return; S.ans.order = S.ans.order || [];
+  var id = el.getAttribute('data-v'), p = S.ans.order.indexOf(id);
+  if (p >= 0) S.ans.order.splice(p, 1); else S.ans.order.push(id);
+  save(); rr('order');
+};
+A.ordReset = function () { S.ans.order = []; save(); rr('order'); };
+A.ordChk = function () {
+  var seq = S.ans.order || []; if (seq.length < 4) return;
+  setPts('order', OSTEPS.filter(function (s, i) { return seq[i] === s.id; }).length, 4); rr('order'); checkS4();
+};
+function checkS4() { if (S.pts.tools && S.ans.logo && S.pts.order) markDone('s4'); }
+
+/* ===== S5: result ===== */
+function slug(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'ziak'; }
+function resultObj() {
+  var g = gradeOf(totalPct());
+  var o = { lesson:LESSON, name:S.name.trim(), cls:S.cls.trim(), date:new Date().toISOString().slice(0, 10), active_s:S.time.total, per_section_s:S.time.per,
+    sections_done:reqDone(), sections_total:5, tasks_pct:taskPct(), test_pct:testPct(), time_pct:timePct(), total_pct:totalPct(), grade:g[0], grade_name:g[1],
+    tasks:S.pts, test_first:S.test && S.test.first ? S.test.first.map(function (x) { return x ? 1 : 0; }) : null,
+    trainer:{answered:S.tr.total, correct:S.tr.correct, ready_pct:trReady().all} };
+  o.code = checksum(o); return o;
+}
+R.final = function () {
+  var g = gradeOf(totalPct()), testDone = !!(S.test && S.test.first);
+  var h = '<div class="form"><label>Meno a priezvisko<input data-in="name" value="' + esc(S.name) + '" autocomplete="off"></label><label>Trieda<input data-in="cls" value="' + esc(S.cls) + '" placeholder="napr. II.A" autocomplete="off"></label></div>' +
+    '<table class="sum"><tr><td>Aktívny čas</td><td id="sumTime">' + fmt(S.time.total) + ' min</td></tr>' +
+    '<tr><td>Hotové povinné šanóny</td><td>' + reqDone() + ' / 5</td></tr>' +
+    '<tr><td>Úlohy (body na prvý pokus) · 80 %</td><td>' + taskPct() + ' %</td></tr>' +
+    
+    '<tr><td>Aktívny čas · 20 %</td><td>' + timePct() + ' %</td></tr>' +
+    '<tr><td>Cvičný test (nepočíta sa do známky)</td><td>' + (testDone ? testPct() + ' %' : 'ešte nie') + '</td></tr>' +
+    '<tr><th>Spolu</th><td>' + totalPct() + ' % · <span class="grade" style="font-size:1rem;padding:0 8px">' + g[0] + '</span> ' + g[1] + '</td></tr></table>' +
+    '<div class="row mt"><button class="btn" data-a="dl"' + (testDone ? '' : ' disabled') + '><svg class="i"><use href="#i-down"/></svg>Stiahnuť výsledok</button>' +
+    (testDone ? '' : '<span class="small">Najprv dokonči cvičný test (šanón 3).</span>') + (S.dl ? '<span class="small">Stiahnuté. Ak treba, môžeš stiahnuť znova.</span>' : '') + '</div>' +
+    (IN_FRAME ? '<p class="small mt">V tomto okne sa súbor nemusí dať stiahnuť. Na hodine používaj súbor od učiteľa.</p>' : '') +
+    '<div class="cert" id="cert"><p class="small">Informatika · Sekunda · Gymnázium Ivana Kraska</p><h3>Certifikát</h3><p>Opakovanie: Textové informácie · Úvod: Skicár</p><div class="nm">' + esc(S.name || 'Tvoje meno') + '</div>' +
+    '<p>' + (S.cls ? esc(S.cls) + ' · ' : '') + rankOf(S.xp)[1] + ' · ' + S.xp + ' XP · ' + reqDone() + '/5 šanónov</p><p class="small">Miroslav Lajgút - Informatika - Sekunda</p></div>' +
+    '<div class="row mt">' + (IN_FRAME ? '<span class="small">Certifikát si odfoť alebo urob snímku obrazovky.</span>' : '<button class="btn ghost small-b" data-a="print">Vytlačiť certifikát</button>') + '</div>' +
+    '<div class="panel mt"><h3>Domáca úloha</h3><ol style="margin:0;padding-left:1.2em"><li><b>Grafika (malá):</b> dokonči náčrt loga – pozri kartu <a href="#s7">Doma: logo</a>.</li><li><b>Príprava na test 16. 12.:</b> cvič v <a href="#s8">Trenažéri na test</a>, kým nemáš pri všetkých témach „pripravený“.</li></ol></div>';
+  $('#a-final').innerHTML = h;
+};
+IN.name = function (el) { S.name = el.value.slice(0, 60); save(); var c = $('#cert .nm'); if (c) c.textContent = S.name || 'Tvoje meno'; };
+IN.cls = function (el) { S.cls = el.value.slice(0, 12); save(); };
+A.dl = function () {
+  if (!S.name.trim() || !S.cls.trim()) { toast('Vyplň meno aj triedu.'); var f = $('#a-final input'); if (f) f.focus(); return; }
+  if (!(S.test && S.test.first)) return;
+  if (!S.done.s5) markDone('s5');
+  S.dl = true; save();
+  var o = resultObj(), blob = new Blob([JSON.stringify(o, null, 2)], {type:'application/json'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = LESSON + '_' + slug(S.cls) + '_' + slug(S.name) + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('Súbor stiahnutý – odovzdaj ho podľa pokynov učiteľa.'); rr('final');
+};
+A.print = function () { if (!IN_FRAME) window.print(); };
+
+/* ===== S6: mini game ===== */
+var GITEMS = [
+  ['Napísať pozvánku s nadpisom','w'],['Nastaviť okraje strany','w'],['Zarovnať stĺpce tabulátorom','w'],['Skontrolovať pravopis','w'],['Zmeniť riadkovanie na 1,5','w'],
+  ['Zistiť počet slov v článku','w'],['Otočiť stranu na šírku','w'],['Text obteká okolo fotky','w'],['Skopírovať podpis na 3 miesta','w'],
+  ['Vyfarbiť uzavretú plochu jedným kliknutím','p'],['Nakresliť obrázok voľnou rukou ceruzkou','p'],['Zmazať časť kresby gumou','p'],['Vziať farbu z obrázka kvapkadlom','p'],
+  ['Uložiť kresbu ako obrázok PNG','p'],['Pozrieť si pixely lupou na 800 %','p'],['Nakresliť kruh so Shiftom','p'],['Namaľovať pozadie hrubým štetcom','p']
+];
+var G = {on:false, t:0, list:[], i:0, sc:0, miss:0, timer:null, fb:''};
+R.game = function () {
+  var el = $('#a-game');
+  if (!S.done.s3) { el.innerHTML = '<div class="lockmsg"><svg class="i"><use href="#i-lock"/></svg> Mini hra sa odomkne po cvičnom teste (šanón 3).</div>'; return; }
+  if (G.on) {
+    el.innerHTML = '<div class="arena"><div class="gbar"><i id="gbar" style="width:' + (G.t / 450 * 100) + '%"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><b>Body: ' + G.sc + '</b><span class="small">' + Math.ceil(G.t / 10) + ' s</span></div>' +
+      '<p class="gq">' + esc(G.list[G.i][0]) + '</p><div class="gbtns"><button class="btn sky" data-a="gAns" data-v="w">Word</button><button class="btn coral" data-a="gAns" data-v="p">Skicár</button></div><p class="small mt" style="min-height:1.4em">' + G.fb + '</p></div>';
+    return;
+  }
+  el.innerHTML = '<div class="arena"><p class="gq">Word, alebo Skicár?</p><p>Máš 45 sekúnd. Za správnu odpoveď +1, za chybnú −1.</p>' +
+    (S.game.best != null ? '<p><b>Tvoj rekord: ' + S.game.best + '</b> · odohrané hry: ' + S.game.played + '</p>' : '') +
+    '<div class="row" style="justify-content:center"><button class="btn" data-a="gStart">' + (S.game.played ? 'Hrať znova' : 'Štart') + '</button></div></div>';
+};
+A.gStart = function () {
+  G.on = true; G.t = 450; G.sc = 0; G.miss = 0; G.i = 0; G.fb = '';
+  G.list = shuffle(GITEMS, 'g' + Date.now()).concat(shuffle(GITEMS, 'h' + Date.now()));
+  clearInterval(G.timer);
+  G.timer = setInterval(function () {
+    G.t--; var b = $('#gbar'); if (b) b.style.width = (G.t / 450 * 100) + '%';
+    if (G.t % 10 === 0) { var s = $('#a-game .small'); if (s) s.textContent = Math.ceil(G.t / 10) + ' s'; }
+    if (G.t <= 0) gEnd();
+  }, 100);
+  rr('game'); var w = $('#a-game [data-v="w"]'); if (w) w.focus({preventScroll:true});
+};
+A.gAns = function (el) {
+  if (!G.on) return; var it = G.list[G.i], ok = el.getAttribute('data-v') === it[1];
+  if (ok) { G.sc++; G.fb = '✓ ' + it[0] + ' → ' + (it[1] === 'w' ? 'Word' : 'Skicár'); } else { G.sc = Math.max(0, G.sc - 1); G.fb = '✗ ' + it[0] + ' patrí do programu ' + (it[1] === 'w' ? 'Word' : 'Skicár') + '.'; }
+  G.i = (G.i + 1) % G.list.length; var v = el.getAttribute('data-v');
+  rr('game'); var b = $('#a-game [data-v="' + v + '"]'); if (b) b.focus({preventScroll:true});
+};
+function gEnd() {
+  clearInterval(G.timer); G.on = false;
+  var first = !S.game.played; S.game.played++; S.game.best = Math.max(S.game.best || 0, G.sc); save();
+  if (first) { addXP(G.sc * 3, 'mini hra'); markDone('s6'); } else toast('Hra skončila: ' + G.sc + ' bodov.');
+  rr('game');
+}
+
+/* ===== S7: homework ===== */
+R.hw = function () {
+  $('#a-hw').innerHTML = [
+    'Na pracovnom liste (úloha 3) dokresli náčrt loga načisto: tvar, farby, skratka a jeden symbol.',
+    'Skontroluj si ho podľa troch pravidiel: <b>jednoduché</b> (najviac 3 farby), <b>čitateľné aj v malom</b> (krátky text), <b>zapamätateľné</b> (jeden výrazný symbol).',
+    'Prines pracovný list na ďalšiu hodinu – podľa náčrtu budeme logo kresliť na počítači.',
+    'Zvyšok času venuj príprave na test v <a href="#s8">Trenažéri na test</a>.'
+  ].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  $('#a-bonus').innerHTML = [
+    'Otvor <b>Skicár</b> (Štart → napíš „Skicár“ alebo „Paint“).',
+    'V <b>Tvaroch</b> vyber elipsu, vyber farbu obrysu a pri ťahaní drž <kbd>Shift</kbd> – vznikne kruh.',
+    'Nástrojom <b>Vyplniť farbou</b> klikni dovnútra kruhu. Ak farba vytečie von, obrys má medzeru – vráť to cez <kbd>Ctrl + Z</kbd> a medzeru dokresli.',
+    'Nástrojom <b>Text</b> napíš skratku do stredu. Vyber veľké hrubé písmo a bielu farbu.',
+    'Pridaj symbol (napr. knihu) <b>Tvarmi</b> alebo <b>Ceruzkou</b>. Drobnosti oprav <b>Gumou</b>, detail si pozri <b>Lupou</b>.',
+    'Ulož cez <b>Súbor → Uložiť ako</b> ako obrázok PNG s názvom <span class="mono">logo_priezvisko.png</span>.'
+  ].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+};
+
+/* ===== S8: trainer ===== */
+var TR_ROUND = 10, TR_XP_CAP = 200, TEST_DAY = new Date(2026, 11, 16);
+var trMode = 'all', trCur = null;
+function trBox(id) { return S.tr.box[id] || 0; }
+function trReady() {
+  var r = {}, sumAll = 0;
+  Object.keys(TOPICS).forEach(function (t) {
+    var qs = BANK.filter(function (q) { return q.t === t; }), s = 0;
+    qs.forEach(function (q) { s += Math.min(trBox(q.id), 2) / 2; });
+    r[t] = Math.round(s / qs.length * 100); sumAll += s;
+  });
+  r.all = Math.round(sumAll / BANK.length * 100); return r;
+}
+function trMistakes() { return BANK.filter(function (q) { return S.tr.wrong[q.id] && trBox(q.id) < 2; }); }
+function trPick() {
+  var pool = trMode === 'mist' ? trMistakes() : trMode === 'all' ? BANK.slice() : BANK.filter(function (q) { return q.t === trMode; });
+  var out = [];
+  while (pool.length && out.length < TR_ROUND) {
+    var w = pool.map(function (q) { var b = trBox(q.id); return !S.tr.seen[q.id] ? 4 : b === 0 ? 6 : b === 1 ? 3 : b === 2 ? 1 : 0.4; });
+    var sum = w.reduce(function (a, b) { return a + b; }, 0), r = Math.random() * sum, k = 0;
+    while (r > w[k]) { r -= w[k]; k++; }
+    out.push(pool[k].id); pool.splice(k, 1);
+  }
+  return out;
+}
+function readyLabel(p) { return p >= 80 ? 'pripravený' : p >= 40 ? 'už to ide' : 'ešte cvič'; }
+function bar(p) { var c = p >= 80 ? 'var(--ok)' : p >= 40 ? 'var(--sun)' : 'var(--coral)'; return '<span style="display:block;height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:' + p + '%;background:' + c + '"></i></span>'; }
+R.trainer = function () {
+  var el = $('#a-trainer'), rd = trReady();
+  if (trCur && !trCur.done) {
+    var id = trCur.ids[trCur.i], q = BANK_BY_ID[id], a = trCur.a[trCur.i];
+    var dots = '<div class="tprog" aria-hidden="true">' + trCur.ids.map(function (_, k) { var x = trCur.a[k]; return '<i class="' + (x == null ? (k === trCur.i ? 'cur' : '') : x === 0 ? 'ok' : 'no') + '"></i>'; }).join('') + '</div>';
+    var h = '<div class="tcard">' + dots + '<div class="ttop">Otázka ' + (trCur.i + 1) + ' / ' + trCur.ids.length + ' · ' + TOPICS[q.t] + (S.tr.streak > 1 ? ' · séria ' + S.tr.streak + ' ✓' : '') + '</div><p class="tq">' + esc(q.q) + '</p>' + qBlock(q, trCur.perm[id], a, 'trAns');
+    if (a != null) h += '<div class="row mt"><button class="btn" data-a="trNext">' + (trCur.i + 1 < trCur.ids.length ? 'Ďalšia otázka' : 'Koniec kola') + '</button><button class="btn ghost small-b" data-a="trStop">Ukončiť kolo</button></div>';
+    el.innerHTML = h + '</div>'; return;
+  }
+  var h2 = '';
+  if (trCur && trCur.done) {
+    var ok = trCur.a.filter(function (x) { return x === 0; }).length, miss = trCur.ids.filter(function (_, k) { return trCur.a[k] != null && trCur.a[k] !== 0; });
+    h2 += '<div class="tcard" style="margin-bottom:16px"><h3>Kolo: ' + ok + ' z ' + trCur.a.filter(function (x) { return x != null; }).length + ' správne</h3>' +
+      (miss.length ? '<p class="mt"><b>Zapamätaj si:</b></p><ul style="margin:4px 0 0;padding-left:1.2em">' + miss.map(function (id) { var q = BANK_BY_ID[id]; return '<li>' + esc(q.q) + ' → <b>' + esc(q.o[0]) + '</b></li>'; }).join('') + '</ul><p class="small mt">Tieto otázky ti trenažér dá znova, kým ich dvakrát po sebe neodpovieš správne.</p>' : '<p class="mt">Bez chyby! Skvelé.</p>') + '</div>';
+  }
+  var days = Math.ceil((TEST_DAY - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 86400000);
+  h2 += '<div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Pripravenosť na test: ' + rd.all + ' % · ' + readyLabel(rd.all) + '</h3>' +
+    (days > 0 ? '<span class="tchip" style="--c:var(--sun)"><em>test</em> o ' + days + (days === 1 ? ' deň' : days < 5 ? ' dni' : ' dní') + ' (16. 12.)</span>' : days === 0 ? '<span class="tchip" style="--c:var(--sun)"><em>test</em> dnes!</span>' : '') + '</div>' + bar(rd.all) +
+    '<div class="topics" style="margin-top:14px">' + Object.keys(TOPICS).map(function (t) { return '<div style="text-align:left">' + TOPSHORT[t] + '<b>' + rd[t] + ' %</b><span class="small">' + readyLabel(rd[t]) + '</span>' + bar(rd[t]) + '</div>'; }).join('') + '</div>' +
+    '<p class="small mt">Otázka je „zvládnutá“, keď ju odpovieš správne dvakrát po sebe. Chyba ju vráti na začiatok.</p></div>';
+  var nm = trMistakes().length;
+  h2 += '<div class="mt"><p style="font-weight:800;margin-bottom:6px">Čo chceš cvičiť?</p><div class="row">' +
+    [['all','Všetky témy']].concat(Object.keys(TOPSHORT).map(function (t) { return [t, TOPSHORT[t]]; })).concat([['mist','Moje chyby (' + nm + ')']]).map(function (m) {
+      return '<button class="pick" data-a="trMode" data-v="' + m[0] + '" aria-pressed="' + (trMode === m[0]) + '"' + (m[0] === 'mist' && !nm ? ' disabled' : '') + '>' + m[1] + '</button>';
+    }).join('') + '</div>' +
+    '<div class="row mt"><button class="btn mint" data-a="trStart">' + (S.tr.rounds ? 'Ďalšie kolo' : 'Začať trénovať') + ' (' + TR_ROUND + ' otázok)</button></div>' +
+    '<p class="small mt">Odpovedané spolu: <b>' + S.tr.total + '</b> · správne: <b>' + (S.tr.total ? Math.round(S.tr.correct / S.tr.total * 100) : 0) + ' %</b> · najdlhšia séria: <b>' + S.tr.best + '</b> · v banke je ' + BANK.length + ' otázok. Do známky sa nepočíta.</p></div>';
+  el.innerHTML = h2;
+};
+A.trMode = function (el) { if (el.disabled) return; trMode = el.getAttribute('data-v'); rr('trainer'); };
+A.trStart = function () {
+  if (trMode === 'mist' && !trMistakes().length) trMode = 'all';
+  var ids = trPick(), perm = {}; ids.forEach(function (id) { perm[id] = qOrder(BANK_BY_ID[id], id + Math.random()); });
+  trCur = {ids:ids, i:0, a:[], perm:perm, done:false}; S.tr.rounds++; save(); rr('trainer');
+  var t = $('#a-trainer'); if (t) t.scrollIntoView({block:'nearest'});
+};
+A.trAns = function (el) {
+  if (!trCur || trCur.a[trCur.i] != null) return;
+  var id = trCur.ids[trCur.i], v = +el.getAttribute('data-v'); trCur.a[trCur.i] = v;
+  S.tr.seen[id] = (S.tr.seen[id] || 0) + 1; S.tr.total++;
+  if (v === 0) { S.tr.correct++; S.tr.streak++; S.tr.best = Math.max(S.tr.best, S.tr.streak); S.tr.box[id] = Math.min(3, trBox(id) + 1);
+    if ((S.tr.xp || 0) < TR_XP_CAP) { S.tr.xp = (S.tr.xp || 0) + 2; S.xp += 2; renderXP(); } }
+  else { S.tr.streak = 0; S.tr.box[id] = 0; S.tr.wrong[id] = (S.tr.wrong[id] || 0) + 1; }
+  save(); rr('trainer'); var b = $('#a-trainer [data-a="trNext"]'); if (b) b.focus({preventScroll:true});
+};
+A.trNext = function () {
+  if (!trCur || trCur.a[trCur.i] == null) return;
+  if (trCur.i + 1 < trCur.ids.length) { trCur.i++; rr('trainer'); var o = $('#a-trainer .opt'); if (o) o.focus({preventScroll:true}); return; }
+  trCur.done = true; rr('trainer'); var t = $('#a-trainer'); if (t) t.scrollIntoView({block:'nearest'});
+};
+A.trStop = function () { if (trCur) trCur.done = true; rr('trainer'); };
+
+/* ===== team ===== */
+var TEAM = [
+  {id:'ema', n:'Ema', r:'píše text pozvánky', skin:'#F2C9A0', hair:'#6B3E1F', shirt:'var(--sky)', go:'s1', q:'Pozvánku píšem vo Worde. Najprv si overme, či všetci vieme, kde čo v okne je a ako sa dokument ukladá.'},
+  {id:'samo', n:'Samo', r:'stráži formát', skin:'#E0AC7E', hair:'#1E1B3A', shirt:'var(--lime)', go:'s2', q:'Okraje, riadkovanie, obrázok s obtekaním… Viete naspamäť, na ktorej karte to je?'},
+  {id:'lea', n:'Lea', r:'skúša nanečisto', skin:'#F5D3B5', hair:'#C2410C', shirt:'var(--lilac)', go:'s3', q:'16. decembra píšeme test. Dnes si skúsime, ako bude vyzerať, a doma budeme trénovať v trenažéri.'},
+  {id:'kubo', n:'Kubo', r:'kreslí logo', skin:'#D9A47A', hair:'#3A2A1A', shirt:'var(--peach)', go:'s4', q:'Pozvánke chýba logo. Navrhnime ho a nakreslime v Skicári – dnes zatiaľ náčrt.'}
+];
+var teamSel = null;
+function ava(m) {
+  return '<svg class="ava" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="var(--paper2)" stroke="var(--line)" stroke-width="2"/>' +
+    '<path d="M12 56 Q14 40 30 40 Q46 40 48 56 Z" fill="' + m.shirt + '" stroke="var(--line)" stroke-width="2"/>' +
+    '<circle cx="30" cy="26" r="12" fill="' + m.skin + '" stroke="var(--line)" stroke-width="2"/>' +
+    (m.id === 'ema' || m.id === 'lea' ? '<path d="M17 28 Q16 11 30 12 Q44 11 43 28 Q42 18 30 18 Q20 18 17 28 Z M17 26 L15 40 L20 38 Z M43 26 L45 40 L40 38 Z" fill="' + m.hair + '"/>' : '<path d="M18 24 Q18 12 30 12 Q42 12 42 24 Q38 17 30 18 Q22 17 18 24 Z" fill="' + m.hair + '"/>') +
+    '<circle cx="25.5" cy="27" r="1.6" fill="#1E1B3A"/><circle cx="34.5" cy="27" r="1.6" fill="#1E1B3A"/><path d="M26 32 Q30 35 34 32" fill="none" stroke="#1E1B3A" stroke-width="1.6" stroke-linecap="round"/></svg>';
+}
+function renderTeam() {
+  $('#team').innerHTML = TEAM.map(function (m) { return '<button class="member" data-a="mem" data-v="' + m.id + '" aria-pressed="' + (teamSel === m.id) + '">' + ava(m) + '<b>' + m.n + '</b><small>' + m.r + '</small></button>'; }).join('');
+  var m = TEAM.filter(function (x) { return x.id === teamSel; })[0], b = $('#bubble');
+  if (!m) { b.hidden = true; return; }
+  var s = SECS.filter(function (x) { return x.id === m.go; })[0];
+  b.hidden = false; b.innerHTML = ava(m) + '<div><q>' + esc(m.q) + '</q><br><a class="go" href="#' + m.go + '">Šanón ' + s.n + ': ' + esc(s.name) + ' →</a></div>';
+}
+A.mem = function (el) { var v = el.getAttribute('data-v'); teamSel = teamSel === v ? null : v; renderTeam(); };
+
+/* ===== teacher panel ===== */
+var resRows = [], resetArm = false;
+function teacherHTML() {
+  return '<div class="tp" role="dialog" aria-modal="true" aria-labelledby="tph"><div class="row" style="justify-content:space-between"><h2 id="tph">Pre učiteľa</h2><button class="btn ghost small-b" data-a="tClose">Zavrieť</button></div><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>';
+}
+function resTable() {
+  if (!resRows.length) return '<p class="small">Zatiaľ nič nenačítané.</p>';
+  return '<table class="tt"><tr><th>Meno</th><th>Trieda</th><th>Akt. čas</th><th>Šanóny</th><th>Úlohy</th><th>Test (info)</th><th>Čas</th><th>Spolu</th><th>Známka</th><th>Trenažér</th><th>Kontrola</th></tr>' +
+    resRows.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.cls) + '</td><td>' + fmt(r.active_s) + '</td><td>' + r.sections_done + '/5</td><td>' + r.tasks_pct + ' %</td><td>' + r.test_pct + ' %</td><td>' + r.time_pct + ' %</td><td>' + r.total_pct + ' %</td><td>' + r.grade + '</td><td>' + (r.trainer ? r.trainer.ready_pct + ' %' : '–') + '</td><td>' + r._chk + '</td></tr>'; }).join('') + '</table>';
+}
+function openTeacher() { var p = $('#tpanel'); p.innerHTML = teacherHTML(); p.hidden = false; var c = p.querySelector('[data-a="tClose"]'); if (c) c.focus(); }
+function closeTeacher() { $('#tpanel').hidden = true; if (false) history.replaceState(null, '', location.pathname + location.search); }
+A.teacher = openTeacher; A.tClose = closeTeacher;
+A.board = function () { document.documentElement.classList.toggle('board'); openTeacher(); };
+A.reset1 = function () { resetArm = true; openTeacher(); };
+A.reset0 = function () { resetArm = false; openTeacher(); };
+A.reset2 = function () { resetArm = false; try { localStorage.removeItem(KEY); } catch (e) {} S = fresh(); trCur = null; renderAll(); openTeacher(); toast('Postup vymazaný.'); };
+function loadResults(files) {
+  var arr = Array.prototype.slice.call(files), left = arr.length;
+  arr.forEach(function (f) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var o = JSON.parse(rd.result);
+        o._chk = o.lesson !== LESSON ? 'iná hodina' : checksum(o) === o.code ? 'OK' : 'upravený';
+        resRows = resRows.filter(function (r) { return !(r.name === o.name && r.cls === o.cls); }); resRows.push(o);
+      } catch (e) { toast('Súbor ' + f.name + ' sa nedá načítať.'); }
+      if (--left === 0) { resRows.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'sk'); }); openTeacher(); }
+    };
+    rd.readAsText(f);
+  });
+}
+A.csv = function () {
+  if (!resRows.length) return;
+  var head = ['Meno','Trieda','Aktívny čas (min)','Šanóny','Úlohy %','Cvičný test % (info)','Čas %','Spolu %','Známka','Trenažér pripravenosť %','Kontrola'];
+  var lines = [head.join(';')].concat(resRows.map(function (r) {
+    return [r.name, r.cls, (r.active_s / 60).toFixed(1).replace('.', ','), r.sections_done + '/5', r.tasks_pct, r.test_pct, r.time_pct, r.total_pct, r.grade, r.trainer ? r.trainer.ready_pct : '', r._chk]
+      .map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(';');
+  }));
+  var blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'vysledky_' + LESSON + '.csv'; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+A.theme = function () {
+  var dark = S.theme ? S.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  S.theme = dark ? 'light' : 'dark'; save(); applyTheme();
+};
+
+/* ===== delegation ===== */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-a]'); if (!el) {
+    if (e.target.id === 'tpanel') closeTeacher();
+    return;
+  }
+  var fn = A[el.getAttribute('data-a')]; if (fn) { if (el.tagName === 'A') e.preventDefault(); fn(el, e); }
+});
+document.addEventListener('change', function (e) {
+  var el = e.target;
+  if (el.getAttribute('data-ch') && CH[el.getAttribute('data-ch')]) CH[el.getAttribute('data-ch')](el);
+  if (el.getAttribute('data-file') === 'res' && el.files && el.files.length) loadResults(el.files);
+});
+document.addEventListener('input', function (e) { var k = e.target.getAttribute('data-in'); if (k && IN[k]) IN[k](e.target); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#tpanel').hidden) closeTeacher(); });
+
+/* hidden teacher open: 5 quick clicks on logo */
+var brandClicks = [];
+$('#brand').addEventListener('click', function () {
+  var now = Date.now(); brandClicks = brandClicks.filter(function (t) { return now - t < 2000; }); brandClicks.push(now);
+  if (false) { brandClicks = []; openTeacher(); }
+});
+function onHash() { if (false) openTeacher(); renderHeader(); }
+window.addEventListener('hashchange', onHash);
+function renderHeader() { $('#teachBtn').hidden = STUDENT && true; }
+
+/* ===== init ===== */
+function renderAll() {
+  applyTheme(); renderHeader(); renderXP(); renderPath(); renderStamps(false); renderTimers(); renderTeam();
+  ['win','save','sort','keys','test','hyp','tools','logo','order','final','game','hw','trainer'].forEach(rr);
+}
+load(); renderAll();
+if (false) openTeacher();
+setInterval(tick, 1000);
+window.addEventListener('beforeunload', save);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+setInterval(function () { var s = $('#sumTime'); if (s) s.textContent = fmt(S.time.total) + ' min'; }, 5000);
+
+})();
+</script>
+<div class="ml-author" style="font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:14px 16px 18px;opacity:.75;color:inherit">© 2026 Miroslav Lajgút · Informatika · Gymnázium Ivana Kraska – Ivan Krasko Gimnázium a Obchodná akadémia – Kereskedelmi Akadémia, Rimavská Sobota<br>Všetky práva vyhradené · Použitie len so súhlasom autora · <a href="../" style="color:inherit">Všetky hodiny</a></div>
+</body>
+</html>
