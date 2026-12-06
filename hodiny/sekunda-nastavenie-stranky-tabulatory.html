@@ -1755,57 +1755,7 @@ R.s7=()=>secHead(6,'Pre rýchlych: skutočný Word a vodiace znaky – bodky, kt
 CH.real=el=>{const i=+el.dataset.v;S.real[i]=el.checked;if(el.checked) award('re_'+i,1);persist();if(REAL.every((_,k)=>S.real[k])) rr('s7')};
 DONE.s7=()=>REAL.every((_,k)=>S.real[k]);
 /* ================= teacher dialog, class results, reset, init ================= */
-const TD={
-  std:[
-    '<b>Dokument:</b> iŠVP – Informatika, gymnázium s osemročným vzdelávacím programom (ŠPÚ, 2015), časť pre 1. – 4. ročník, tematický okruh <b>Reprezentácie a nástroje – práca s textom</b>.',
-    '<b>Výkonový štandard:</b> žiak používa konkrétne nástroje editora na tvorbu a úpravu textu, vyberá vhodný nástroj, posudzuje vplyv formátovania a skrytých značiek na text, skúma nové nástroje v editore.',
-    '<b>Obsahový štandard:</b> formátovanie textu (písmo, veľkosť, hrúbka, farba, zarovnanie odseku), skryté značky formátovania a ich vplyv na štruktúru a vzhľad textu.',
-    '<b>Upozornenie:</b> nastavenie stránky (okraje, orientácia, veľkosť), riadkovanie a tabulátory nie sú v obsahovom štandarde menovite. Hodina ich zaraďuje cez výkonový štandard „skúmať nové nástroje v konkrétnom editore“. Súvis s vaším TVVP <b>overte</b> – v projekte zatiaľ nie je.',
-    'Ak sa na vašu sekundu už vzťahuje nový ŠVP (reforma), priradenie <b>overte</b>.',
-  ],
-  plan:[
-    ['0 – 5','1','Obálka s tipom, karta Rozloženie, tri zákazky. Pracovný list – úloha 1.'],
-    ['5 – 10','2','Triedenie Písmo/Odsek, laboratórium čitateľnosti, tri situácie. PL – úloha 2.'],
-    ['10 – 15','3','Experiment medzery proti tabulátoru (otvorí obálku), druhy zarážok. PL – úloha 3.'],
-    ['15 – 22','4','Test (8 otázok), meno a trieda, súhrn, stiahnutie výsledku.'],
-    ['22 – 25','5','Mini hra ako odmena. Vy medzitým zbierate pracovné listy.'],
-  ],
-  bonus:'Bonus: šanón 6 (skryté znaky, 4 min) a šanón 7 (vodiace bodky v skutočnom Worde, 6 min) – pre rýchlych, na doma alebo na začiatok ďalšej hodiny.',
-  talk:[
-    ['1 · Stránka','Ukážte vo Worde na projektore kartu <b>Rozloženie</b> → Okraje, Orientácia, Veľkosť. Pripomeňte: A5 je polovica A4; „Normálne“ okraje sú 2,54 cm, čiže 1 palec. Tip v obálke nekomentujte – overí sa v šanóne 3.'],
-    ['2 · Písmo','Ukážte rozdiel: <b>písmo</b> platí pre označené znaky (jedno slovo môže byť tučné), <b>odsek</b> sa mení celý – stačí v ňom mať kurzor. Veľkosť je v bodoch: pt = <i>point</i> (bod), 1 pt = 1/72 palca ≈ 0,35 mm, 72 pt = 2,54 cm; meria sa celá výška písma (od vrchu „h“ po spodok „g“). Nový dokument v Microsoft 365: Aptos 12 pt, riadkovanie 1,15.'],
-    ['3 · Tabulátory','Naživo: napíšte tri riadky so stĺpcami raz medzerami, raz klávesom Tab, zmeňte písmo a zapnite ¶. Potom karta Zobraziť → Pravítko, výber druhu zarážky vľavo na pravítku a klik do pravítka.'],
-    ['4 · Test','Test robia žiaci samostatne. Ukážte, kde vyplnia meno a triedu a kam odovzdajú súbor s výsledkom (napr. úloha v EduPage).'],
-    ['5 · Mini hra','Len odmena – do známky sa nepočíta. Kto ju nestihne, môže si ju zahrať doma v tom istom súbore.'],
-  ],
-  warm:[
-    'Ukážte stranu A4 na šírku: „Na ktorej karte a ktorým tlačidlom som to urobil?“ (Rozloženie → Orientácia)',
-    '„Koľko strán A5 sa zmestí na jednu A4?“ (dve)',
-    'Napíšte na tabuľu „12 pt“ a „1,15“ – čo je čo? (veľkosť písma, riadkovanie)',
-    'Nakreslite štyri značky zarážok z pravítka – žiaci ich pomenujú (ľavá, stredná, pravá, desatinná).',
-    'Ukážte program zarovnaný medzerami, ktorý sa po zmene písma rozsypal: „Čo by ste opravili?“ (medzery nahradiť tabulátorom)',
-  ],
-  tips:[
-    'V žiackom súbore sa tlačidlo „Pre učiteľa“ nezobrazuje. Panel otvoríte piatimi rýchlymi kliknutiami na logo vľavo hore (na počítači) alebo adresou, ktorá končí na <span class="mono">#ucitel</span>.',
-    'Aktívny čas sa počíta po sekundách, len keď je stránka viditeľná, má fokus a žiak za poslednú minútu klikol, písal alebo posúval. Stránka v pozadí alebo nečinný žiak sa nepočíta.',
-    'Zarážky tabulátora sa nedajú nastaviť vo Worde pre web. Žiaci potrebujú počítačovú aplikáciu Word (licencia Microsoft 365 A3).',
-    'Pás s nástrojmi je zjednodušená maketa so slovenskými názvami Wordu v Microsoft 365. Presné názvy vo vašej verzii <b>overte</b> – napríklad plný popis tlačidla Riadkovanie a názvy predvolieb okrajov (Normálne, Úzke, Široké).',
-    'Náhľad písma v laboratóriu závisí od písiem nainštalovaných v počítači (Comic Sans MS, Courier New). Ak chýbajú, prehliadač použije podobné.',
-    'Postup žiaka sa ukladá iba v jeho prehliadači a nikam sa neodosiela. Na spoločných počítačoch ho medzi triedami vymažte (nižšie) alebo nechajte žiakov pracovať v súkromnom okne.',
-    'Pri každom šanóne je časovač – spustí odpočítavanie v rohu obrazovky a na konci zapípa.',
-  ],
-  src:[
-    ['https://support.microsoft.com/sk-sk/office/nastavenie-vymazanie-alebo-odstr%C3%A1nenie-zar%C3%A1%C5%BEok-tabul%C3%A1tora-vo-worde-a8f97e27-c02e-40e2-b63f-52718d54c941','Microsoft – Nastavenie, vymazanie alebo odstránenie zarážok tabulátora (SK)'],
-    ['https://support.microsoft.com/en-au/office/set-clear-or-remove-tab-stops-in-word-a8f97e27-c02e-40e2-b63f-52718d54c941','Microsoft – Tab stops: nedajú sa nastaviť vo Worde pre web'],
-    ['https://support.microsoft.com/en-us/word/use-decimal-tabs-to-line-up-numbers-with-decimal-points','Microsoft – Desatinné zarážky'],
-    ['https://support.microsoft.com/lt-lt/office/change-the-default-line-spacing-in-word-411437a0-0646-490d-b426-a9249a78b315','Microsoft – Predvolené riadkovanie 1,15'],
-    ['https://support.microsoft.com/en-us/Word/adjust-indents-and-spacing','Microsoft – Odsadenie a medzery (riadkovanie)'],
-    ['https://support.microsoft.com/en-us/Word/training/change-margins','Microsoft – Okraje (predvolene 1 palec)'],
-    ['https://support.microsoft.com/Word/training/change-page-orientation-to-landscape-or-portrait','Microsoft – Orientácia strany'],
-    ['https://office-watch.com/2023/new-default-styles-word-powerpoint-outlook/','Office Watch – nový štýl Normálny: Aptos 12 pt'],
-    ['https://www.gymparnr.edu.sk//obsah/predmety/subory/informatika/svp8god2015.pdf','ŠPÚ – iŠVP Informatika, osemročné gymnázium (kópia na webe školy)'],
-  ],
-};
+const TD={};
 /* ---------- class results ---------- */
 let IMP=[],IMPMSG='';
 function verify(o){
@@ -1842,26 +1792,7 @@ A.csv=()=>{
 };
 let RESETQ=false;
 function renderTeacher(){
-  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} Pre učiteľa</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b">`+
-    `<section><h3>Ciele hodiny</h3><ul>${H.goals.map(g=>`<li>${g}</li>`).join('')}</ul></section>`+
-    `<section><h3>Súvis s obsahovým a výkonovým štandardom</h3><ul>${TD.std.map(x=>`<li>${x}</li>`).join('')}</ul></section>`+
-    `<section><h3>Priebeh hodiny (25 min)</h3><div class="ptwrap"><table class="ptbl"><thead><tr><th>Čas</th><th>Šanón</th><th>Čo robíme</th></tr></thead><tbody>${TD.plan.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]} · ${esc(SECS[+p[1]-1].tab)}</td><td>${p[2]}</td></tr>`).join('')}</tbody></table></div><p class="small mt">${TD.bonus}</p></section>`+
-    `<section><h3>Čo povedať pri výklade</h3><ul>${TD.talk.map(x=>`<li><b>${x[0]}:</b> ${x[1]}</li>`).join('')}</ul></section>`+
-    `<section><h3>Rozcvička na začiatok ďalšej hodiny (5 min)</h3><ol class="tol">${TD.warm.map(x=>`<li>${x}</li>`).join('')}</ol></section>`+
-    `<section><h3>Hodnotenie a pracovný list</h3><ul><li><b>Známka zo stránky:</b> test 40 % (prvý pokus) + úlohy v šanónoch 1 – 3 40 % (${TASKMAX} b, prvý pokus) + aktívny čas 20 % (100 % = 15 min).</li>`+
-      `<li><b>Stupnica:</b> výborný 100 – 90 %, chválitebný 89 – 75 %, dobrý 74 – 50 %, dostatočný 49 – 25 %, nedostatočný 24 – 0 %.</li>`+
-      `<li><b>Pracovný list (20 b):</b> 1 = 18 – 20 b, 2 = 15 – 17 b, 3 = 10 – 14 b, 4 = 5 – 9 b, 5 = 0 – 4 b. Riešenia sú v kľúči.</li>`+
-      `<li>Mini hra a bonusové šanóny dávajú len XP, do známky sa nepočítajú.</li></ul></section>`+
-    `<section><h3>Výsledky triedy</h3><p class="small">Načítajte súbory, ktoré žiaci stiahli v šanóne 4. Kontrola „OK“ znamená, že súbor nikto neupravoval; „upravený“ – údaje v súbore boli zmenené; „iná hodina“ – súbor je z inej hodiny.</p>`+
-      (INFRAME?`<p class="small">${ico('info')} V tomto náhľade sa súbory sťahovať nedajú – na spracovanie výsledkov otvorte žiacky súbor s adresou končiacou <span class="mono">#ucitel</span>.</p>`:'')+
-      `<div class="row mt"><label class="btn sky sm filebtn">${ico('upload')} Načítať súbory .json<input type="file" accept=".json,application/json" multiple data-ch="imp"></label>`+
-      `<button class="btn ghost sm" data-a="csv"${IMP.length?'':' disabled'}>${ico('download')} Export CSV pre Excel</button>${IMP.length?`<button class="btn ghost sm" data-a="impClear">${ico('x')} Vyčistiť</button>`:''}</div>`+
-      (IMPMSG?`<p class="small mt">${esc(IMPMSG)}</p>`:'')+`<div class="mt">${impTable()}</div></section>`+
-    `<section><h3>Tipy</h3><ul>${TD.tips.map(x=>`<li>${x}</li>`).join('')}</ul></section>`+
-    `<section><label class="row" style="cursor:pointer"><input type="checkbox" data-ch="board" ${document.documentElement.classList.contains('board')?'checked':''} style="width:20px;height:20px;accent-color:var(--mint)"> <b>${ico('board')} Režim tabule – väčšie písmo pre projektor</b></label></section>`+
-    `<section><h3>Nový žiak na tomto zariadení</h3>${RESETQ?`<div class="fb warn"><p><b>Naozaj? Zmažú sa XP, odpovede, aktívny čas aj meno.</b></p><div class="row mt"><button class="btn coral sm" data-a="tresetYes">${ico('reset')} Áno, vymazať</button><button class="btn ghost sm" data-a="tresetNo">Nie</button></div></div>`:`<button class="btn ghost sm" data-a="treset">${ico('reset')} Vymazať postup na tomto zariadení</button>`}</section>`+
-    `<section><h3>Zdroje faktov (november 2026)</h3><ul>${TD.src.map(s=>`<li><a href="${s[0]}" target="_blank" rel="noopener noreferrer">${s[1]}</a></li>`).join('')}</ul></section>`+
-    `<p class="small">${esc(AUTHOR)}</p></div>`;
+  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} Pre učiteľa</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b"><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>`;
 }
 function teacherPaint(){const d=$('#tdlg'),f=grabFocus(d);d.innerHTML=renderTeacher();putFocus(d,f)}
 A.teacher=()=>{const d=$('#tdlg');RESETQ=false;d.innerHTML=renderTeacher();

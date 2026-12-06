@@ -1155,66 +1155,9 @@ tfAct('myths','s7',MYTHS);
 SECR.s7=()=>`<p class="lead">${tr(['Pre rýchlych: rozoznáte pravdu od mýtu? O Linuxe koluje veľa povier.','A gyorsaknak: meg tudjátok különböztetni az igazat a tévhittől? A Linuxról sok babona kering.'])}</p>${actBox('myths','kindMyth',['Pravda, či mýtus?','Igaz vagy tévhit?'],tfRender('myths',MYTHS))}`;
 /* ================= Panel Pre učiteľa (po slovensky), výsledky triedy, init ================= */
 let CLASS=[];let resetArm=0;
-const SRC=[
-  ['Ubuntu 26.04 LTS – release notes (vydané 23. 4. 2026, podpora do apríla 2031)','https://documentation.ubuntu.com/release-notes/26.04/'],
-  ['Canonical: Ubuntu 26.04 LTS je postavené na jadre Linux 7.0','https://canonical.com/blog/canonical-releases-ubuntu-26-04-lts-resolute-raccoon'],
-  ['Debian 13 „trixie“ – vydané 9. 8. 2025, podpora do 30. 6. 2030','https://www.debian.org/releases/stable'],
-  ['Linux Mint – Monthly News, marec 2026 (dlhší vývojový cyklus, ďalšia verzia na Vianoce 2026)','https://blog.linuxmint.com/?p=5019'],
-  ['It’s FOSS: Linux Mint 27 „Adrien“ namiesto Mint 23 (14. 10. 2026)','https://itsfoss.com/news/linux-mint-27-announced/'],
-  ['Fedora Magazine: Announcing Fedora Linux 45','https://fedoramagazine.org/announcing-fedora-linux-45/'],
-  ['Linuxiac: StatCounter jún 2026 – Linux 4,39 % desktopov vo svete','https://linuxiac.com/windows-drops-un'],
-  ['PCWorld: nárast podielu Linuxu v júli 2026 je pravdepodobne skreslený botmi','https://www.pcworld.com/article/3204830/linux-didnt-actually-hit-10-percent-market-share-blame-bots.html'],
-  ['CommandLinux: Linux na 100 % superpočítačov TOP500 od novembra 2017 (overte aj na top500.org)','https://commandlinux.com/statistics/linux-in-top500-supercomputers-statistics/'],
-  ['ŠPÚ: ŠVP Informatika – gymnázium so 4-ročným programom (2015)','https://www.gymparnr.edu.sk//obsah/predmety/subory/informatika/svp4god2015.pdf'],
-];
+const SRC=[];
 function teacherHTML(){
-  const rows=CLASS.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.cls)}</td><td>${mmss(c.active||0)}</td><td>${(c.secs||[]).length}</td><td>${c.tasks??'–'} %</td><td>${c.test==null?'–':c.test+'/'+(c.testMax||8)}</td><td>${c.time??'–'} %</td><td><b>${c.total??'–'} %</b></td><td>${c.grade??'–'}</td><td class="${c.chk==='OK'?'ok-t':c.chk==='upravený'?'bad-t':'warn-t'}">${esc(c.chk)}</td></tr>`).join('');
-  return `<div class="dh"><h2 id="tdlgT">Pre učiteľa</h2><button class="btn small ghost" data-a="tp:close">Zavrieť</button></div><div class="db">
-  <h3>Ciele hodiny</h3><ul><li>Žiak vysvetlí rozdiel medzi jadrom Linux a distribúciou a pojem otvorený zdrojový kód (GNU GPL).</li><li>Pozná hlavné rodiny distribúcií (Debian/Ubuntu/Mint, Fedora, Arch) a vyberie distribúciu podľa potreby; vysvetlí LTS, repozitár, správcu balíkov, live USB.</li><li>Opíše pracovnú plochu Ubuntu (GNOME) a porovná ju s Windows a s prostredím Cinnamon/KDE.</li><li>Zapíše cestu k súboru v Linuxe a vie, že Linux rozlišuje veľké a malé písmená.</li></ul>
-  <h3>Súvis so štandardom (ŠVP gymnázium, 4-ročné štúdium, 2015)</h3>
-  <p><b>Softvér a hardvér – práca v operačnom systéme.</b> Obsahový štandard: operačný systém, jeho úloha a služby; aplikácie. Výkonový štandard: používať nástroje OS a prispôsobiť pracovné prostredie, skúmať nové možnosti OS, porovnať prostredia (Linux × Windows).<br>
-  <b>Softvér a hardvér – práca so súbormi a priečinkami:</b> cesta k súboru, štruktúra priečinkov (nadväzuje na hodinu Súbory a priečinky).<br>
-  <b>Informačná spoločnosť:</b> softvérové licencie, otvorený zdrojový kód (GPL), legálne používanie softvéru.<br>
-  <span class="warn-t">Overte</span> presné formulácie a zaradenie podľa vášho TVVP (v projekte zatiaľ nie je nahraný). Nad rámec štandardu: bonus Terminál (príkazy pwd, ls, cd, mkdir) – je len pre rýchlych a do známky sa nepočíta.</p>
-  <h3>Priebeh (25 min)</h3><div class="tblw"><table><tr><th>Čas</th><th>Šanón</th><th>Čo robia žiaci</th></tr>
-   <tr><td>0 – 5</td><td>1 Čo je Linux</td><td>jadro × distribúcia, vrstvy, open source; tip do obálky (TOP500); triedenie 8 položiek; PL 1</td></tr>
-   <tr><td>5 – 10</td><td>2 Distribúcie</td><td>rodiny Debian/Fedora/Arch, LTS; otvorenie obálky; poradňa (5 situácií); spájanie pojmov; PL 2</td></tr>
-   <tr><td>10 – 15</td><td>3 Prostredie</td><td>popis očíslovanej plochy Ubuntu (6 častí), slovník Windows → Linux, cesty; PL 3</td></tr>
-   <tr><td>15 – 22</td><td>4 Test</td><td>8 otázok, meno, stiahnutie výsledku (.json) – ešte pred hrou, osvedčenie</td></tr>
-   <tr><td>22 – 25</td><td>5 Mini hra</td><td>Linuxový triedič (45 s, odomkne sa po teste, do známky sa nepočíta)</td></tr>
-   <tr><td>rýchli / doma</td><td>6 – 7 bonus</td><td>simulovaný terminál (5 krokov), pravda/mýtus o Linuxe</td></tr></table></div>
-  <h3>Čo povedať pri výklade</h3><ul>
-   <li><b>Šanón 1:</b> Linux = motor auta (jadro). Distribúcia = celé auto: karoséria (prostredie), výbava (aplikácie), servisná knižka (aktualizácie). Linus Torvalds 1991, GPL: kód je verejný a úpravy musia ostať verejné. Linux je všade – Android, servery, všetkých 500 superpočítačov TOP500 – len na desktopoch je menšinový (StatCounter 2026: zhruba 4 – 7 %, čísla kolíšu).</li>
-   <li><b>Šanón 2:</b> distribúcie tvoria rodokmeň: Debian → Ubuntu → Mint. Výber podľa používateľa: začiatočník z Windows → Mint, server → Debian/Ubuntu LTS, najnovší softvér → Fedora, slabé PC → ľahké prostredie (Lubuntu, Xfce). LTS = 5 rokov aktualizácií (Ubuntu 26.04 do 4/2031). Programy z repozitára, nie zo stránok s .exe. Vyskúšať sa dá z live USB.</li>
-   <li><b>Šanón 3:</b> ukážte plochu GNOME: horná lišta (vľavo prehľad aktivít/plochy, v strede čas a upozornenia, vpravo systémová ponuka), vľavo dok, dole v doku mriežka aplikácií, kláves Super. Mint/KDE vyzerajú ako Windows. Cesty: žiadne C:, koreň /, domov /home/meno, lomka /, Foto.jpg ≠ foto.jpg, skryté súbory s bodkou.</li></ul>
-  <h3>5-minútová rozcvička na začiatok ďalšej hodiny</h3><ol>
-   <li>Linux v užšom zmysle je… (jadro OS) a distribúcia je… (jadro + nástroje + prostredie + aplikácie)</li>
-   <li>Vymenujte dve distribúcie z rodiny Debian. (Ubuntu, Linux Mint, Kubuntu…)</li>
-   <li>Čo znamená LTS a dokedy má podporu Ubuntu 26.04? (dlhodobá podpora, do apríla 2031)</li>
-   <li>Prepíšte cestu C:\\Users\\Lilla\\Dokumenty do Linuxu. (/home/lilla/Dokumenty)</li>
-   <li>Ktorým klávesom otvoríte v GNOME prehľad aktivít? (Super / kláves Windows)</li></ol>
-   <p class="note">Bonus na 1 min: kto má Android, nájde v telefóne verziu jadra Linux (domáca úloha).</p>
-  <h3>Hodnotenie a pracovný list</h3>
-  <p><b>Stránka:</b> test 40 % (prvý pokus, 8 otázok) + úlohy povinných šanónov 1 – 3 40 % (body na prvý pokus, spolu 32 b.) + aktívny čas 20 % (15 min = 100 %). Mini hra a bonusy sa nepočítajú.<br>
-  <b>Stupnica INF:</b> výborný 100 – 90 %, chválitebný 89 – 75 %, dobrý 74 – 50 %, dostatočný 49 – 25 %, nedostatočný 24 – 0 %.<br>
-  <b>Pracovný list:</b> 20 b. (1: 6 b., 2: 6 b., 3: 8 b.), stupnica 20 – 18 / 17 – 15 / 14 – 10 / 9 – 5 / 4 – 0 b. Kľúč je v samostatnom súbore.</p>
-  <h3>Výsledky triedy</h3>
-  <p>Načítajte súbory <code>.json</code>, ktoré žiaci stiahli v šanóne 4 (naraz aj viac).${INFRAME?' <span class="warn-t">V tomto náhľade (artifact) súbory načítate, ale export CSV sa stiahnuť nedá – na export otvorte žiacky súbor s adresou končiacou #ucitel.</span>':''}</p>
-  <div class="row"><input type="file" id="tpFiles" accept=".json,application/json" multiple><button class="btn small" data-a="tp:csv" ${CLASS.length?'':'aria-disabled="true"'}>${ic('download')}Export CSV (Excel)</button><button class="btn small ghost" data-a="tp:clear" ${CLASS.length?'':'aria-disabled="true"'}>Vyprázdniť tabuľku</button></div>
-  ${CLASS.length?`<div class="tblw"><table><tr><th>Meno</th><th>Trieda</th><th>Aktívny čas</th><th>Šanóny</th><th>Úlohy</th><th>Test</th><th>Čas</th><th>Spolu</th><th>Známka</th><th>Kontrola</th></tr>${rows}</table></div>`:'<p class="note">Zatiaľ nič nenačítané.</p>'}
-  <h3>Tipy</h3><ul>
-   <li><b>Žiacky súbor</b> nemá tlačidlo Pre učiteľa. Panel otvoríte <b>piatimi rýchlymi kliknutiami na logo</b> vľavo hore alebo adresou končiacou <code>#ucitel</code>.</li>
-   <li><b>Aktívny čas</b> sa počíta len vtedy, keď je stránka viditeľná, okno má fokus a žiak za poslednú minútu klikol, písal alebo posúval.</li>
-   <li>Postup sa ukladá len v prehliadači. Na spoločných počítačoch ho medzi triedami vymažte (nižšie) alebo nech žiaci pracujú v súkromnom okne.</li>
-   <li>Ak máte možnosť, ukážte na projektore Ubuntu alebo Mint z live USB či vo virtuálnom počítači – žiaci Linux na školských PC nemajú. Obrázok plochy v hodine je zjednodušená ilustrácia, nie snímka obrazovky.</li>
-   <li><b>Maďarské termíny na kontrolu:</b> „rendszermag (kernel)“, „disztribúció“ (v zadaní bolo „terjesztés“ – to je skôr všeobecné „šírenie“, pre Linux sa používa „disztribúció“), „asztali környezet“, „csomagkezelő“, „tároló (repozitár)“, „gyökérkönyvtár“, „saját mappa“. Popisy prvkov GNOME („Tevékenységek“, „Fájlok“, „Beállítások“) sa môžu líšiť podľa verzie prekladu – overte v systéme.</li>
-   <li>Názvy verzií a dátumy sú k novembru 2026. Linux Mint 27 je ohlásený na Vianoce 2026 – po vydaní ho môžete doplniť.</li>
-   <li>Maďarské názvy známok sú podľa slovenskej stupnice: jeles (1), dicséretes (2), jó (3), elégséges (4), elégtelen (5).</li></ul>
-  <h3>Režim tabule a vymazanie postupu</h3>
-  <div class="row"><button class="btn small ghost" data-a="tp:board">${document.documentElement.classList.contains('board')?'Vypnúť':'Zapnúť'} režim tabule (väčšie písmo)</button>
-   <button class="btn small ${resetArm?'':'ghost'}" data-a="tp:reset">${resetArm?'Naozaj vymazať? Kliknite znova':'Vymazať postup v tomto prehliadači'}</button></div>
-  <h3>Zdroje (overené november 2026)</h3><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
-  <p class="note">${esc(T.author[0])}</p></div>`;
+  return `<div class="dh"><h2 id="tdlgT">Pre učiteľa</h2><button class="btn small ghost" data-a="tp:close">Zavrieť</button></div><div class="db"><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>`;
 }
 function openTeacher(){const d=$('#tdlg');d.innerHTML=teacherHTML();if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}}
 function onTeacher(v){

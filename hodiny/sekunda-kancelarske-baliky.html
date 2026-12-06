@@ -2201,56 +2201,10 @@ A.certPrint=()=>{if(INFRAME) return;const cp=$('#certPrint');cp.innerHTML=certHt
   try{window.print()}catch(e){}setTimeout(off,1500)};
 DONE.s8=()=>S.test.done;
 /* ================= teacher dialog, reset, init ================= */
-const TD={
-  h:['Pre učiteľa','Tanároknak'],
-  goalsH:['Ciele hodiny','Az óra céljai'],
-  planH:['Priebeh hodiny (45 min)','Az óra menete (45 perc)'],
-  cols:[['Čas','Šanón','Čo robíme'],['Idő','Dosszié','Mit csinálunk']],
-  plan:[
-    ['0–4','1',['E-mail od Dávida, tip do zalepenej obálky, anketa zdvihnutím rúk.','Dávid e-mailje, tipp lezárt borítékba, szavazás kézfeltartással.']],
-    ['4–11','2',['Kufrík, galéria programov, dvojčatá, výber programu k úlohe.','Aktatáska, programgaléria, ikrek, programválasztás a feladathoz.']],
-    ['11–19','3',['Súboj balíkov, zdrojový kód, semafor (trieda hlasuje), kalkulačka cien.','A csomagok párbaja, forráskód, jelzőlámpa (az osztály szavaz), árkalkulátor.']],
-    ['19–29','4',['Simulátor – overenie tipu, krabica ZIP, prípony, Uložiť ako.','Szimulátor – a tipp ellenőrzése, ZIP-doboz, kiterjesztések, Mentés másként.']],
-    ['29–33','5',['Skratkový ninja – súťaž o najlepší čas.','Gyorsbillentyű-nindzsa – verseny a legjobb időért.']],
-    ['33–41','8',['Záverečný test, certifikát, sebahodnotenie.','Záró teszt, oklevél, önértékelés.']],
-    ['41–45','8',['Výstupný lístok a zadanie domácej úlohy.','Kilépőcédula és a házi feladat kiadása.']],
-  ],
-  bonus:['Bonus: šanón 6 (divadlo, 8 min) a šanón 7 (mýty, 4 min) – pre rýchlejšie triedy alebo na ďalšiu hodinu.','Bónusz: a 6. dosszié (szerepjáték, 8 perc) és a 7. dosszié (tévhitek, 4 perc) – gyorsabb osztályoknak vagy a következő órára.'],
-  tipsH:['Tipy','Tippek'],
-  tips:[
-    ['Žiacka verzia súboru tlačidlo „Pre učiteľa“ nezobrazuje. Panel otvoríte piatimi rýchlymi kliknutiami na logo vľavo hore alebo adresou, ktorá končí na #ucitel.','A diákverzió nem mutatja a „Tanároknak” gombot. A panel a bal felső logóra leadott öt gyors kattintással vagy a #ucitel végű címmel nyitható meg.'],
-    ['Divadlo (šanón 6) hrajte pred tabuľou: štyria žiaci v rolách, trieda je porota.','A szerepjátékot (6. dosszié) a tábla előtt játsszátok: négy diák szerepel, az osztály a zsűri.'],
-    ['Semafor a mýty sa dajú robiť hromadne – trieda hlasuje rukou alebo zelenou a červenou kartičkou.','A jelzőlámpa és a tévhitek közösen is mehetnek – az osztály kézfeltartással vagy zöld és piros kártyával szavaz.'],
-    ['Pokus so ZIP na skutočnom PC potrebuje zapnuté zobrazovanie prípon súborov. Pracujte s kópiou súboru.','A valódi gépen végzett ZIP-kísérlethez be kell kapcsolni a fájlkiterjesztések megjelenítését. A fájl másolatával dolgozzatok.'],
-    ['Ceny sú z microsoft.com/sk-sk (október 2026). Ak sa zmenia, žiaci ich v kalkulačke prepíšu.','Az árak a microsoft.com/sk-sk oldalról valók (2026. október). Ha változnak, a diákok átírhatják őket a kalkulátorban.'],
-    ['Simulátor otvárania je zjednodušený – skutočné posuny závisia od písma, obrázkov a makier v dokumente.','A megnyitás-szimulátor leegyszerűsített – a valódi elcsúszások a dokumentum betűtípusaitól, képeitől és makróitól függnek.'],
-    ['Pri každom šanóne je časovač – spustí odpočítavanie v rohu obrazovky a na konci zapípa.','Minden dossziénál van időzítő – visszaszámlálást indít a képernyő sarkában, és a végén sípol.'],
-    ['Postup žiaka sa ukladá iba v jeho prehliadači a nikam sa neodosiela. Na zdieľanom počítači ho na konci vymažte (nižšie).','A diák haladása csak a saját böngészőjében mentődik, és sehová sem küldődik. Közös gépen a végén töröljétek (lent).'],
-  ],
-  boardL:['Režim tabule – väčšie písmo pre projektor','Táblamód – nagyobb betűk a projektorhoz'],
-  resetH:['Nový žiak na tomto zariadení','Új diák ezen az eszközön'],
-  resetB:['Vymazať postup na tomto zariadení','A haladás törlése ezen az eszközön'],
-  resetQ:['Naozaj? Zmažú sa XP, odpovede aj meno na certifikáte.','Biztosan? Törlődik az XP, a válaszok és az oklevélen lévő név.'],
-  yes:['Áno, vymazať','Igen, törlés'],no:['Nie','Mégse'],
-  resetDone:['Postup bol vymazaný.','A haladás törölve.'],
-  srcH:['Zdroje faktov (október 2026)','A tények forrásai (2026. október)'],
-  src:[
-    ['https://www.microsoft.com/sk-sk/microsoft-365/compare-all-microsoft-office-products',['Microsoft – porovnanie produktov a ceny (SK)','Microsoft – termékek és árak összehasonlítása (SK)']],
-    ['https://www.microsoft.com/en-gb/microsoft-365/free-office-online-for-the-web',['Microsoft – bezplatný Office na webe','Microsoft – ingyenes webes Office']],
-    ['https://borncity.com/blog/?p=328813',['Born City – vydanie LibreOffice 26.8 (august 2026)','Born City – megjelent a LibreOffice 26.8 (2026. augusztus)']],
-    ['https://www.heise.de/en/news/Goodbye-Microsoft-Schleswig-Holstein-relies-on-Open-Source-and-saves-millions-11105459.html',['heise – Šlezvicko-Holštajnsko prechádza na open source','heise – Schleswig-Holstein nyílt forráskódra vált']],
-    ['https://www.theregister.com/2024/04/04/germanys_northernmost_state_ditches_windows/',['The Register – 30 000 počítačov na úradoch','The Register – 30 000 hivatali számítógép']],
-  ],
-};
+const TD={h:'Pre učiteľa',none:'',rc:[],impBad:'',resetDone:''};
 let RESETQ=false;
 function renderTeacher(){
-  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} ${tr(TD.h)}</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b">`+
-    `<section><h3>${tr(TD.goalsH)}</h3><ul>${H.goals.map(g=>`<li>${tr(g)}</li>`).join('')}</ul></section>`+
-    `<section><h3>${tr(TD.planH)}</h3><div class="ptwrap"><table class="ptbl"><thead><tr>${TD.cols[LI].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${TD.plan.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]} · ${esc(tr(SECS[+p[1]-1].tab))}</td><td>${tr(p[2])}</td></tr>`).join('')}</tbody></table></div><p class="small mt">${tr(TD.bonus)}</p></section>`+
-    `<section><h3>${tr(TD.tipsH)}</h3><ul>${TD.tips.map(x=>`<li>${tr(x)}</li>`).join('')}</ul></section>`+
-    `<section><label class="row" style="cursor:pointer"><input type="checkbox" data-ch="board" ${document.documentElement.classList.contains('board')?'checked':''} style="width:20px;height:20px;accent-color:var(--mint)"> <b>${ico('board')} ${tr(TD.boardL)}</b></label></section>`+
-    `<section><h3>${tr(TD.resetH)}</h3>${RESETQ?`<div class="fb warn"><p><b>${tr(TD.resetQ)}</b></p><div class="row mt"><button class="btn coral sm" data-a="tresetYes">${ico('reset')} ${tr(TD.yes)}</button><button class="btn ghost sm" data-a="tresetNo">${tr(TD.no)}</button></div></div>`:`<button class="btn ghost sm" data-a="treset">${ico('reset')} ${tr(TD.resetB)}</button>`}</section>`+
-    `<section><h3>${tr(TD.srcH)}</h3><ul>${TD.src.map(s=>`<li><a href="${s[0]}" target="_blank" rel="noopener noreferrer">${tr(s[1])}</a></li>`).join('')}</ul></section></div>`;
+  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} Pre učiteľa</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b"><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>`;
 }
 function teacherPaint(){const d=$('#tdlg'),f=grabFocus(d);d.innerHTML=renderTeacher();putFocus(d,f)}
 A.teacher=()=>{const d=$('#tdlg');RESETQ=false;d.innerHTML=renderTeacher();

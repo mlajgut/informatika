@@ -1880,76 +1880,7 @@ A.help=el=>{const [id,k]=el.dataset.v.split(':'),x=HELP.find(h=>h.id===id);if(S.
 DONE.s8=()=>S8.real.filter((_,i)=>S.real[i]).length>=6&&HELP.every(h=>S.help[h.id]);
 
 /* ================= panel pre učiteľa, výsledky triedy, sledovanie aktivity, init ================= */
-const TD={
-  h:'Pre učiteľa',
-  stdH:'Súvis s obsahovým a výkonovým štandardom',
-  std:[
-    '<b>iŠVP Informatika – gymnázium s osemročným vzdelávacím programom (ŠPÚ)</b>, oblasť <b>Reprezentácie a nástroje – práca s textom</b>.',
-    '<b>Výkonový štandard:</b> žiak vie/dokáže používať konkrétne nástroje editora na tvorbu a úpravu textu; orientovať sa v prostredí textového editora. <span class="unc">overte presné znenie</span>',
-    '<b>Obsahový štandard:</b> textový editor, jeho prostredie (okno, pás s nástrojmi, karty, stavový riadok), zobrazenia dokumentu. <span class="unc">overte v TVVP</span>',
-    'Hodina pripravuje pôdu pre ďalšie témy práce s textom (písanie, označovanie, formátovanie). Karty Referencie a Korešpondencia sa len <b>spomínajú</b> – nepreberajú sa, sú nad rámec sekundy.',
-    'Váš TVVP v projekte zatiaľ nie je nahraný, preto zaradenie do tematického celku overte.',
-  ],
-  planH:'Priebeh hodiny (30 min)',
-  cols:['Čas','Šanón','Čo robíme'],
-  plan:[
-    ['0–3','1','Adamova obrazovka na projektore, tip do obálky (PL 1), anketa zdvihnutím rúk.'],
-    ['3–11','2','Krátky výklad pri projektore (2 min), potom prieskum okna a popis častí (PL 2).'],
-    ['11–19','3','Karty, zbalenie pásu – otvorí sa obálka (PL 1 doplniť), triedenie príkazov (PL 3).'],
-    ['19–24','4','Simulátor stavového riadka, zobrazenia, lupa, kvíz (PL 4).'],
-    ['24–29','5','Test (prvý pokus do známky), meno a trieda, stiahnuť výsledok, PL 5.'],
-    ['29–30','–','Odovzdanie výsledkov a zber pracovných listov.'],
-  ],
-  bonus:'Bonus pre rýchlych: šanón 6 (mýty), 7 (hľadačka na čas) a 8 (osem krokov v skutočnom Worde + poradňa). Šanón 8 sa hodí aj ako začiatok ďalšej hodiny.',
-  sayH:'Čo povedať pri výklade',
-  say:[
-    ['sun','<b>1 · Poplach:</b> Ukážte Adamovu obrazovku a nič neprezraďte. Každý si zapíše tip – odpoveď objavia sami v šanóne 3.'],
-    ['sky','<b>2 · Mapa okna:</b> Prejdite okno zhora nadol: titulný pruh a Rýchly prístup → karty → pás s nástrojmi a skupiny → pracovná plocha s kurzorom → stavový riadok a lupa. Prirovnanie: dokument je zošit, pás je peračník a karty sú jeho priehradky.'],
-    ['mint','<b>3 · Pás:</b> Karta = zásuvka, skupina = priečinok, tlačidlo = nástroj. Ukážte dvojklik na kartu: pás zmizne a vráti sa. Najviac budeme používať kartu Domov.'],
-    ['coral','<b>4 · Stavový riadok:</b> Lupa nemení dokument, len pohľad. Režim čítania nie je na písanie. Počet slov netreba počítať – je dole.'],
-    ['rose','<b>5 · Test:</b> Do známky ide prvý pokus. Skontrolujte, že každý vyplnil meno a triedu a stiahol súbor.'],
-  ],
-  warmH:'Rozcvička na začiatok ďalšej hodiny (5 min)',
-  warm:[
-    '<b>2 min:</b> Na projektor dajte obrázok okna s číslami 1 – 8 (ten istý ako na pracovnom liste). Žiaci napíšu názvy častí na papierik.',
-    '<b>2 min – rýchla päťka ústne:</b> Kde zistím počet slov? · Ako vrátim zbalený pás? · Na ktorej karte je Obrázok? · Čo robí lupa? · Kde je Uložiť ako?',
-    '<b>1 min:</b> Spoločná kontrola – kto mal 8 z 8, zdvihne ruku.',
-  ],
-  gradeH:'Hodnotenie a pracovný list',
-  grade:[
-    'Známka zo stránky = <b>test 40 %</b> (prvý pokus) + <b>úlohy povinných šanónov 40 %</b> (body na prvý pokus) + <b>aktívny čas 20 %</b> (100 % = aspoň 18 minút aktívnej práce).',
-    'Stupnica: výborný 100 – 90 %, chválitebný 89 – 75 %, dobrý 74 – 50 %, dostatočný 49 – 25 %, nedostatočný 24 – 0 %.',
-    'Pracovný list hodnoťte zvlášť podľa kľúča (body sú na liste) tou istou stupnicou.',
-  ],
-  resH:'Výsledky triedy',
-  resHow:'Žiaci odovzdajú stiahnuté súbory (napr. ako prílohu úlohy v EduPage). Tu ich načítate všetky naraz. Nič sa nikam neposiela – zoznam ostane len v tomto prehliadači.',
-  frame:'Tu v Claude sa tabuľka CSV nestiahne. Výsledky triedy spracujte v žiackom súbore: otvorte ho v prehliadači a na koniec adresy pridajte #ucitel (alebo 5× rýchlo kliknite na logo).',
-  impL:'Načítať súbory žiakov (.json)',csv:'Stiahnuť tabuľku (CSV pre Excel)',clr:'Vymazať zoznam',
-  impN:'Načítaných žiakov: {n}',impBad:'Tento súbor sa nedal načítať: {f}',none:'Zatiaľ žiadne výsledky.',
-  rc:['Meno','Trieda','Aktívny čas','Šanóny','Úlohy','Test','Čas','Spolu','Známka','Kontrola'],
-  sigOk:'OK',sigBad:'upravený',other:'iná hodina',
-  tipsH:'Tipy',
-  tips:[
-    'Žiacka verzia nezobrazuje tlačidlo „Pre učiteľa“. Panel otvoríte piatimi rýchlymi kliknutiami na logo vľavo hore alebo adresou, ktorá končí na #ucitel.',
-    'Názvy kariet a skupín zodpovedajú slovenskému Wordu v Microsoft 365, maketa je však zjednodušená. Pred hodinou ju porovnajte so školským počítačom – v inej verzii (napríklad Word pre web) sa niektoré názvy môžu líšiť.',
-    'Aktívny čas sa počíta, len keď je stránka otvorená v popredí a žiak v poslednej minúte klikol, písal alebo posúval. Ukazuje aktivitu, nie pozornosť – porovnajte ho s pracovným listom. Prílišná rýchlosť (všetko za pár minút) je tiež signál.',
-    'Výsledkový súbor má kontrolný kód. Ak ho niekto ručne upraví, v tabuľke uvidíte „upravený“. Je to ochrana proti náhodnému prepisovaniu, nie nerozbitné zabezpečenie.',
-    'Žiaci majú licenciu Microsoft 365 A3 – Word si môžu nainštalovať aj doma (až na 5 počítačov), ak to škola v správe kont povolila. Domáca úloha s tým počíta.',
-    'Na niektorých notebookoch je F1 multimediálny kláves – vtedy treba Fn + Ctrl + F1. V simulátore funguje aj dvojklik na kartu.',
-    'Postup žiaka sa ukladá iba v jeho prehliadači. Na zdieľanom počítači ho po hodine vymažte (nižšie) alebo nech žiaci pracujú v súkromnom okne.',
-  ],
-  boardL:'Režim tabule – väčšie písmo pre projektor',
-  resetH:'Nový žiak na tomto zariadení',resetB:'Vymazať postup na tomto zariadení',
-  resetQ:'Naozaj? Zmaže sa XP, odpovede, aktívny čas aj meno.',yes:'Áno, vymazať',no:'Nie',resetDone:'Postup bol vymazaný.',
-  srcH:'Zdroje (november 2026)',
-  src:[
-    ['https://support.microsoft.com/kb/291484','Microsoft – zobrazenie a skrytie pása s nástrojmi (dvojklik na kartu, Ctrl + F1)'],
-    ['https://www.gymparnr.edu.sk//obsah/predmety/subory/informatika/svp8god2015.pdf','ŠPÚ – iŠVP Informatika, gymnázium s osemročným vzdelávacím programom'],
-    ['https://www.minedu.sk/data/att/2d2/22091.7fd543.pdf','ŠPÚ – iŠVP Informatika, nižšie stredné vzdelávanie'],
-    ['https://touchit.sk/ako-na-to-vytvarame-obsah-v-microsoft-word/646779/','TOUCHIT – slovenský Word, karta Referencie'],
-    ['https://ftvs.cuni.cz/en/students/study/information-systems/ms-365/desktop-applications-installed-on-your-computer','Licencia A3 – desktopový Office až na 5 PC alebo Macov'],
-  ],
-};
+const TD={h:'Pre učiteľa',none:'',rc:[],impBad:'',resetDone:''};
 const IMPKEY=KEY+'-trieda';
 let IMP=(()=>{try{return JSON.parse(store.get(IMPKEY)||'[]')}catch(e){return []}})(),IMPMSG='';
 let RESETQ=false;
@@ -1962,21 +1893,7 @@ function impTable(){
   return `<div class="ptwrap"><table class="itbl"><thead><tr>${TD.rc.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${impRows().map(({r,okSig,other})=>`<tr><td>${esc(r.name)}</td><td>${esc(r.klass)}</td><td>${mmss(+r.active||0)}</td><td>${(r.done||[]).length} / ${MAND().length}${(r.bonusDone||[]).length?` +${r.bonusDone.length}★`:''}</td><td>${r.tasks} %</td><td>${r.test&&r.test.pct!=null?r.test.pct+' %':'–'}</td><td>${r.time} %</td><td><b>${r.total!=null?r.total+' %':'–'}</b></td><td><b>${r.grade??'–'}</b></td><td class="${okSig&&!other?'ok':'bad'}">${other?TD.other:okSig?TD.sigOk:TD.sigBad}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function renderTeacher(){
-  const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} ${TD.h}</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b">`+
-    `<section><h3>Ciele hodiny</h3>${li(H.goals)}</section>`+
-    `<section><h3>${TD.stdH}</h3><div class="std">${TD.std.map(x=>`<p>${x}</p>`).join('')}</div></section>`+
-    `<section><h3>${TD.planH}</h3><div class="ptwrap"><table class="ptbl"><thead><tr>${TD.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${TD.plan.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]==='–'?'–':p[1]+' · '+esc(SECS[+p[1]-1].tab)}</td><td>${p[2]}</td></tr>`).join('')}</tbody></table></div><p class="small mt">${TD.bonus}</p></section>`+
-    `<section><h3>${TD.sayH}</h3><div class="say">${TD.say.map(([c,x])=>`<p style="--c:var(--${c})">${x}</p>`).join('')}</div></section>`+
-    `<section><h3>${TD.warmH}</h3><ol>${TD.warm.map(x=>`<li>${x}</li>`).join('')}</ol></section>`+
-    `<section><h3>${TD.gradeH}</h3>${li(TD.grade)}</section>`+
-    `<section><h3>${TD.resH}</h3><div class="imp"><p class="small">${TD.resHow}</p>${INFRAME?`<div class="fb warn">${TD.frame}</div>`:''}<label class="btn ghost sm" style="cursor:pointer">${ico('upload')} ${TD.impL}<input type="file" accept=".json,application/json" multiple data-ch="imp" class="sr"></label>`+
-      `${IMPMSG?`<div class="fb warn">${IMPMSG}</div>`:''}<p class="small"><b>${fill(TD.impN,{n:IMP.length})}</b></p>${impTable()}`+
-      (IMP.length?`<div class="row"><button class="btn mint sm" data-a="impcsv">${ico('download')} ${TD.csv}</button><button class="btn ghost sm" data-a="impclr">${ico('reset')} ${TD.clr}</button></div>`:'')+`</div></section>`+
-    `<section><h3>${TD.tipsH}</h3>${li(TD.tips)}</section>`+
-    `<section><label class="row" style="cursor:pointer"><input type="checkbox" data-ch="board" ${document.documentElement.classList.contains('board')?'checked':''} style="width:20px;height:20px;accent-color:var(--mint)"> <b>${ico('board')} ${TD.boardL}</b></label></section>`+
-    `<section><h3>${TD.resetH}</h3>${RESETQ?`<div class="fb warn"><p><b>${TD.resetQ}</b></p><div class="row mt"><button class="btn coral sm" data-a="tresetYes">${ico('reset')} ${TD.yes}</button><button class="btn ghost sm" data-a="tresetNo">${TD.no}</button></div></div>`:`<button class="btn ghost sm" data-a="treset">${ico('reset')} ${TD.resetB}</button>`}</section>`+
-    `<section><h3>${TD.srcH}</h3><ul>${TD.src.map(s=>`<li><a href="${s[0]}" target="_blank" rel="noopener noreferrer">${s[1]}</a></li>`).join('')}</ul><p class="small mt">${t('author')}</p></section></div>`;
+  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} Pre učiteľa</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b"><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>`;
 }
 function teacherPaint(){const d=$('#tdlg'),f=grabFocus(d);d.innerHTML=renderTeacher();putFocus(d,f)}
 A.teacher=()=>{const d=$('#tdlg');RESETQ=false;IMPMSG='';d.innerHTML=renderTeacher();

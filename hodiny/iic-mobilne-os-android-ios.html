@@ -966,68 +966,9 @@ tfAct('myths','s7',MYTHS);
 SECR.s7=()=>`<p class="lead">${tr(['Pre rýchlych: rozoznáte pravdu od mýtu? O mobiloch koluje veľa povier.','A gyorsaknak: meg tudjátok különböztetni az igazat a tévhittől? A mobilokról sok babona kering.'])}</p>${actBox('myths','kindMyth',['Pravda, či mýtus?','Igaz vagy tévhit?'],tfRender('myths',MYTHS))}`;
 /* ================= Panel Pre učiteľa (po slovensky), výsledky triedy, init ================= */
 let CLASS=[];let resetArm=0;
-const SRC=[
-  ['Android Authority: Android 17 stable vydaný 16. 6. 2026','https://www.androidauthority.com/android-17-3561251/'],
-  ['MacRumors: Apple oznámil vydanie iOS 27 (14. 9. 2026)','https://macrumors.com/2026/09/09/apple-announces-ios-27-release-date/'],
-  ['Beebom: iOS 27 podporuje rovnaké iPhony ako iOS 26 – od iPhone 11','https://gadgets.beebom.com/news/apple-confirms-ios-27-stable-release-date'],
-  ['StatCounter: mobilné OS na Slovensku (jún 2026: Android 71,3 %, iOS 28,7 %; máj 2026: 68,1 % / 31,9 %)','https://gs.statcounter.com/os-market-share/mobile/slovakia-(slovak-republic)/'],
-  ['StatCounter: mobilné OS vo svete (jún 2026: Android 69,1 %, iOS 30,8 %)','https://gs.statcounter.com/os-market-share/mobile/worldwide'],
-  ['StatCounter: verzie Androidu na Slovensku (august 2026)','https://gs.statcounter.com/android-version-market-share/mobile/slovakia-(slovak-republic)'],
-  ['StatCounter: verzie iOS na Slovensku (august 2026)','https://gs.statcounter.com/ios-version-market-share/mobile/slovakia-(slovak-republic)'],
-  ['Európska komisia: ekodizajn smartfónov a tabletov od 20. 6. 2025 (aktualizácie min. 5 rokov po skončení predaja modelu)','https://single-market-economy.ec.europa.eu/news/new-eu-rules-durable-energy-efficient-and-repairable-smartphones-and-tablets-start-applying-2025-06-20_en'],
-  ['Apple Support: alternatívna distribúcia aplikácií v EÚ','https://support.apple.com/en-mide/118110'],
-  ['MacRumors: iOS 17.4 – alternatívne obchody v EÚ (DMA)','https://www.macrumors.com/2024/01/25/ios-17-4-alternative-app-marketplaces-eu/'],
-  ['Android Developers: overovanie vývojárov (od 30. 9. 2026 v 4 krajinách, globálne od 2027)','https://developer.android.com/developer-verification/guides'],
-  ['ŠPÚ: ŠVP Informatika – gymnázium so 4-ročným programom (2015)','https://www.gymparnr.edu.sk//obsah/predmety/subory/informatika/svp4god2015.pdf'],
-];
+const SRC=[];
 function teacherHTML(){
-  const rows=CLASS.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.cls)}</td><td>${mmss(c.active||0)}</td><td>${(c.secs||[]).length}</td><td>${c.tasks??'–'} %</td><td>${c.test==null?'–':c.test+'/'+(c.testMax||8)}</td><td>${c.time??'–'} %</td><td><b>${c.total??'–'} %</b></td><td>${c.grade??'–'}</td><td class="${c.chk==='OK'?'ok-t':c.chk==='upravený'?'bad-t':'warn-t'}">${esc(c.chk)}</td></tr>`).join('');
-  return `<div class="dh"><h2 id="tdlgT">Pre učiteľa</h2><button class="btn small ghost" data-a="tp:close">Zavrieť</button></div><div class="db">
-  <h3>Ciele hodiny</h3><ul><li>Žiak porovná Android a iOS: vývojár, zariadenia, otvorenosť kódu (AOSP × uzavretý), obchod s aplikáciami, nadstavby výrobcov.</li><li>Vysvetlí rozdiel medzi novou verziou systému a bezpečnostnou opravou, pojem fragmentácia a koniec podpory; z obrazovky Informácie o telefóne posúdi, či je telefón aktuálny.</li><li>Rozhodne, ktoré povolenia aplikácia potrebuje (zásada najmenších oprávnení, približná poloha, výber fotiek).</li><li>Rozozná bezpečný a rizikový zdroj aplikácií (oficiálny obchod × APK z neznámych zdrojov, podvodné SMS a vyskakovacie okná).</li></ul>
-  <h3>Súvis so štandardom (ŠVP gymnázium, 4-ročné štúdium, 2015)</h3>
-  <p><b>Softvér a hardvér – operačný systém:</b> úloha OS, jeho služby, porovnanie OS rôznych zariadení (počítač × mobilné zariadenie), aktualizácie. Výkonový štandard: porovnať OS, skúmať nastavenia a možnosti OS, používať nástroje OS.<br>
-  <b>Informačná spoločnosť – bezpečnosť a riziká:</b> ochrana osobných údajov, škodlivý softvér, podvody, bezpečné správanie pri inštalácii softvéru; licencie (open source × proprietárny softvér).<br>
-  <span class="warn-t">Overte</span> presné formulácie a zaradenie podľa vášho TVVP (v projekte zatiaľ nie je nahraný). Hodina uzatvára celok o operačných systémoch (Windows → systémové nástroje → Linux → mobilné OS). Nad rámec: pravidlo EÚ o ekodizajne a overovanie vývojárov Androidu – len ako zaujímavosť, v teste je iba pravidlo EÚ.</p>
-  <h3>Priebeh (25 min)</h3><div class="tblw"><table><tr><th>Čas</th><th>Šanón</th><th>Čo robia žiaci</th></tr>
-   <tr><td>0 – 5</td><td>1 Dva svety</td><td>úloha mobilného OS, Android × iOS; tip do obálky (podiel Androidu v SR); triedenie 10 tvrdení; PL 1</td></tr>
-   <tr><td>5 – 10</td><td>2 Aktualizácie</td><td>otvorenie obálky (grafy SR/svet), verzia × bezpečnostná oprava, fragmentácia, pravidlo EÚ; semafor 3 telefónov; spájanie 6 pojmov; PL 2</td></tr>
-   <tr><td>10 – 15</td><td>3 Aplikácie</td><td>zdroje aplikácií, povolenia; 6 simulovaných žiadostí o povolenie; triedenie bezpečné × rizikové (7 situácií); PL 3</td></tr>
-   <tr><td>15 – 22</td><td>4 Test</td><td>8 otázok, meno, stiahnutie výsledku (.json) – ešte pred hrou, osvedčenie</td></tr>
-   <tr><td>22 – 25</td><td>5 Mini hra</td><td>Mobilný triedič (45 s: výrobca / OS / obchod / povolenie), do známky sa nepočíta</td></tr>
-   <tr><td>rýchli / doma</td><td>6 – 7 bonus</td><td>kontrola vlastného telefónu (6 krokov), pravda/mýtus</td></tr></table></div>
-  <h3>Čo povedať pri výklade</h3><ul>
-   <li><b>Šanón 1:</b> telefón je počítač – OS riadi hardvér (displej, senzory, GPS, siete), spúšťa aplikácie a izoluje ich od seba, šetrí batériu, chráni údaje. Android (Google, 2008) = jadro Linux z minulej hodiny + AOSP open source + nadstavby výrobcov (One UI, HyperOS) + služby Google (tie nie sú open source). iOS (Apple, 2007) = jeden výrobca hardvéru aj softvéru, uzavretý kód, App Store. Android = výber, iOS = jednotnosť. Aktuálne: Android 17 (16. 6. 2026), iOS 27 (14. 9. 2026, od iPhone 11).</li>
-   <li><b>Šanón 2:</b> nová verzia = funkcie raz ročne; bezpečnostná oprava = záplata chýb (Android ukazuje jej dátum). Cesta aktualizácie Androidu: Google → výrobca → telefón, preto fragmentácia (SR 8/2026: Android 16 len 38,5 %), pri iOS viac ako 80 % na iOS 26. „Systém je aktuálny“ pri starom telefóne neznamená bezpečný – len že výrobca už nič neposiela. EÚ: modely uvedené na trh od 20. 6. 2025 – aktualizácie min. 5 rokov po skončení predaja. Pri kúpe sa pýtať: dokedy dostane aktualizácie?</li>
-   <li><b>Šanón 3:</b> inštalovať z oficiálnych obchodov; APK z neznámych zdrojov a odkazy v SMS sú hlavná cesta škodlivého softvéru. iPhone v EÚ od iOS 17.4 umožňuje alternatívne obchody (DMA). Povolenia: najmenšie oprávnenia, „len pri používaní“, približná poloha, výber fotiek; povolenia sa dajú odobrať. Zaujímavosť: Google od 30. 9. 2026 v Brazílii, Indonézii, Singapure a Thajsku vyžaduje pri inštalácii mimo Google Play overeného vývojára, globálne od 2027 (v SR to zatiaľ neplatí).</li></ul>
-  <h3>5-minútová rozcvička na začiatok ďalšej hodiny</h3><ol>
-   <li>Kto vyvíja Android a kto iOS? Na akom jadre je postavený Android? (Google, Apple; Linux)</li>
-   <li>Čo je nadstavba výrobcu? Uveďte príklad. (One UI – Samsung, HyperOS – Xiaomi)</li>
-   <li>Aký je rozdiel medzi novou verziou systému a bezpečnostnou opravou?</li>
-   <li>Čo znamená fragmentácia Androidu a prečo vzniká? (veľa verzií naraz; aktualizácie posiela každý výrobca)</li>
-   <li>Baterka žiada polohu a kontakty. Čo urobíte? (nepovoliť, zvážiť odinštalovanie)</li></ol>
-   <p class="note">Po rozcvičke odporúčam súhrnný test z celku Operačné systémy (Windows, systémové nástroje, Linux, mobilné OS).</p>
-  <h3>Hodnotenie a pracovný list</h3>
-  <p><b>Stránka:</b> test 40 % (prvý pokus, 8 otázok) + úlohy povinných šanónov 1 – 3 40 % (body na prvý pokus, spolu 33 b.) + aktívny čas 20 % (15 min = 100 %). Mini hra a bonusy sa nepočítajú.<br>
-  <b>Stupnica INF:</b> výborný 100 – 90 %, chválitebný 89 – 75 %, dobrý 74 – 50 %, dostatočný 49 – 25 %, nedostatočný 24 – 0 %.<br>
-  <b>Pracovný list:</b> 20 b. (1: 6 b., 2: 6 b., 3: 8 b.), stupnica 20 – 18 / 17 – 15 / 14 – 10 / 9 – 5 / 4 – 0 b. Kľúč je v samostatnom súbore.</p>
-  <h3>Výsledky triedy</h3>
-  <p>Načítajte súbory <code>.json</code>, ktoré žiaci stiahli v šanóne 4 (naraz aj viac).${INFRAME?' <span class="warn-t">V tomto náhľade (artifact) súbory načítate, ale export CSV sa stiahnuť nedá – na export otvorte učiteľský súbor alebo žiacky súbor s adresou končiacou #ucitel.</span>':''}</p>
-  <div class="row"><input type="file" id="tpFiles" accept=".json,application/json" multiple><button class="btn small" data-a="tp:csv" ${CLASS.length?'':'aria-disabled="true"'}>${ic('download')}Export CSV (Excel)</button><button class="btn small ghost" data-a="tp:clear" ${CLASS.length?'':'aria-disabled="true"'}>Vyprázdniť tabuľku</button></div>
-  ${CLASS.length?`<div class="tblw"><table><tr><th>Meno</th><th>Trieda</th><th>Aktívny čas</th><th>Šanóny</th><th>Úlohy</th><th>Test</th><th>Čas</th><th>Spolu</th><th>Známka</th><th>Kontrola</th></tr>${rows}</table></div>`:'<p class="note">Zatiaľ nič nenačítané.</p>'}
-  <h3>Tipy</h3><ul>
-   <li><b>Žiacky súbor</b> nemá tlačidlo Pre učiteľa. Panel otvoríte <b>piatimi rýchlymi kliknutiami na logo</b> vľavo hore alebo adresou končiacou <code>#ucitel</code>.</li>
-   <li><b>Aktívny čas</b> sa počíta len vtedy, keď je stránka viditeľná, okno má fokus a žiak za poslednú minútu klikol, písal alebo posúval.</li>
-   <li>Postup sa ukladá len v prehliadači. Na spoločných počítačoch ho medzi triedami vymažte (nižšie) alebo nech žiaci pracujú v súkromnom okne.</li>
-   <li>Bonus 6 (vlastný telefón) robte len ak to dovoľuje školský poriadok; žiaci nič neodosielajú, odškrtávanie je sebahodnotenie.</li>
-   <li>Obrazovky telefónov a žiadosti o povolenie sú zjednodušené ilustrácie, nie snímky obrazovky. Cesty v menu v bonuse 6 sú orientačné – <span class="warn-t">overte</span> na svojom telefóne (líšia sa podľa výrobcu, verzie a jazyka).</li>
-   <li><b>Maďarské termíny na kontrolu:</b> „biztonsági javítás“ (bezpečnostná oprava; v Androide sa môže zobrazovať aj ako „biztonsági frissítés“), „gyártói felület“ (nadstavba – ustálený termín nie je, v tlači aj „kezelőfelület“), „fragmentáció“, „ismeretlen forrás“, „engedély“, „hozzávetőleges hely“, „ökodizájn-rendelet“. Názvy menu v iOS/Androide v maďarčine (napr. „Adatvédelem és biztonság“, „Helymeghatározás“, „Névjegy“) overte v telefóne.</li>
-   <li>Údaje StatCounter sa menia mesiac po mesiaci (napr. SR máj 2026: Android 68,1 %, jún 2026: 71,3 %) a merajú návštevy webov, nie predaj. Odpoveď v obálke „približne 70 %“ platí pre oba mesiace.</li>
-   <li>Maďarské názvy známok sú podľa slovenskej stupnice: jeles (1), dicséretes (2), jó (3), elégséges (4), elégtelen (5).</li></ul>
-  <h3>Režim tabule a vymazanie postupu</h3>
-  <div class="row"><button class="btn small ghost" data-a="tp:board">${document.documentElement.classList.contains('board')?'Vypnúť':'Zapnúť'} režim tabule (väčšie písmo)</button>
-   <button class="btn small ${resetArm?'':'ghost'}" data-a="tp:reset">${resetArm?'Naozaj vymazať? Kliknite znova':'Vymazať postup v tomto prehliadači'}</button></div>
-  <h3>Zdroje (overené november 2026)</h3><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
-  <p class="note">${esc(T.author[0])}</p></div>`;
+  return `<div class="dh"><h2 id="tdlgT">Pre učiteľa</h2><button class="btn small ghost" data-a="tp:close">Zavrieť</button></div><div class="db"><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>`;
 }
 function openTeacher(){const d=$('#tdlg');d.innerHTML=teacherHTML();if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}}
 function onTeacher(v){

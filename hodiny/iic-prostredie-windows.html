@@ -2338,84 +2338,7 @@ DONE.s8=()=>realN()>=REALN&&HELP.every(h=>S.help[h.id]);
 
 
 /* ================= panel pre učiteľa (po slovensky), výsledky triedy, sledovanie aktivity, init ================= */
-const TD={
-  h:'Pre učiteľa',
-  stdH:'Súvis s obsahovým a výkonovým štandardom',
-  std:[
-    '<b>ŠVP Informatika – gymnázium so štvorročným a päťročným vzdelávacím programom (ŠPÚ)</b>, oblasť <b>Softvér a hardvér – práca v operačnom systéme</b>.',
-    '<b>Výkonový štandard (zhrnutie):</b> žiak prispôsobuje prostredie operačného systému, skúma jeho možnosti a spravuje aplikácie (spúšťanie, ukončovanie). <span class="unc">overte presné znenie</span>',
-    '<b>Obsahový štandard (zhrnutie):</b> pojem aplikácia; operačný systém ako softvér, ktorý spravuje počítač a poskytuje služby aplikáciám. <span class="unc">overte presné znenie</span>',
-    'Hodina nadväzuje na tému Súbor, priečinok, mená a typy súborov (Prieskumník) a pripravuje ďalšie témy práce v operačnom systéme.',
-    'Nad rámec štandardu ide len krátka zmienka o verziách Windows a o konci podpory Windows 10 (fakt v šanóne 1 a bonusový mýtus 4). Slúži ako motivácia, v teste nie je.',
-    'TVVP v projekte zatiaľ nie je nahraný – zaradenie do tematického celku overte. Pojem „stavový riadok“ z názvu témy hodina vysvetľuje v oboch významoch, s ktorými sa žiaci stretnú: <b>panel úloh</b> (lišta pri tlačidle Štart) a <b>stavový riadok okna</b>.',
-  ],
-  planH:'Priebeh hodiny (30 min)',
-  cols:['Čas','Šanón','Čo robíme'],
-  plan:[
-    ['0–3','1','Bencova obrazovka na projektore, tip do obálky (PL 1), anketa. Žiaci zistia verziu Windows príkazom winver.'],
-    ['3–10','2','Krátky výklad pri projektore (2 min), potom prieskum obrazovky a popis 8 častí (PL 2).'],
-    ['10–18','3','Simulátor okien a panela úloh – otvorí sa obálka (PL 1 doplniť), stavový riadok, triedenie (PL 3).'],
-    ['18–24','4','Simulátor ponuky Štart, rozhodovanie Zamknúť / Odhlásiť sa / Uspať / Reštartovať / Vypnúť (PL 4).'],
-    ['24–29','5','Test (prvý pokus do známky), meno a trieda, stiahnuť výsledok, PL 5.'],
-    ['29–30','–','Odovzdanie výsledkov a zber pracovných listov.'],
-  ],
-  bonus:'Bonus pre rýchlych: šanón 6 (mýty), 7 (klávesové skratky na čas) a 8 (sedem krokov na skutočnom počítači a poradňa). Šanón 8 sa hodí aj ako úvod ďalšej hodiny. Zvyšok 45-minútovej hodiny je rezerva na úvod, prácu s pracovným listom a bonusy.',
-  sayH:'Čo povedať pri výklade',
-  say:[
-    ['sun','<b>1 · Prvý deň:</b> Ukážte Bencovu obrazovku a nič neprezraďte. Každý si zapíše tip. Potom nech všetci spustia winver – uvidia, že „Windows“ má verzie (Windows 11, 25H2 alebo 26H2).'],
-    ['sky','<b>2 · Plocha a okno:</b> Prejdite obrazovku zdola nahor: panel úloh (Štart, hľadanie, aplikácie, oblasť oznámení) → pracovná plocha (ikony, odkaz so šípkou, Kôš) → okno (záhlavie, tri tlačidlá, stavový riadok). Zdôraznite: odkaz nie je program.'],
-    ['mint','<b>3 · Panel úloh a stavový riadok:</b> Minimalizovať nie je zavrieť: čiarka pod ikonou znamená, že program beží. Win + D ukáže plochu. Panel úloh patrí systému, stavový riadok oknu – ukážte ho v Prieskumníkovi aj vo Worde.'],
-    ['coral','<b>4 · Štart:</b> Tri časti ponuky (Pripnuté, Odporúčané, Všetko) a hľadanie písaním. Rozdiel Zamknúť / Odhlásiť sa / Uspať / Vypnúť vysvetlite na učebni: po hodine sa odhlasujeme, cez prestávku zamykáme.'],
-    ['rose','<b>5 · Test:</b> Do známky ide prvý pokus. Skontrolujte, že každý vyplnil meno a triedu a stiahol súbor.'],
-  ],
-  warmH:'Rozcvička na začiatok ďalšej hodiny (5 min)',
-  warm:[
-    '<b>2 min:</b> Na projektor dajte obrázok obrazovky s číslami 1 – 8 (ten istý ako na pracovnom liste). Žiaci napíšu na papierik názvy častí po maďarsky aj po slovensky.',
-    '<b>2 min – rýchla päťka ústne:</b> Čo znamená čiarka pod ikonou na paneli úloh? · Ako zobrazím pracovnú plochu jednou skratkou? · Čo ukazuje stavový riadok v Prieskumníkovi? · Ako otvorím Štart bez myši? · Čo zvolím, keď odchádzam na 10 minút?',
-    '<b>1 min:</b> Spoločná kontrola a otázka k domácej úlohe: ktoré tri aplikácie ste si pripli a prečo?',
-  ],
-  gradeH:'Hodnotenie a pracovný list',
-  grade:[
-    'Známka zo stránky = <b>test 40 %</b> (prvý pokus) + <b>úlohy povinných šanónov 40 %</b> (body na prvý pokus) + <b>aktívny čas 20 %</b> (100 % = aspoň 18 minút aktívnej práce).',
-    'Stupnica: výborný 100 – 90 %, chválitebný 89 – 75 %, dobrý 74 – 50 %, dostatočný 49 – 25 %, nedostatočný 24 – 0 %.',
-    'Pracovný list (25 bodov) hodnoťte zvlášť podľa kľúča tou istou stupnicou: výborný 25 – 23 b, chválitebný 22 – 19 b, dobrý 18 – 13 b, dostatočný 12 – 7 b, nedostatočný 6 – 0 b.',
-  ],
-  resH:'Výsledky triedy',
-  resHow:'Žiaci odovzdajú stiahnuté súbory (napr. ako prílohu úlohy v EduPage). Tu ich načítate všetky naraz. Nič sa nikam neposiela – zoznam ostane len v tomto prehliadači.',
-  frame:'Tu v Claude sa tabuľka CSV nestiahne. Výsledky triedy spracujte v žiackom súbore: otvorte ho v prehliadači a na koniec adresy pridajte #ucitel (alebo 5× rýchlo kliknite na logo).',
-  impL:'Načítať súbory žiakov (.json)',csv:'Stiahnuť tabuľku (CSV pre Excel)',clr:'Vymazať zoznam',
-  impN:'Načítaných žiakov: {n}',impBad:'Tento súbor sa nedal načítať: {f}',none:'Zatiaľ žiadne výsledky.',
-  rc:['Meno','Trieda','Aktívny čas','Šanóny','Úlohy','Test','Čas','Spolu','Známka','Kontrola'],
-  sigOk:'OK',sigBad:'upravený',other:'iná hodina',
-  tipsH:'Tipy',
-  tips:[
-    'Žiacka verzia nezobrazuje tlačidlo „Pre učiteľa“. Panel otvoríte piatimi rýchlymi kliknutiami na logo vľavo hore alebo adresou, ktorá končí na #ucitel.',
-    'Maketa vychádza z Windows 11 (stav november 2026: verzie 25H2 a 26H2, ponuka Štart s časťami Pripnuté, Odporúčané, Všetko). Je zjednodušená – pred hodinou ju porovnajte so školským počítačom. Ak je v učebni Windows 10, tlačidlo Štart je vľavo a ponuka vyzerá inak; názvy častí platia rovnako.',
-    '<span class="unc">overte</span> Presné texty v stavovom riadku Prieskumníka („7 položiek“, „1 vybratá položka“) a v poli hľadania sa môžu podľa verzie a jazyka Windows mierne líšiť. V makete sú zjednodušené.',
-    '<span class="unc">maďarské termíny</span> Použité sú názvy z maďarského Windows 11: asztal, tálca, Start menü, értesítési terület, címsor, állapotsor, Fájlkezelő, Gépház, Lomtár, Főkapcsoló, Rögzítve / Ajánlott / Összes. Pri slovách „dosszié“ (šanón) a „Képmetsző“ (Výstrižky) si nie som istý, či ich takto používate – dajte vedieť a upravím ich.',
-    'Kliknutie na pravý roh panela úloh (Zobraziť pracovnú plochu) funguje len vtedy, keď je zapnuté v Nastavenia → Prispôsobenie → Panel úloh → Správanie panela úloh. Skratka Win + D funguje vždy.',
-    'Na školských počítačoch môže správca zakázať pripínanie aplikácií alebo zmenu nastavení. Šanón 8 s tým počíta – žiak krok vynechá a povie to.',
-    'Aktívny čas sa počíta, len keď je stránka otvorená v popredí a žiak v poslednej minúte klikol, písal alebo posúval. Pri krokoch na skutočnom počítači (winver, šanón 8) sa čas nepočíta – hranica 18 minút s tým ráta. Ukazuje aktivitu, nie pozornosť; porovnajte ho s pracovným listom.',
-    'Výsledkový súbor má kontrolný kód. Ak ho niekto ručne upraví, v tabuľke uvidíte „upravený“. Je to ochrana proti náhodnému prepisovaniu, nie nerozbitné zabezpečenie.',
-    'Postup žiaka sa ukladá iba v jeho prehliadači. Na zdieľanom počítači ho po hodine vymažte (nižšie) alebo nech žiaci pracujú v súkromnom okne.',
-  ],
-  boardL:'Režim tabule – väčšie písmo pre projektor',
-  resetH:'Nový žiak na tomto zariadení',resetB:'Vymazať postup na tomto zariadení',
-  resetQ:'Naozaj? Zmaže sa XP, odpovede, aktívny čas aj meno.',yes:'Áno, vymazať',no:'Nie',resetDone:'Postup bol vymazaný.',
-  srcH:'Zdroje (november 2026)',
-  src:[
-    ['https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information','Microsoft – prehľad verzií Windows 11'],
-    ['https://www.bleepingcomputer.com/news/microsoft/windows-11-2026-update-released-heres-everything-you-need-to-know/','BleepingComputer – Windows 11 2026 Update (26H2), 29. 9. 2026'],
-    ['https://www.windowscentral.com/microsoft/windows-11/whats-in-the-new-start-menu-on-windows-11-for-versions-25h2-and-24h2','Windows Central – nová ponuka Štart: Pripnuté, Odporúčané, Všetko'],
-    ['https://pureinfotech.com/windows-10-end-support-october-14-2025/','Pureinfotech – koniec podpory Windows 10 (14. 10. 2025)'],
-    ['https://support.microsoft.com/hu-hu/Accessibility/windows/navigate-and-explore-the-windows-taskbar','Microsoft (HU) – tálca, Start, Feladatnézet, Gyorsbeállítások, skratky'],
-    ['https://support.microsoft.com/hu-hu/Accessibility/windows/use-a-screen-reader-to-explore-and-navigate-the-start-menu-in-windows','Microsoft (HU) – Start menü: Rögzítve, Ajánlott, Összes, Főkapcsoló'],
-    ['https://support.microsoft.com/sk-sk/windows/ako-vykon%C3%A1va%C5%A5-multitasking-vo-windowse-b4fa0333-98f8-ef43-e25c-06d4fb1d6960','Microsoft (SK) – panel úloh, Zobrazenie úloh, Alt + Tab, prichytávanie okien'],
-    ['https://touchit.sk/uzitocne-klavesove-skratky-pre-windows-11/378848','TOUCHIT – klávesové skratky Windows 11'],
-    ['https://www.gymparnr.edu.sk//obsah/predmety/subory/informatika/svp4god2015.pdf','ŠPÚ – ŠVP Informatika, gymnázium so štvorročným a päťročným vzdelávacím programom'],
-  ],
-};
-
+const TD={h:'Pre učiteľa',none:'',rc:[],impBad:'',resetDone:''};
 const IMPKEY=KEY+'-trieda';
 let IMP=(()=>{try{return JSON.parse(store.get(IMPKEY)||'[]')}catch(e){return []}})(),IMPMSG='';
 let RESETQ=false;
@@ -2428,21 +2351,7 @@ function impTable(){
   return `<div class="ptwrap"><table class="itbl"><thead><tr>${TD.rc.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${impRows().map(({r,okSig,other})=>`<tr><td>${esc(r.name)}</td><td>${esc(r.klass)}</td><td>${mmss(+r.active||0)}</td><td>${(r.done||[]).length} / ${MAND().length}${(r.bonusDone||[]).length?` +${r.bonusDone.length}★`:''}</td><td>${r.tasks} %</td><td>${r.test&&r.test.pct!=null?r.test.pct+' %':'–'}</td><td>${r.time} %</td><td><b>${r.total!=null?r.total+' %':'–'}</b></td><td><b>${r.grade??'–'}</b></td><td class="${okSig&&!other?'ok':'bad'}">${other?TD.other:okSig?TD.sigOk:TD.sigBad}</td></tr>`).join('')}</tbody></table></div>`;
 }
 function renderTeacher(){
-  const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} ${TD.h}</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b">`+
-    `<section><h3>Ciele hodiny</h3>${li(H0.goals.map(g=>g[0]))}</section>`+
-    `<section><h3>${TD.stdH}</h3><div class="std">${TD.std.map(x=>`<p>${x}</p>`).join('')}</div></section>`+
-    `<section><h3>${TD.planH}</h3><div class="ptwrap"><table class="ptbl"><thead><tr>${TD.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${TD.plan.map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]==='–'?'–':p[1]+' · '+esc(SECS[+p[1]-1].tab[0])}</td><td>${p[2]}</td></tr>`).join('')}</tbody></table></div><p class="small mt">${TD.bonus}</p></section>`+
-    `<section><h3>${TD.sayH}</h3><div class="say">${TD.say.map(([c,x])=>`<p style="--c:var(--${c})">${x}</p>`).join('')}</div></section>`+
-    `<section><h3>${TD.warmH}</h3><ol>${TD.warm.map(x=>`<li>${x}</li>`).join('')}</ol></section>`+
-    `<section><h3>${TD.gradeH}</h3>${li(TD.grade)}</section>`+
-    `<section><h3>${TD.resH}</h3><div class="imp"><p class="small">${TD.resHow}</p>${INFRAME?`<div class="fb warn">${TD.frame}</div>`:''}<label class="btn ghost sm" style="cursor:pointer">${ico('upload')} ${TD.impL}<input type="file" accept=".json,application/json" multiple data-ch="imp" class="sr"></label>`+
-      `${IMPMSG?`<div class="fb warn">${IMPMSG}</div>`:''}<p class="small"><b>${fill(TD.impN,{n:IMP.length})}</b></p>${impTable()}`+
-      (IMP.length?`<div class="row"><button class="btn mint sm" data-a="impcsv">${ico('download')} ${TD.csv}</button><button class="btn ghost sm" data-a="impclr">${ico('reset')} ${TD.clr}</button></div>`:'')+`</div></section>`+
-    `<section><h3>${TD.tipsH}</h3>${li(TD.tips)}</section>`+
-    `<section><label class="row" style="cursor:pointer"><input type="checkbox" data-ch="board" ${document.documentElement.classList.contains('board')?'checked':''} style="width:20px;height:20px;accent-color:var(--mint)"> <b>${ico('board')} ${TD.boardL}</b></label></section>`+
-    `<section><h3>${TD.resetH}</h3>${RESETQ?`<div class="fb warn"><p><b>${TD.resetQ}</b></p><div class="row mt"><button class="btn coral sm" data-a="tresetYes">${ico('reset')} ${TD.yes}</button><button class="btn ghost sm" data-a="tresetNo">${TD.no}</button></div></div>`:`<button class="btn ghost sm" data-a="treset">${ico('reset')} ${TD.resetB}</button>`}</section>`+
-    `<section><h3>${TD.srcH}</h3><ul>${TD.src.map(s=>`<li><a href="${s[0]}" target="_blank" rel="noopener noreferrer">${s[1]}</a></li>`).join('')}</ul><p class="small mt">${t('author')}</p></section></div>`;
+  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} Pre učiteľa</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b"><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>`;
 }
 function teacherPaint(){const d=$('#tdlg'),f=grabFocus(d);d.innerHTML=renderTeacher();putFocus(d,f)}
 A.teacher=()=>{const d=$('#tdlg');RESETQ=false;IMPMSG='';d.innerHTML=renderTeacher();

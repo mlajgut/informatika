@@ -1715,60 +1715,10 @@ A.certPrint=()=>{if(INFRAME) return;const cp=$('#certPrint');cp.innerHTML=certHt
   try{window.print()}catch(e){}setTimeout(off,1500)};
 DONE.s8=()=>S.test.done;
 /* ================= teacher dialog, reset, init ================= */
-const TD={
-  h:['Pre učiteľa','Tanároknak'],
-  authL:['Autor materiálu:','A tananyag szerzője:'],
-  goalsH:['Ciele hodiny','Az óra céljai'],
-  planH:['Priebeh hodiny (45 min)','Az óra menete (45 perc)'],
-  cols:[['Čas','Tiket','Čo robíme'],['Idő','Hibajegy','Mit csinálunk']],
-  plan:[
-    ['0–4','1',['Emmin priečinok s troma „projektmi“, tip do obálky, anketa.','Emma mappája három „projekttel”, tipp borítékba, szavazás.']],
-    ['4–11','2',['Slovník pojmov, Prieskumník – tri hľadané súbory, Windows a Linux, relatívne cesty.','Fogalomtár, Fájlkezelő – három keresett állomány, Windows és Linux, relatív utak.']],
-    ['11–19','3',['Validátor mien (tri dôvody odmietnutia), semafor mien, Linux a veľké písmená.','Névellenőrző (három elutasítási ok), jelzőlámpa a nevekhez, Linux és a nagybetűk.']],
-    ['19–29','4',['Prepínač prípon (overenie tipu), triedenie prípon, podpisy súborov, phishing.','Kiterjesztés-kapcsoló (a tipp ellenőrzése), kiterjesztések válogatása, állomány-aláírások, adathalászat.']],
-    ['29–33','5',['Jednotky kB a KiB, prevodník, FAT32 vs. exFAT vs. NTFS.','kB és KiB, átváltó, FAT32 vs. exFAT vs. NTFS.']],
-    ['33–41','8',['Záverečný test, certifikát, sebahodnotenie.','Záró teszt, oklevél, önértékelés.']],
-    ['41–45','8',['Výstupný lístok a zadanie domácej úlohy.','Kilépőcédula és a házi feladat kiadása.']],
-  ],
-  bonus:['Bonus: tiket #6 (upratovanie plochy, 7 min) a #7 (mýty, 4 min) – pre rýchlejšie triedy alebo na ďalšiu hodinu.','Bónusz: a 6. hibajegy (rendrakás az asztalon, 7 perc) és a 7. (tévhitek, 4 perc) – gyorsabb osztályoknak vagy a következő órára.'],
-  tipsH:['Tipy','Tippek'],
-  tips:[
-    ['Žiacka verzia súboru tlačidlo „Pre učiteľa“ nezobrazuje. Panel otvoríte piatimi rýchlymi kliknutiami na logo vľavo hore alebo adresou, ktorá končí na #ucitel.','A diákverzió nem mutatja a „Tanároknak” gombot. A panel a bal felső logóra leadott öt gyors kattintással vagy a #ucitel végű címmel nyitható meg.'],
-    ['Tiket #2 sa oplatí ukázať aj na skutočnom počítači: otvorte Prieskumník a porovnajte adresný riadok s cestou v simulácii.','A 2. hibajegyet érdemes valódi gépen is megmutatni: nyissuk meg a Fájlkezelőt, és hasonlítsuk össze a címsort a szimulációban látott úttal.'],
-    ['Pri validátore mien nechajte žiakov súťažiť, kto prvý objaví tri dôvody odmietnutia.','A névellenőrzőnél versenyezzenek a diákok, ki fedezi fel elsőként a három elutasítási okot.'],
-    ['Tiket #4 (phishing) je dobrá príležitosť pripomenúť školské pravidlá: prílohy nespúšťať, podozrivý e-mail nahlásiť správcovi.','A 4. hibajegy (adathalászat) jó alkalom az iskolai szabályok felidézésére: mellékletet ne futtassunk, a gyanús e-mailt jelentsük a rendszergazdának.'],
-    ['Limity (255 znakov mena, 260 znakov cesty, 4 GiB vo FAT32) a zakázané znaky sú overené v dokumentácii Microsoftu (október 2026).','A korlátok (255 karakteres név, 260 karakteres út, 4 GiB a FAT32-ben) és a tiltott karakterek a Microsoft dokumentációja alapján ellenőrizve (2026. október).'],
-    ['Zmena vo Windows 11: mená ako CON.txt už povolí – zakázané zostáva len holé meno CON. Windows 10 odmietne aj CON.txt. Hodina preto učí: CON nikdy, CON.txt radšej nie (overené v októbri 2026).','Változás a Windows 11-ben: a CON.txt-hez hasonló neveket már elfogadja – csak a puszta CON tiltott. A Windows 10 a CON.txt-t is elutasítja. Az óra ezért ezt tanítja: CON soha, CON.txt inkább ne (ellenőrizve: 2026. október).'],
-    ['Pri každom tikete je časovač – spustí odpočítavanie v rohu obrazovky a na konci zapípa.','Minden hibajegynél van időzítő – visszaszámlálást indít a képernyő sarkában, és a végén sípol.'],
-    ['Postup žiaka sa ukladá iba v jeho prehliadači a nikam sa neodosiela. Na zdieľanom počítači ho na konci vymažte (nižšie).','A diák haladása csak a saját böngészőjében mentődik, és sehová sem küldődik. Közös gépen az óra végén érdemes törölni (lent).'],
-  ],
-  boardL:['Režim tabule – väčšie písmo pre projektor','Táblamód – nagyobb betűk a projektorhoz'],
-  resetH:['Nový žiak na tomto zariadení','Új diák ezen az eszközön'],
-  resetB:['Vymazať postup na tomto zariadení','A haladás törlése ezen az eszközön'],
-  resetQ:['Naozaj? Zmažú sa XP, odpovede aj meno na certifikáte.','Biztosan? Törlődik az XP, a válaszok és az oklevélen lévő név.'],
-  yes:['Áno, vymazať','Igen, törlés'],no:['Nie','Mégse'],
-  resetDone:['Postup bol vymazaný.','A haladás törölve.'],
-  srcH:['Zdroje faktov (október 2026)','A tények forrásai (2026. október)'],
-  src:[
-    ['https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file',['Microsoft – pomenovanie súborov, ciest a menných priestorov','Microsoft – állományok, utak és névterek elnevezése']],
-    ['https://www.windowslatest.com/2026/10/19/why-windows-11-still-wont-let-you-name-a-file-con-and-microsofts-explanation-goes-back-to-ms-dos/',['Windows Latest – CON a CON.txt vo Windows 11 (október 2026)','Windows Latest – CON és CON.txt a Windows 11-ben (2026. október)']],
-    ['https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison',['Microsoft – porovnanie systémov súborov (limity)','Microsoft – fájlrendszerek összehasonlítása (korlátok)']],
-    ['https://learn.microsoft.com/en-us/windows/advanced-settings',['Microsoft – Rozšírené nastavenia Windows 11 (prípony)','Microsoft – Windows 11 speciális beállítások (kiterjesztések)']],
-    ['https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-new-advanced-settings-for-windows-11',['BleepingComputer – stránka Rozšírené nahradila Pre vývojárov','BleepingComputer – a Speciális oldal váltotta a Fejlesztőknek oldalt']],
-    ['https://pureinfotech.com/show-file-extensions-windows-11/',['Pureinfotech – zobrazenie prípon vo Windows 11','Pureinfotech – kiterjesztések megjelenítése Windows 11-ben']],
-    ['https://www.pcworld.com/article/3109559/why-your-usb-drives-file-format-matters-fat32-vs-exfat-vs-ntfs.html',['PCWorld – FAT32, exFAT a NTFS na USB kľúči','PCWorld – FAT32, exFAT és NTFS a pendrive-on']],
-  ],
-};
+const TD={h:'Pre učiteľa',none:'',rc:[],impBad:'',resetDone:''};
 let RESETQ=false;
 function renderTeacher(){
-  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} ${tr(TD.h)}</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b">`+
-    `<section class="tauth">${ico('user')} <b>${tr(TD.authL)}</b> Miroslav Lajgút · Informatika · II.C</section>`+
-    `<section><h3>${tr(TD.goalsH)}</h3><ul>${H.goals.map(g=>`<li>${tr(g)}</li>`).join('')}</ul></section>`+
-    `<section><h3>${tr(TD.planH)}</h3><div class="ptwrap"><table class="ptbl"><thead><tr>${TD.cols[LI].map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${TD.plan.map(p=>`<tr><td><b>${p[0]}</b></td><td>#${p[1]} · ${esc(tr(SECS[+p[1]-1].tab))}</td><td>${tr(p[2])}</td></tr>`).join('')}</tbody></table></div><p class="small mt">${tr(TD.bonus)}</p></section>`+
-    `<section><h3>${tr(TD.tipsH)}</h3><ul>${TD.tips.map(x=>`<li>${tr(x)}</li>`).join('')}</ul></section>`+
-    `<section><label class="row" style="cursor:pointer"><input type="checkbox" data-ch="board" ${document.documentElement.classList.contains('board')?'checked':''} style="width:20px;height:20px;accent-color:var(--mint)"> <b>${ico('board')} ${tr(TD.boardL)}</b></label></section>`+
-    `<section><h3>${tr(TD.resetH)}</h3>${RESETQ?`<div class="fb warn"><p><b>${tr(TD.resetQ)}</b></p><div class="row mt"><button class="btn coral sm" data-a="tresetYes">${ico('reset')} ${tr(TD.yes)}</button><button class="btn ghost sm" data-a="tresetNo">${tr(TD.no)}</button></div></div>`:`<button class="btn ghost sm" data-a="treset">${ico('reset')} ${tr(TD.resetB)}</button>`}</section>`+
-    `<section><h3>${tr(TD.srcH)}</h3><ul>${TD.src.map(s=>`<li><a href="${s[0]}" target="_blank" rel="noopener noreferrer">${tr(s[1])}</a></li>`).join('')}</ul></section></div>`;
+  return `<div class="tdlg-h"><h2 id="tdlgT">${ico('cap')} Pre učiteľa</h2><button class="iconbtn sq" data-a="tdclose" aria-label="${t('close')}">${ico('x')}</button></div><div class="tdlg-b"><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>`;
 }
 function teacherPaint(){const d=$('#tdlg'),f=grabFocus(d);d.innerHTML=renderTeacher();putFocus(d,f)}
 A.teacher=()=>{const d=$('#tdlg');RESETQ=false;d.innerHTML=renderTeacher();

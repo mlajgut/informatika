@@ -1017,61 +1017,9 @@ SECR.s8=()=>{const s=st('real');
 };
 /* ================= Panel Pre učiteľa (po slovensky), výsledky triedy, init ================= */
 let CLASS=[];let resetArm=0;
-const SRC=[
-  ['Microsoft: Systémové konfiguračné nástroje vo Windowse (SK)','https://support.microsoft.com/sk-sk/help/4028437/windows-open-control-panel-in-windows'],
-  ['Microsoft: Rendszerkonfigurációs eszközök a Windowsban (HU)','https://support.microsoft.com/hu-hu/help/4028437/windows-open-control-panel-in-windows'],
-  ['Microsoft: Uvoľnenie miesta pre aktualizácie Windowsu (Senzor úložiska)','https://support.microsoft.com/sk-SK/Windows/Deployment/Updates-Lifecycle/free-up-space-for-windows-updates'],
-  ['Microsoft: Windows-beállítások áttekintése (kategórie Gépház, HU)','https://support.microsoft.com/hu-hu/Accessibility/windows/understand-and-explore-windows-settings'],
-  ['Microsoft: Koniec podpory Windowsu 10 (SK)','https://www.microsoft.com/sk-SK/windows/end-of-support'],
-  ['Windows Experience Blog: How to get the Windows 11 2026 Update (26H2), 29. 9. 2026','https://blogs.windows.com/windowsexperience/?p=180462'],
-  ['ŠPÚ: ŠVP Informatika – gymnázium so 4-ročným programom (2015)','https://www.gymparnr.edu.sk//obsah/predmety/subory/informatika/svp4god2015.pdf'],
-];
+const SRC=[];
 function teacherHTML(){
-  const rows=CLASS.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.cls)}</td><td>${mmss(c.active||0)}</td><td>${(c.secs||[]).length}</td><td>${c.tasks??'–'} %</td><td>${c.test==null?'–':c.test+'/'+(c.testMax||10)}</td><td>${c.time??'–'} %</td><td><b>${c.total??'–'} %</b></td><td>${c.grade??'–'}</td><td class="${c.chk==='OK'?'ok-t':c.chk==='upravený'?'bad-t':'warn-t'}">${esc(c.chk)}</td></tr>`).join('');
-  return `<div class="dh"><h2 id="tdlgT">Pre učiteľa</h2><button class="btn small ghost" data-a="tp:close">Zavrieť</button></div><div class="db">
-  <h3>Ciele hodiny</h3><ul><li>Žiak vysvetlí úlohu OS ako správcu prostriedkov (procesor, pamäť, disk, zariadenia) a pojem systémový nástroj.</li><li>V Správcovi úloh rozlíši program, proces a službu, prečíta CPU a pamäť, rozumne ukončí úlohu a spravuje spúšťacie aplikácie.</li><li>Uvoľní miesto na disku bez straty údajov (Úložisko, Senzor úložiska, odinštalovanie aplikácií), rozlíši HDD a SSD pri optimalizácii.</li><li>Nájde správnu kategóriu v Nastaveniach a posúdi bezpečnosť rozhodnutí (aktualizácie, antivírus, konto správcu, UAC).</li></ul>
-  <h3>Súvis so štandardom (ŠVP gymnázium, 4-ročné štúdium, 2015)</h3>
-  <p><b>Softvér a hardvér – práca v operačnom systéme.</b> Výkonový štandard: spravovať aplikácie (inštalovať, odinštalovať), používať nástroje na prispôsobenie pracovného prostredia, skúmať nové možnosti OS. Obsahový štandard: operačný systém spravuje prostriedky (procesor, pamäť) a poskytuje služby aplikáciám; pojem aplikácia.<br>
-  <b>Softvér a hardvér – práca so súbormi a priečinkami:</b> získavať informácie o súboroch, priečinkoch a pamäťových zariadeniach (šanón 3, bonus 7). <b>Počítač a prídavné zariadenia:</b> kapacita, pamäťové zariadenia (HDD/SSD).<br>
-  <span class="warn-t">Overte</span> zaradenie podľa vášho ŠkVP/TVVP. Nad rámec štandardu (iba ako súvislosti): TRIM pri SSD, konto správcu a UAC, životný cyklus verzií Windows.</p>
-  <h3>Priebeh (30 min)</h3><div class="tblw"><table><tr><th>Čas</th><th>Šanón</th><th>Čo robia žiaci</th></tr>
-   <tr><td>0 – 3</td><td>1 Hlásenia</td><td>úvod (OS = správca prostriedkov), tip do obálky, triedenie 8 hlásení k nástrojom; PL 1</td></tr>
-   <tr><td>3 – 10</td><td>2 Správca úloh</td><td>simulácia: nájsť a ukončiť „žrúta“ CPU, pamäť, rada pre Réku; spúšťacie aplikácie; otvorenie obálky; PL 2</td></tr>
-   <tr><td>10 – 17</td><td>3 Úložisko</td><td>upratovanie disku (cieľ ≥ 20 GB bez straty), pravda/mýtus o diskoch; PL 3</td></tr>
-   <tr><td>17 – 24</td><td>4 Nastavenia</td><td>spájanie úloha → kategória, bezpečnostný semafor; PL 4</td></tr>
-   <tr><td>24 – 29</td><td>5 Test</td><td>10 otázok, meno, stiahnutie výsledku (.json), osvedčenie</td></tr>
-   <tr><td>rýchli</td><td>6 – 8 bonus</td><td>mýty o rýchlom PC, čítanie údajov o systéme, merania na skutočnom PC</td></tr></table></div>
-  <h3>Čo povedať pri výklade</h3><ul>
-   <li><b>Šanón 1:</b> OS je „správca hotela“ – izby (pamäť), personál (procesor), sklad (disk). Aplikácie si o všetko žiadajú OS. Systémové nástroje sú jeho „kontrolná miestnosť“. Ukážte <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> a <kbd>Win</kbd>+<kbd>I</kbd> na projektore.</li>
-   <li><b>Šanón 2:</b> program = recept, proces = varenie podľa receptu. Ukončiť úlohu = vypnúť sporák uprostred varenia – neuložené sa stratí. Vždy najprv hľadať príčinu (stĺpec CPU, zoradenie). Systémové procesy nechávame tak. Zakázané pri spustení ≠ odinštalované.</li>
-   <li><b>Šanón 3:</b> skôr než mazať, zistiť, čo miesto zaberá. Bezpečné: dočasné súbory, Kôš po kontrole, staré súbory aktualizácií, nepoužívané aplikácie cez Nastavenia. Nebezpečné: Stiahnuté bez kontroly, nezálohované fotky, C:\\Windows. HDD × SSD: defragmentácia vs. TRIM, Windows to robí sám.</li>
-   <li><b>Šanón 4:</b> 11 kategórií Nastavení – stačí vedieť logiku, nie naspamäť. Bezpečnosť: aktualizácie (Win 10 bez bežnej podpory od 14. 10. 2025), antivírus nevypínať, štandardné konto, výzvy UAC čítať. Na školskom PC sú obmedzenia zámerné.</li></ul>
-  <h3>5-minútová rozcvička na začiatok ďalšej hodiny</h3><ol>
-   <li>Ukážte skratku, ktorá otvorí Správcu úloh. (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>)</li>
-   <li>Program vs. proces jednou vetou. (proces = spustený program v pamäti)</li>
-   <li>Čo sa stane po zakázaní aplikácie pri spustení? (nespustí sa sama, zostane nainštalovaná)</li>
-   <li>Dve veci, ktoré môžem z disku zmazať bez obáv, a jedna, ktorú nikdy. (dočasné súbory, Kôš po kontrole / C:\\Windows)</li>
-   <li>V ktorej kategórii Nastavení pridám maďarskú klávesnicu? (Čas a jazyk / Idő és nyelv)</li></ol>
-   <p class="note">Bonus na 1 min: každý otvorí Správcu úloh › Výkon a nahlas povie využitie pamäte v %.</p>
-  <h3>Hodnotenie a pracovný list</h3>
-  <p><b>Stránka:</b> test 40 % (prvý pokus, 10 otázok) + úlohy povinných šanónov 40 % (body na prvý pokus, spolu 47 b.) + aktívny čas 20 % (18 min = 100 %).<br>
-  <b>Stupnica INF:</b> výborný 100 – 90 %, chválitebný 89 – 75 %, dobrý 74 – 50 %, dostatočný 49 – 25 %, nedostatočný 24 – 0 %.<br>
-  <b>Pracovný list:</b> 25 b. (1: 5 b., 2: 6 b., 3: 6 b., 4: 8 b.), stupnica 25 – 23 / 22 – 19 / 18 – 13 / 12 – 7 / 6 – 0 b. Kľúč je v samostatnom súbore.</p>
-  <h3>Výsledky triedy</h3>
-  <p>Načítajte súbory <code>.json</code>, ktoré žiaci stiahli v šanóne 5 (naraz aj viac).${INFRAME?' <span class="warn-t">V tomto náhľade (artifact) súbory načítate, ale export CSV sa stiahnuť nedá – na export otvorte žiacky súbor s adresou končiacou #ucitel.</span>':''}</p>
-  <div class="row"><input type="file" id="tpFiles" accept=".json,application/json" multiple><button class="btn small" data-a="tp:csv" ${CLASS.length?'':'aria-disabled="true"'}>${ic('download')}Export CSV (Excel)</button><button class="btn small ghost" data-a="tp:clear" ${CLASS.length?'':'aria-disabled="true"'}>Vyprázdniť tabuľku</button></div>
-  ${CLASS.length?`<div class="tblw"><table><tr><th>Meno</th><th>Trieda</th><th>Aktívny čas</th><th>Šanóny</th><th>Úlohy</th><th>Test</th><th>Čas</th><th>Spolu</th><th>Známka</th><th>Kontrola</th></tr>${rows}</table></div>`:'<p class="note">Zatiaľ nič nenačítané.</p>'}
-  <h3>Tipy</h3><ul>
-   <li><b>Žiacky súbor</b> nemá tlačidlo Pre učiteľa. Panel otvoríte <b>piatimi rýchlymi kliknutiami na logo</b> vľavo hore alebo adresou končiacou <code>#ucitel</code>.</li>
-   <li><b>Aktívny čas</b> sa počíta len vtedy, keď je stránka viditeľná, okno má fokus a žiak za poslednú minútu klikol, písal alebo posúval.</li>
-   <li>Postup sa ukladá len v prehliadači. Na spoločných počítačoch ho medzi triedami vymažte (nižšie) alebo nech žiaci pracujú v súkromnom okne.</li>
-   <li><b>Termíny na overenie na školskom PC</b> (Windows sa mení s verziami): SK „Prístupnosť“, „Kontá“, „Aplikácie › Spustenie“, „Vplyv pri spustení“; HU „Akadálymentesség“, „Alkalmazások › Indítás“, „Tisztítási javaslatok“, „Feladat befejezése“, „Windows Biztonság“. Názvy procesov v simulácii sú ilustračné (GameHub, PhotoFix, Tunely, Racing X sú vymyslené).</li>
-   <li>Maďarské názvy známok sú podľa slovenskej stupnice: jeles (1), dicséretes (2), jó (3), elégséges (4), elégtelen (5).</li></ul>
-  <h3>Režim tabule a vymazanie postupu</h3>
-  <div class="row"><button class="btn small ghost" data-a="tp:board">${document.documentElement.classList.contains('board')?'Vypnúť':'Zapnúť'} režim tabule (väčšie písmo)</button>
-   <button class="btn small ${resetArm?'':'ghost'}" data-a="tp:reset">${resetArm?'Naozaj vymazať? Kliknite znova':'Vymazať postup v tomto prehliadači'}</button></div>
-  <h3>Zdroje (overené november 2026)</h3><ul>${SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>
-  <p class="note">${esc(T.author[0])}</p></div>`;
+  return `<div class="dh"><h2 id="tdlgT">Pre učiteľa</h2><button class="btn small ghost" data-a="tp:close">Zavrieť</button></div><div class="db"><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>`;
 }
 function openTeacher(){const d=$('#tdlg');d.innerHTML=teacherHTML();if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}}
 function onTeacher(v){
