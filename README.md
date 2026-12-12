@@ -26,6 +26,7 @@ Materiál vznikol ako digitálny učebný materiál v rámci záverečnej práce
 | 5 | [Nastavenie stránky, písmo a tabulátory](https://mlajgut.github.io/informatika/hodiny/sekunda-nastavenie-stranky-tabulatory.html) | Papier, orientácia, okraje, písmo, riadkovanie a tabulátory vo Worde |
 | 6 | [Vkladanie objektov, kopírovanie a presúvanie](https://mlajgut.github.io/informatika/hodiny/sekunda-vkladanie-kopirovanie-presuvanie.html) | Vkladanie objektov, schránka, kopírovanie a presúvanie textu, kopírovanie formátu |
 | 7 | [Od textu k logu: opakovanie a Skicár](https://mlajgut.github.io/informatika/hodiny/sekunda-opakovanie-text-skicar-logo.html) | Opakovanie celku Textové informácie (cvičný test, trenažér), úvod do Skicára a náčrt loga školy |
+| 8 | [Skicár: dokončíme logo](https://mlajgut.github.io/informatika/hodiny/sekunda-skicar-dokoncime-logo.html) | Nástroje na úpravy obrázka, kreslenie loga v Skicári, pixely a veľkosť obrázka, uloženie ako PNG |
 
 ### 2. ročník (II.C)
 
