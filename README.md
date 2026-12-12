@@ -26,7 +26,7 @@ Materiál vznikol ako digitálny učebný materiál v rámci záverečnej práce
 | 5 | [Nastavenie stránky, písmo a tabulátory](https://mlajgut.github.io/informatika/hodiny/sekunda-nastavenie-stranky-tabulatory.html) | Papier, orientácia, okraje, písmo, riadkovanie a tabulátory vo Worde |
 | 6 | [Vkladanie objektov, kopírovanie a presúvanie](https://mlajgut.github.io/informatika/hodiny/sekunda-vkladanie-kopirovanie-presuvanie.html) | Vkladanie objektov, schránka, kopírovanie a presúvanie textu, kopírovanie formátu |
 | 7 | [Od textu k logu: opakovanie a Skicár](https://mlajgut.github.io/informatika/hodiny/sekunda-opakovanie-text-skicar-logo.html) | Opakovanie celku Textové informácie (cvičný test, trenažér), úvod do Skicára a náčrt loga školy |
-| 8 | [Skicár: dokončíme logo](https://mlajgut.github.io/informatika/hodiny/sekunda-skicar-dokoncime-logo.html) | Nástroje na úpravy obrázka, kreslenie loga v Skicári, pixely a veľkosť obrázka, uloženie ako PNG |
+| 8 | [Skicár: dokončíme logo](https://mlajgut.github.io/informatika/hodiny/sekunda-skicar-dokoncime-logo.html) | Nástroje na úpravy obrázka, kreslenie loga v Skicári, pixely a veľkosť obrázka, uloženie ako PNG; prihlásenie PIN-om, pokračovanie doma |
 | 9 | [Test: Textové informácie (Word)](https://mlajgut.github.io/informatika/hodiny/test-word.html) | Písomný test z celku Textové informácie, chránený PIN-om (PIN povie učiteľ) |
 
 ### 2. ročník (II.C)
@@ -42,8 +42,8 @@ Materiál vznikol ako digitálny učebný materiál v rámci záverečnej práce
 ## Ako hodiny fungujú
 
 - Hodina sa otvorí kliknutím na odkaz – netreba nič inštalovať ani sa registrovať.
-- Postup žiaka (splnené úlohy, body) sa ukladá **len v jeho prehliadači** (localStorage).
-- Hodiny **nezbierajú ani neodosielajú** odpovede žiakov na žiadny server.
+- Postup žiaka (splnené úlohy, body) sa ukladá v jeho prehliadači (localStorage).
+- Väčšina hodín nezbiera ani neodosiela odpovede žiakov. Hodiny s prihlásením (meno, trieda a PIN, napr. *Skicár: dokončíme logo*) posielajú postup a výsledok do školskej Google tabuľky vyučujúceho, aby žiak mohol pokračovať aj doma. Iné údaje sa nezbierajú. PIN sa v tabuľke ukladá len ako odtlačok (nie v čitateľnej podobe).
 - Zverejnené sú žiacke verzie hodín; učiteľské verzie s metodickými poznámkami a učiteľským panelom nie sú súčasťou repozitára.
 
 ## Štruktúra repozitára
