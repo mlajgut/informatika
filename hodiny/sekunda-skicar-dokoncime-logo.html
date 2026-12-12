@@ -5,7 +5,7 @@
 <meta name="author" content="Miroslav Lajgút">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Skicár: dokončíme logo</title>
-<meta name="claude:search" content="Interaktívna hodina informatiky pre sekundu: žiaci dokončia logo školy v Skicári. Precvičia nástroje na úpravy, pravdu a mýtus o pixeloch, postup kreslenia, uloženie ako PNG, kontrolné otázky a mini hru. Štýl kancelárskeho stola so šanónmi.">
+<meta name="claude:search" content="Interaktívna hodina informatiky pre sekundu: žiaci dokončia logo školy v Skicári. Prihlásia sa menom, triedou a PIN-om, takže môžu pokračovať aj doma. Precvičia nástroje na úpravy, pixely, postup kreslenia, uloženie ako PNG, test a mini hru. Štýl kancelárskeho stola so šanónmi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap">
@@ -290,6 +290,21 @@ footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;pad
 .prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;border:2px solid var(--line);max-width:640px}
 .prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
 @media (max-width:620px){.gtools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.login{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--desk) 92%,transparent);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px;overflow:auto}
+.login[hidden]{display:none}
+.login .box{background:var(--paper);border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);padding:22px;max-width:460px;width:100%}
+.login label{display:grid;gap:4px;font-weight:800;margin-top:10px}
+.login input,.login select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--paper2);color:var(--ink);min-height:44px}
+.login .err{color:var(--bad);font-weight:800;min-height:1.4em;margin:8px 0 0}
+.sync{font-size:.78rem;font-weight:800;border:2px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--paper);white-space:nowrap;max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+.sync.ok{background:var(--okbg)}.sync.off,.sync.local{background:var(--warnbg)}
+.teo{border:2px solid var(--line);border-radius:14px;background:var(--paper2);padding:12px 16px;max-width:75ch}
+.teo p{margin:.3em 0}
+.tipcmp{margin-top:8px}
+.quick{margin:18px 0}
+.qk{display:grid;gap:8px;max-width:760px}
+.qk .row{justify-content:space-between}
+@media (max-width:620px){.sync{max-width:30vw}}
 </style>
 </head>
 <body>
@@ -315,6 +330,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;pad
  </defs>
 </svg>
 
+<div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="lgh"></div>
 <header class="top">
  <div class="wrap">
   <div class="top-row">
@@ -323,6 +339,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;pad
     <span class="bt"><b>Skicár: dokončíme logo</b><small>Informatika · Sekunda</small></span>
    </button>
    <div class="xp" aria-live="polite"><span class="xp-rank" id="rank">Nováčik</span><span class="xp-num"><b id="xp">0</b> XP</span><span class="xp-bar"><i id="xpbar"></i></span></div>
+   <span class="sync" id="sync" hidden></span>
    <button class="iconbtn" id="teachBtn" type="button" data-a="teacher"><svg class="i"><use href="#i-teach"/></svg>Pre učiteľa</button>
    <button class="iconbtn sq" id="themeBtn" type="button" data-a="theme" aria-label="Svetlé alebo tmavé farby"><svg class="i"><use href="#i-moon"/></svg></button>
   </div>
@@ -365,23 +382,27 @@ footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;pad
    </ul></div>
   <div class="panel"><h3>Plán (25 minút)</h3>
    <div class="plan" id="plan"></div>
-   <p class="plan-note">Najprv krátko na stránke (šanón 1), potom kreslíš v <b>skutočnom Skicári</b> (šanón 2). Stránku nechaj otvorenú vedľa, pomôže ti krok za krokom. Mini hra sa odomkne po teste. <b>Žltý rámček = zapisujem do pracovného listu.</b></p>
+   <p class="plan-note">Postup sa ukladá aj do tabuľky učiteľa, takže hodinu dokončíš aj doma: zadáš to isté meno, triedu a PIN. Najprv krátko na stránke (šanón 1), potom kreslíš v <b>skutočnom Skicári</b> (šanón 2). Stránku nechaj otvorenú vedľa, pomôže ti krok za krokom. Mini hra sa odomkne po teste. <b>Žltý rámček = zapisujem do pracovného listu.</b></p>
   </div>
  </div>
+
+ <div class="panel quick" id="quick"><div class="act-h"><h3>Rýchlovka: pravda, či mýtus?</h3><span class="kind">Na úvod · len XP</span></div>
+  <p class="how">8 výrokov o Skicári a pixeloch za 90 sekúnd. Ťukni Pravda alebo Mýtus. Vysvetlenie uvidíš na konci. Do známky sa nepočíta.</p>
+  <div id="a-quick"></div></div>
 
  <section class="lvl" id="s1" style="--c:var(--peach)">
   <div class="lvl-tab"><span class="n">1</span>Opravy v Skicári</div>
   <div class="stamp" data-stamp="s1" hidden>Hotovo</div>
   <div class="lvl-head"><div class="lvl-ttl"><h2>Keď sa niečo pokazí: nástroje na úpravy</h2>
-   <p class="lead">Minule si spoznal nástroje na kreslenie. Dnes pribudnú nástroje, ktorými logo <b>opravíš</b>: výber, otočenie, zmena veľkosti, orezanie a krok späť.</p></div>
+   <p class="lead">Minule si spoznal nástroje na kreslenie. Dnes pribudnú nástroje, ktorými logo <b>opravíš</b>: výber, otočenie, zmena veľkosti, orezanie a krok späť. Najprv tipni, potom skús, a až potom si prečítaj teóriu.</p></div>
    <span class="tchip" data-timer="s1"></span></div>
-  <div class="act"><div class="act-h"><h3>Kubo opravuje logo</h3><span class="kind">Výber nástroja</span></div>
+  <div class="act"><div class="act-h"><h3>Tvoj tip</h3><span class="kind">Tip</span></div><div id="a-tip1"></div></div>
+  <div class="act"><div class="act-h"><h3>Pokus: Kubo opravuje logo</h3><span class="kind">Výber nástroja</span></div>
    <p class="how">Pri každom probléme ťukni na nástroj, ktorý ho vyrieši. Bod dostaneš, keď trafíš hneď na prvý raz.</p>
    <div id="a-fix"></div></div>
-  <div class="act"><div class="act-h"><h3>Pravda, či mýtus o pixeloch?</h3><span class="kind">Pravda / mýtus</span></div>
-   <p class="how">Obrázok v Skicári je z pixelov (minule sme to videli lupou). Čo z toho vyplýva? Rozhodni pri každom tvrdení.</p>
-   <div id="a-myth"></div></div>
-  <div class="wl"><b>Pracovný list – úloha 1</b>Ku každému problému napíš nástroj, ktorým ho opravíš. Potom vlastnými slovami vysvetli, prečo sa malé logo po zväčšení rozkockuje.</div>
+  <div class="act"><div class="act-h"><h3>Záver</h3><span class="kind">Záver</span></div><div id="a-zav1"></div></div>
+  <div class="act" id="teo1w"><div class="act-h"><h3>Teória: úpravy v Skicári</h3><span class="kind">Teória</span></div><div id="a-teo1"></div></div>
+  <div class="wl"><b>Pracovný list – úloha 1</b>Ku každému problému napíš nástroj, ktorým ho opravíš. Potom napíš, čo sa stane s textom v Skicári, keď klikneš mimo jeho rámika.</div>
  </section>
 
  <section class="lvl" id="s2" style="--c:var(--sky)">
@@ -390,12 +411,14 @@ footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;pad
   <div class="lvl-head"><div class="lvl-ttl"><h2>Nakresli svoje logo v Skicári</h2>
    <p class="lead">Otvor <b>Skicár</b> (Štart → napíš „Skicár“ alebo „Paint“) a vedľa si nechaj túto stránku. Kresli podľa svojho náčrtu z minulej hodiny. Po každom kroku si ho tu odškrtni.</p></div>
    <span class="tchip" data-timer="s2"></span></div>
-  <div class="act"><div class="act-h"><h3>Postup krok za krokom</h3><span class="kind">Práca v Skicári</span></div>
+  <div class="act"><div class="act-h"><h3>Tvoj tip</h3><span class="kind">Tip</span></div><div id="a-tip2"></div></div>
+  <div class="act"><div class="act-h"><h3>Pokus: postup krok za krokom</h3><span class="kind">Práca v Skicári</span></div>
    <p class="how">Odškrtni krok, až keď ho máš v Skicári naozaj hotový. Ak niečo pokazíš, pomôže <kbd>Ctrl + Z</kbd>.</p>
    <div id="a-steps"></div></div>
-  <div class="act"><div class="act-h"><h3>Ako logo uložiť?</h3><span class="kind">Rozhodovanie</span></div>
+  <div class="act"><div class="act-h"><h3>Záver: ako logo uložiť?</h3><span class="kind">Záver</span></div>
    <p class="how">Samo zbiera logá celej triedy. Pomôž mu: aby sa súbory nepomiešali a logo ostalo ostré, rozhodni pri každej otázke.</p>
    <div id="a-save"></div></div>
+  <div class="act" id="teo2w"><div class="act-h"><h3>Teória: ukladanie obrázka</h3><span class="kind">Teória</span></div><div id="a-teo2"></div></div>
   <div class="wl"><b>Pracovný list – úloha 2</b>Očísluj kroky kreslenia loga v správnom poradí a napíš, ako sa bude volať tvoj súbor a v akom formáte ho uložíš.</div>
   <div class="note"><b>Nestíhaš?</b> Ulož, čo máš (<span class="mono">logo_priezvisko.png</span>), a logo dokonči doma alebo nabudúce. Dôležité je, aby bolo uložené.</div>
  </section>
@@ -406,9 +429,10 @@ footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;pad
   <div class="lvl-head"><div class="lvl-ttl"><h2>Je logo dosť dobré? Veľkosť a tri pravidlá</h2>
    <p class="lead">Logo sa raz ocitne na malej ikonke aj na veľkom plagáte. Overíme, ako veľké ho treba kresliť, a skontrolujeme ho podľa troch pravidiel z minulej hodiny.</p></div>
    <span class="tchip" data-timer="s3"></span></div>
-  <div class="act"><div class="act-h"><h3>Malé, či veľké logo?</h3><span class="kind">Hypotéza a simulácia</span></div>
+  <div class="act"><div class="act-h"><h3>Tip a pokus: malé, či veľké logo?</h3><span class="kind">Tip · simulácia · záver</span></div>
    <p class="how">Kubo nakreslil logo malé (64 × 64 px), Ema veľké (512 × 512 px). Na plagát ich treba zväčšiť. Najprv tipni, potom over posuvníkom.</p>
    <div id="a-size"></div></div>
+  <div class="act" id="teo3w"><div class="act-h"><h3>Teória: rastrový obrázok</h3><span class="kind">Teória</span></div><div id="a-teo3"></div></div>
   <div class="act"><div class="act-h"><h3>Hodnotiaca karta môjho loga</h3><span class="kind">Sebahodnotenie</span></div>
    <p class="how">Pozri sa na svoje logo v Skicári a pri každom pravidle odpovedz úprimne. Ak niečo nesedí, ešte ho oprav.</p>
    <div id="a-card"></div></div>
@@ -419,7 +443,7 @@ footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;pad
   <div class="lvl-tab"><span class="n">4</span>Test a odovzdanie</div>
   <div class="stamp" data-stamp="s4" hidden>Hotovo</div>
   <div class="lvl-head"><div class="lvl-ttl"><h2>Test a tvoj výsledok</h2>
-   <p class="lead">Osem otázok o Skicári, potom vyplň meno a triedu a stiahni výsledkový súbor. Spolu so súborom <span class="mono">logo_priezvisko.png</span> ho odovzdaj podľa pokynov učiteľa (napr. do úlohy v EduPage).</p></div>
+   <p class="lead">Osem otázok o Skicári, potom uvidíš svoj výsledok s percentami za každý šanón. Výsledok sa sám odošle učiteľovi do tabuľky. Zálohu (.json) a logo <span class="mono">logo_priezvisko.png</span> odovzdaj podľa pokynov učiteľa (napr. do úlohy v EduPage).</p></div>
    <span class="tchip" data-timer="s4"></span></div>
   <div class="act"><div class="act-h"><h3>Test: Skicár a logo</h3><span class="kind">Test</span></div><div id="a-test"></div></div>
   <div class="act"><div class="act-h"><h3>Tvoj výsledok</h3><span class="kind">Odovzdanie</span></div><div id="a-final"></div></div>
@@ -454,7 +478,12 @@ footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;pad
 "use strict";
 /* ===== core ===== */
 var LESSON = 'skicar-dokoncime-logo';
-var KEY = 'inf-sek-skicar-logo2-v1';
+var LESSON_TITLE = 'Skicár: dokončíme logo';
+var PIN_URL = 'https://script.google.com/macros/s/AKfycbwR1zheRkP8iKRunRlikHY_4cskwVmK_TGFEo22PRevhd7FE8mR3qTclhnyDlaj9QD3MQ/exec';
+var CLASSES = ['II.C', 'Sekunda'];
+var KEYBASE = 'inf-sek-skicar-logo-v3', KEY = KEYBASE, THEMEKEY = 'inf-theme';
+var TIME_GOAL_MIN = 12;
+var SYNC = null;
 var STUDENT = !!window.KB_STUDENT;
 var IN_FRAME = (function(){ try { return window.self !== window.top; } catch (e) { return true; } })();
 var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -472,13 +501,17 @@ var SECS = [
 var RANKS = [[0,'Nováčik'],[80,'Kresliar'],[170,'Ilustrátor'],[260,'Grafik'],[350,'Art director']];
 
 function fresh() {
-  return { v:1, xp:0, done:{}, doneAt:{}, pts:{}, ans:{}, time:{total:0, per:{}}, test:null, name:'', cls:'', dl:false, game:{best:null, played:0}, theme:'' };
+  return { v:3, xp:0, done:{}, doneAt:{}, pts:{}, ans:{}, tips:{}, quick:null, time:{total:0, per:{}}, sedenia:[], test:null, name:'', cls:'', dl:false, sent:null, game:{best:null, played:0}, theme:'' };
 }
 var S = fresh();
+function normKey(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
 function load() {
-  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.v === 1) S = Object.assign(fresh(), o); } } catch (e) {}
+  var th = S.theme; S = fresh(); S.theme = th;
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.v === 3) S = Object.assign(fresh(), o); } } catch (e) {}
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { saveLocal(); if (SYNC && LOGGED) SYNC.zmena(); }
+var LOGGED = false;
 
 function toast(msg) {
   var t = $('#toast'); t.textContent = msg; t.classList.add('on');
@@ -547,9 +580,10 @@ function currentSection() {
 function fmt(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
 var tickN = 0;
 function tick() {
-  var active = document.visibilityState === 'visible' && document.hasFocus() && (Date.now() - lastAct < 60000);
+  var active = LOGGED && document.visibilityState === 'visible' && document.hasFocus() && (Date.now() - lastAct < 60000);
   if (active) {
     S.time.total++;
+    if (S.sedenia.length) S.sedenia[S.sedenia.length - 1].s++;
     var cs = currentSection();
     if (cs) { curSec = cs; S.time.per[cs] = (S.time.per[cs] || 0) + 1; }
     if (++tickN % 5 === 0) save();
@@ -573,14 +607,14 @@ function gradeOf(p) {
   return [5, 'nedostatočný'];
 }
 var TEST_N = 8;
-var TASK_KEYS = { fix:6, myth:4, save:3, size:2 };
+var TASK_KEYS = { fix:6, zav1:1, save:3, size:2 };
 function taskPct() {
   var g = 0, m = 0;
   Object.keys(TASK_KEYS).forEach(function (k) { m += TASK_KEYS[k]; if (S.pts[k]) g += S.pts[k][0]; });
   return m ? Math.round(g / m * 100) : 0;
 }
 function testPct() { return S.test && S.test.first ? Math.round(S.test.first.filter(Boolean).length / TEST_N * 100) : 0; }
-function timePct() { return Math.min(100, Math.round(S.time.total / (10 * 60) * 100)); }
+function timePct() { return Math.min(100, Math.round(S.time.total / (TIME_GOAL_MIN * 60) * 100)); }
 function totalPct() { return Math.round(testPct() * 0.4 + taskPct() * 0.4 + timePct() * 0.2); }
 function reqDone() { return SECS.filter(function (s) { return s.req && S.done[s.id]; }).length; }
 
@@ -605,6 +639,156 @@ function applyTheme() {
 /* ===== handlers registry ===== */
 var A = {}, CH = {}, R = {}, IN = {};
 function rr(id) { if (R[id]) R[id](); }
+/* =====================================================================
+   Pokračovanie hodiny cez meno + triedu + PIN – vzorový kód pre hodinu
+   Protokol „inf-pokracovanie“ verzia 1 (server: Code.gs v Google tabuľke)
+   Autor: Miroslav Lajgút - Informatika - Sekunda
+
+   Použitie v hodine (stručne):
+     const SYNC = PinSync({
+       url: PIN_URL,                       // adresa webovej aplikácie (…/exec)
+       hodina: LESSON_ID, nazov: LESSON_TITLE,
+       getData: () => S,                   // celý stav hodiny (objekt)
+       setData: o => { S = o; save(); renderAll(); },
+       info: () => ({ stav, sanon, hotove, body, aktivny_s, sedenia }),
+       onStatus: (druh, text) => { ...zobraziť v hlavičke... },
+       onConflict: ulozene => { ...ponúknuť „Načítať novšiu“ / „Ponechať túto“... }
+     });
+     SYNC.start(meno, trieda, pin).then(r => ...)   // pri štarte hodiny
+     SYNC.zmena()                                    // po každej zmene stavu (napr. v save())
+     SYNC.vysledok(obj)                              // po teste: jednotný výsledok inf-vysledok
+   ===================================================================== */
+function PinSync(cfg) {
+  'use strict';
+  var INTERVAL = 2 * 60 * 1000;      // na server najviac raz za 2 min (+ pri skrytí/zatvorení stránky)
+  var RETRY = 60 * 1000;             // po výpadku internetu skúsiť znova o 1 min
+  var on = /^https:\/\/script\.google(usercontent)?\.com\//.test(cfg.url || '');
+  var who = null, rev = 0, dirty = false, busy = false, again = false, blocked = false, timer = null, retry = null;
+  var dev = '';
+  try {
+    dev = localStorage.getItem('inf:zariadenie') || '';
+    if (!dev) { dev = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem('inf:zariadenie', dev); }
+  } catch (e) { dev = 'x' + Math.random().toString(36).slice(2, 6); }
+
+  function status(druh, text) { if (cfg.onStatus) cfg.onStatus(druh, text); }
+  function body(o) {
+    return JSON.stringify(Object.assign({ hodina: cfg.hodina, nazov: cfg.nazov, zariadenie: dev }, who, o));
+  }
+  function call(o) {
+    // bez hlavičky Content-Type => jednoduchá požiadavka bez CORS preflightu (Apps Script ju prijme)
+    return fetch(cfg.url, { method: 'POST', body: body(o) }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  }
+  function hhmm(ms) {
+    var d = new Date(ms);
+    return d.toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric' }) + ' o ' +
+      d.toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  /* štart: nájde uloženú hodinu alebo založí novú.
+     Výsledok: {stav:'nacitane'|'novy'|'lokalne'|'vypnute'} alebo {stav:'chyba', err:'pin'|...} */
+  function start(meno, trieda, pin) {
+    who = { meno: String(meno || '').trim(), trieda: String(trieda || '').trim(), pin: String(pin || '') };
+    if (!on) return Promise.resolve({ stav: 'vypnute' });
+    status('wait', 'Hľadám tvoju uloženú hodinu…');
+    return call({ a: 'load' }).then(function (r) {
+      if (!r.ok) {
+        who = null;
+        status('', '');
+        return { stav: 'chyba', err: r.err };
+      }
+      if (r.novy) { rev = 0; blocked = false; push(); return { stav: 'novy' }; }
+      var o = null;
+      try { o = JSON.parse(r.data); } catch (e) {}
+      rev = r.rev || 0; blocked = false;
+      if (o) cfg.setData(o);
+      status('ok', 'Pokračuješ tam, kde si skončil (uložené ' + hhmm(r.ulozene) + ').');
+      return { stav: 'nacitane', ulozene: r.ulozene };
+    }).catch(function () {
+      // bez internetu: pracuje sa v tomto počítači, uloží sa neskôr
+      status('off', 'Bez internetu – ukladám len v tomto počítači, skúsim znova.');
+      dirty = true; retry = setTimeout(push, RETRY);
+      return { stav: 'lokalne' };
+    });
+  }
+
+  /* zavolať po každej zmene stavu */
+  function zmena() {
+    if (!on || !who || blocked) return;
+    dirty = true;
+    if (!busy) status('pend', 'Uložené v počítači, na server do 2 min.');
+    if (!timer) timer = setTimeout(function () { timer = null; if (dirty) push(); }, INTERVAL);
+  }
+
+  function push(force) {
+    if (!on || !who || (blocked && !force)) return Promise.resolve(false);
+    if (busy) { again = true; return Promise.resolve(false); }
+    clearTimeout(timer); timer = null; clearTimeout(retry);
+    busy = true; dirty = false; status('wait', 'Ukladám…');
+    return call({ a: 'save', rev: rev, force: !!force, data: JSON.stringify(cfg.getData()), info: cfg.info() })
+      .then(function (r) {
+        busy = false;
+        if (r.ok) {
+          rev = r.rev; blocked = false;
+          status('ok', 'Uložené o ' + new Date().toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' }));
+        } else if (r.err === 'conflict') {
+          blocked = true; status('local', 'Na inom zariadení je novšia verzia.');
+          if (cfg.onConflict) cfg.onConflict(r.ulozene);
+        } else if (r.err === 'pin') {
+          blocked = true; status('local', 'PIN nesedí s uloženou hodinou. Povedz to učiteľovi.');
+        } else throw new Error(r.err || 'server');
+        if (again) { again = false; zmena(); }
+        return r.ok;
+      })
+      .catch(function () {
+        busy = false; dirty = true; again = false;
+        status('off', 'Neuložené na server – chýba internet, skúsim znova.');
+        retry = setTimeout(push, RETRY);
+        return false;
+      });
+  }
+
+  /* konflikt: 'nacitat' = vziať verziu zo servera, 'ponechat' = prepísať server touto */
+  function vyries(volba) {
+    if (volba === 'ponechat') return push(true);
+    return call({ a: 'load' }).then(function (r) {
+      if (r.ok && !r.novy) {
+        var o = null; try { o = JSON.parse(r.data); } catch (e) {}
+        rev = r.rev; blocked = false;
+        if (o) cfg.setData(o);
+        status('ok', 'Načítaná novšia verzia.');
+      }
+      return r.ok;
+    });
+  }
+
+  /* pri skrytí alebo zatvorení stránky: odošle neuložené zmeny */
+  function beacon() {
+    if (!on || !who || blocked || !dirty || !navigator.sendBeacon) return;
+    clearTimeout(timer); timer = null;
+    try {
+      var ok = navigator.sendBeacon(cfg.url, new Blob([body({ a: 'save', rev: rev, data: JSON.stringify(cfg.getData()), info: cfg.info() })], { type: 'text/plain' }));
+      if (ok) dirty = false;
+    } catch (e) {}
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') beacon(); });
+    addEventListener('pagehide', beacon);
+    addEventListener('online', function () { if (dirty) push(); });
+  }
+
+  /* výsledok po teste do listu Výsledky (JSON súbor na stiahnutie ostáva ako záloha) */
+  function vysledok(obj) {
+    if (!on || !who) return Promise.resolve({ ok: false, err: 'vypnute' });
+    return push().then(function () { return call({ a: 'vysledok', vysledok: obj }); })
+      .catch(function () { return { ok: false, err: 'siet' }; });
+  }
+
+  return { start: start, zmena: zmena, push: push, vyries: vyries, beacon: beacon, vysledok: vysledok,
+    get zapnute() { return on; }, get prihlaseny() { return !!who; } };
+}
 
 /* ===== shared MCQ (one question, first option is correct) ===== */
 function mcq(key, q, chosen, act) {
@@ -662,40 +846,105 @@ A.fixT = function (el) {
   if (FTASK.every(function (_, k) { return a[k] && a[k].ok; }) && !S.pts.fix) {
     var g = 0; FTASK.forEach(function (_, k) { g += a[k].first; }); setPts('fix', g, 6);
   }
-  rr('fix'); checkS1();
+  rr('fix'); rr('zav1'); checkS1();
   var b = $('#a-fix [data-v="' + id + '"]'); if (b) b.focus({preventScroll:true});
 };
 
-/* myth or truth */
-var MYTH = [
-  {t:'Keď malé logo zväčšíš na 400 %, bude rozkockované a zúbkaté.', ok:true, why:'Pravda. Skicár nemá viac pixelov, len každý pixel zväčší. Preto kresli logo hneď dosť veľké.'},
-  {t:'Text v logu môžeš zajtra opraviť ako vo Worde – klikneš doň a prepíšeš ho.', ok:false, why:'Mýtus. Kým je okolo textu rámik, dá sa upraviť. Keď klikneš mimo neho, z písmen sa stanú pixely. Preto text pred kliknutím mimo skontroluj.'},
-  {t:'Kým je okolo nakresleného tvaru rámik s úchytmi, môžeš ho ešte posunúť alebo zmeniť.', ok:true, why:'Pravda. Po kliknutí mimo sa tvar „prilepí“ do pixelov a potom ho už len prekreslíš alebo vrátiš cez Ctrl + Z.'},
-  {t:'Logo zmenšené na 25 % a potom zväčšené späť na 100 % bude rovnako ostré ako predtým.', ok:false, why:'Mýtus. Pri zmenšení sa pixely stratia a späť sa nevrátia. Ak si zmenšil omylom, použi radšej Ctrl + Z.'}
+/* ===== tip → pokus → záver → teória ===== */
+var TIPS = {
+  1: {q:'Kubovi výplň „vytiekla“ a zafarbila celé pozadie. Čo myslíš, čo mu pomôže najrýchlejšie?', o:['Ctrl + Z – vrátiť krok späť','Gumou zotrieť celé pozadie','Začať kresliť odznova','Uložiť a zavrieť Skicár'], res:0},
+  2: {q:'Kedy je najlepšie logo prvýkrát uložiť?', o:['Hneď na začiatku, ešte prázdne','Až keď je celé hotové','Keď ho chcem vytlačiť','Netreba, Skicár ukladá sám'], res:0}
+};
+function tipHTML(n) {
+  var t = TIPS[n], v = S.tips[n];
+  if (v == null) return '<p class="q" style="font-weight:800">' + esc(t.q) + '</p><p class="small">Tipni bez hľadania. Tip sa nehodnotí, na konci šanónu ho porovnáš s výsledkom.</p><div class="env">' +
+    t.o.map(function (o, i) { return '<button class="opt" data-a="tip" data-k="' + n + '" data-v="' + i + '"><span class="mk">?</span>' + esc(o) + '</button>'; }).join('') + '</div>';
+  return '<div class="sealed">Tvoj tip je uložený: „' + esc(t.o[v]) + '“. Teraz to vyskúšaj.</div>';
+}
+function tipCmp(n) {
+  var t = TIPS[n], v = S.tips[n]; if (v == null) return '';
+  var ok = v === t.res;
+  return '<div class="fb ' + (ok ? 'ok' : 'warn') + ' tipcmp" role="status"><b>Tvoj tip: „' + esc(t.o[v]) + '“ – ' + (ok ? 'sedel!' : 'nesedel, nevadí, preto skúšame.') + '</b> Správne je: ' + esc(t.o[t.res]) + '.</div>';
+}
+R.tip1 = function () { $('#a-tip1').innerHTML = tipHTML(1); };
+R.tip2 = function () { $('#a-tip2').innerHTML = tipHTML(2); };
+A.tip = function (el) {
+  var n = +el.getAttribute('data-k'); if (S.tips[n] != null) return;
+  S.tips[n] = +el.getAttribute('data-v'); save(); addXP(5, 'tip'); rr('tip' + n); rr('teo' + n);
+};
+
+/* S1 záver */
+var ZAV1 = {q:'Aký záver plynie z opráv? Čo platí o tvare alebo texte v Skicári?', o:['Kým je okolo neho rámik, dá sa posunúť a zmeniť; po kliknutí mimo sú z neho pixely a pomôže už len Ctrl + Z','Dá sa upraviť kedykoľvek, ako vo Worde','Nedá sa upraviť nikdy, ani hneď po nakreslení','Upraviť sa dá len po uložení súboru'],
+  fb:['Áno. Preto text a tvar skontroluj, kým je rámik aktívny.','Vo Worde zostáva text textom. V Skicári sa po kliknutí mimo zmení na pixely.','Kým je rámik aktívny, tvar aj text sa dajú posúvať a meniť.','Uloženie s úpravami nesúvisí.']};
+R.zav1 = function () {
+  var el = $('#a-zav1');
+  if (!S.pts.fix) { el.innerHTML = '<div class="lockmsg"><svg class="i"><use href="#i-lock"/></svg> Záver sa odomkne po pokuse (Kubo opravuje logo).</div>'; return; }
+  el.innerHTML = '<div class="qrow"><p class="q">' + esc(ZAV1.q) + '</p>' + mcq('zav1', ZAV1, S.ans.zav1, 'zav1') + '</div>';
+};
+A.zav1 = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true' || S.ans.zav1 != null) return;
+  S.ans.zav1 = +el.getAttribute('data-v'); save(); setPts('zav1', S.ans.zav1 === 0 ? 1 : 0, 1);
+  rr('zav1'); rr('teo1'); checkS1();
+};
+var TEO = {
+  1: ['<p><b>Úpravy obrázka v Skicári</b></p><p><b>Výber</b> označí časť obrázka – potom ju posunieš, skopíruješ alebo zmažeš. <b>Orezať</b> nechá len označenú časť. <b>Zmeniť veľkosť</b> zmenší alebo zväčší obrázok v percentách či pixeloch. <b>Otočiť</b> otočí alebo preklopí obrázok ako v zrkadle.</p><p>Nakreslený tvar alebo napísaný text sa dá meniť, len kým je okolo neho rámik. Po kliknutí mimo sa „prilepí“ do pixelov. Vtedy pomôže už len <b>Ctrl + Z</b> (Späť).</p>', function () { return !!S.pts.zav1; }],
+  2: ['<p><b>Ukladanie obrázka</b></p><p>Prvé uloženie: <b>Súbor → Uložiť ako</b>, vyberieš miesto, názov a formát. Potom už len <b>Ctrl + S</b>. Logo ukladaj ako <b>PNG</b> – uloží každý pixel presne, okraje písmen ostanú ostré. <b>JPEG</b> je na fotky: zmenšuje súbor tak, že pri ostrých hranách môžu vzniknúť škvrny.</p><p>Názov súboru bez medzier a mäkčeňov, s tým, čo to je a čie je: <span class="mono">logo_novak.png</span>.</p>', function () { return !!S.pts.save; }],
+  3: ['<p><b>Rastrový obrázok</b></p><p>Obrázok v Skicári je <b>štvorcová sieť pixelov</b>. Počet pixelov = šírka × výška, napr. 64 × 64 = 4 096. Pri zväčšení sa pixely len zväčšia – obrázok je rozkockovaný. Pri zmenšení sa pixely zlúčia a obrázok ostane pekný.</p><p>Preto kreslíme logo hneď <b>dosť veľké</b> a zmenšujeme až podľa potreby.</p>', function () { return !!S.pts.size; }]
+};
+function teo(n) {
+  var el = $('#a-teo' + n); if (!el) return;
+  if (!TEO[n][1]()) { el.innerHTML = '<div class="lockmsg"><svg class="i"><use href="#i-lock"/></svg> Teória sa odomkne po pokuse a závere.</div>'; return; }
+  el.innerHTML = '<div class="teo">' + TEO[n][0] + '</div>' + (TIPS[n] ? tipCmp(n) : (n === 3 && S.ans.szHyp ? '<div class="fb ' + (S.ans.szHyp === 'big' ? 'ok' : 'warn') + ' tipcmp" role="status"><b>Tvoj tip ' + (S.ans.szHyp === 'big' ? 'sedel!' : 'nesedel, nevadí.') + '</b> Ostrejšie je veľké logo (512 px).</div>' : ''));
+}
+R.teo1 = function () { teo(1); }; R.teo2 = function () { teo(2); }; R.teo3 = function () { teo(3); };
+function checkS1() { if (S.pts.fix && S.pts.zav1) markDone('s1'); }
+
+/* ===== rýchlovka (8 × pravda / mýtus, 90 s, len XP) ===== */
+var QUICK = [
+  {t:'Obrázok v Skicári sa skladá z pixelov.', ok:true, why:'Pravda. Je to rastrový obrázok – štvorcová sieť farebných bodov.'},
+  {t:'Keď malé logo zväčšíš na 400 %, bude ostré ako predtým.', ok:false, why:'Mýtus. Pixely sa len zväčšia, logo bude rozkockované.'},
+  {t:'Text v Skicári môžeš zajtra opraviť ako vo Worde.', ok:false, why:'Mýtus. Po kliknutí mimo rámika sú z písmen pixely.'},
+  {t:'Ctrl + Z vráti posledný krok späť.', ok:true, why:'Pravda. Funguje v Skicári aj vo Worde.'},
+  {t:'Pri kreslení elipsy so Shiftom vznikne kruh.', ok:true, why:'Pravda. Shift udrží rovnakú šírku aj výšku.'},
+  {t:'Vyplniť farbou vyfarbí aj plochu, ktorej obrys má medzeru, len vo vnútri.', ok:false, why:'Mýtus. Farba „vytečie“ cez medzeru von.'},
+  {t:'Logo s ostrými hranami je lepšie uložiť ako PNG než ako JPEG.', ok:true, why:'Pravda. PNG uloží pixely presne, JPEG môže pri hranách robiť škvrny.'},
+  {t:'Skicár obrázok ukladá sám, aj keď ho zavrieš bez uloženia.', ok:false, why:'Mýtus. Bez uloženia je kresba preč.'}
 ];
-R.myth = function () {
-  var a = S.ans.myth || {};
-  $('#a-myth').innerHTML = MYTH.map(function (m, i) {
-    var v = a[i], ans = v != null, right = ans && v === m.ok;
-    var btn = function (val, label) {
-      var cls = ans ? (val === m.ok ? 'ok' : (val === v ? 'no' : '')) : '';
-      return '<button class="opt ' + cls + '" data-a="myth" data-k="' + i + '" data-v="' + (val ? 1 : 0) + '"' + (ans ? ' aria-disabled="true"' : '') + '><span class="mk">' + (ans && val === m.ok ? '✓' : ans && val === v ? '✗' : label[0]) + '</span><span>' + label + '</span></button>';
-    };
-    return '<div class="qrow"><p class="q">' + (i + 1) + '. ' + esc(m.t) + '</p><div class="opts two" role="group">' + btn(true, 'Pravda') + btn(false, 'Mýtus') + '</div>' +
-      (ans ? '<div class="fb ' + (right ? 'ok' : 'no') + '" role="status">' + esc(m.why) + '</div>' : '') + '</div>';
-  }).join('');
-};
-A.myth = function (el) {
-  if (el.getAttribute('aria-disabled') === 'true') return;
-  var i = +el.getAttribute('data-k'); S.ans.myth = S.ans.myth || {};
-  if (S.ans.myth[i] != null) return;
-  S.ans.myth[i] = el.getAttribute('data-v') === '1'; save();
-  if (Object.keys(S.ans.myth).length === MYTH.length) {
-    var g = 0; MYTH.forEach(function (m, k) { if (S.ans.myth[k] === m.ok) g++; }); setPts('myth', g, 4);
+var QK = {on:false, t:0, i:0, timer:null, ans:[]};
+R.quick = function () {
+  var el = $('#a-quick'), q = S.quick;
+  if (QK.on) {
+    var it = QUICK[QK.i];
+    el.innerHTML = '<div class="arena"><div class="gbar"><i id="qkbar" style="width:' + (QK.t / 900 * 100) + '%"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><b>Výrok ' + (QK.i + 1) + ' / 8</b><span class="small" id="qksec">' + Math.ceil(QK.t / 10) + ' s</span></div><p class="gq">' + esc(it.t) + '</p><div class="gbtns"><button class="btn mint" data-a="qkAns" data-v="1">Pravda</button><button class="btn coral" data-a="qkAns" data-v="0">Mýtus</button></div></div>';
+    return;
   }
-  rr('myth'); checkS1();
+  if (q) {
+    el.innerHTML = '<p><b>Výsledok: ' + q.sc + ' z 8</b>' + (q.timeout ? ' (vypršal čas)' : '') + '. Tu sú vysvetlenia:</p><div class="qk">' + QUICK.map(function (it, i) {
+      var a = q.ans[i], ok = a != null && a === it.ok;
+      return '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✓' : '✗') + ' ' + esc(it.t) + '</b><br>' + esc(it.why) + '</div>';
+    }).join('') + '</div><div class="row mt"><button class="btn ghost small-b" data-a="qkStart">Skúsiť znova</button></div>';
+    return;
+  }
+  el.innerHTML = '<div class="row"><button class="btn" data-a="qkStart">Spustiť rýchlovku (90 s)</button></div>';
 };
-function checkS1() { if (S.pts.fix && S.pts.myth) markDone('s1'); }
+A.qkStart = function () {
+  QK.on = true; QK.t = 900; QK.i = 0; QK.ans = [];
+  clearInterval(QK.timer);
+  QK.timer = setInterval(function () { QK.t--; var b = $('#qkbar'); if (b) b.style.width = (QK.t / 900 * 100) + '%'; if (QK.t % 10 === 0) { var s = $('#qksec'); if (s) s.textContent = Math.ceil(QK.t / 10) + ' s'; } if (QK.t <= 0) qkEnd(true); }, 100);
+  rr('quick'); var b = $('#a-quick [data-a="qkAns"]'); if (b) b.focus({preventScroll:true});
+};
+A.qkAns = function (el) {
+  if (!QK.on) return; QK.ans[QK.i] = el.getAttribute('data-v') === '1'; QK.i++;
+  if (QK.i >= QUICK.length) { qkEnd(false); return; }
+  rr('quick'); var b = $('#a-quick [data-v="' + el.getAttribute('data-v') + '"]'); if (b) b.focus({preventScroll:true});
+};
+function qkEnd(timeout) {
+  clearInterval(QK.timer); QK.on = false;
+  var sc = QUICK.filter(function (it, i) { return QK.ans[i] === it.ok; }).length, first = !S.quick;
+  S.quick = {sc:sc, ans:QK.ans.slice(), timeout:timeout}; save();
+  if (first) addXP(sc * 5, 'rýchlovka'); rr('quick');
+}
+
 
 /* ===== S2: steps in real Paint ===== */
 var STEPS = [
@@ -745,7 +994,7 @@ A.saveAns = function (el) {
   if (Object.keys(S.ans.save).length === SAVEQ.length) {
     var g = 0; SAVEQ.forEach(function (_, k) { if (S.ans.save[k] === 0) g++; }); setPts('save', g, 3);
   }
-  rr('save'); checkS2();
+  rr('save'); rr('teo2'); checkS2();
 };
 function checkS2() { var a = S.ans.steps || {}; if (S.pts.save && a[0] && a[7]) markDone('s2'); }
 
@@ -802,7 +1051,7 @@ A.szAns = function (el) {
   if (S.ans.szQ[i] != null) return;
   S.ans.szQ[i] = +el.getAttribute('data-v'); save();
   if (Object.keys(S.ans.szQ).length === SZQ.length) { var g = 0; SZQ.forEach(function (_, k) { if (S.ans.szQ[k] === 0) g++; }); setPts('size', g, 2); }
-  rr('size'); checkS3();
+  rr('size'); rr('teo3'); checkS3();
 };
 var RULES = [
   ['Jednoduché', 'Má najviac 3 farby a jeden hlavný tvar.'],
@@ -887,52 +1136,73 @@ A.tNext = function () {
   if (!T.first) {
     T.first = T.order.map(function (x, k) { return T.a[k] === 0; });
     addXP(T.first.filter(Boolean).length * 10, 'test');
-    renderPath();
+    renderPath(); save(); rr('test'); markDone('s4'); sendResult(); rr('game'); return;
   }
   save(); rr('test'); rr('final'); rr('game');
 };
 
-/* ===== S3: result ===== */
+/* ===== S4: result (inf-vysledok v2) ===== */
 function slug(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'ziak'; }
+function fnv(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return (h >>> 0).toString(36); }
+var SAN_PTS = { s1:['fix','zav1'], s2:['save'], s3:['size'] };
+function secPts(id) {
+  if (id === 's4') return [S.test && S.test.first ? S.test.first.filter(Boolean).length : 0, TEST_N];
+  var g = 0, m = 0; (SAN_PTS[id] || []).forEach(function (k) { m += TASK_KEYS[k]; if (S.pts[k]) g += S.pts[k][0]; }); return [g, m];
+}
 function resultObj() {
-  var g = gradeOf(totalPct());
-  var o = { lesson:LESSON, name:S.name.trim(), cls:S.cls.trim(), date:new Date().toISOString().slice(0, 10), active_s:S.time.total, per_section_s:S.time.per,
-    sections_done:reqDone(), sections_total:4, tasks_pct:taskPct(), test_pct:testPct(), time_pct:timePct(), total_pct:totalPct(), grade:g[0], grade_name:g[1],
-    tasks:S.pts, test_first:S.test && S.test.first ? S.test.first.map(function (x) { return x ? 1 : 0; }) : null, paint_steps:stepsDone() };
-  o.code = checksum(o); return o;
+  var g = gradeOf(totalPct()), tp = secPts('s4');
+  var tasksG = 0, tasksM = 0; Object.keys(TASK_KEYS).forEach(function (k) { tasksM += TASK_KEYS[k]; if (S.pts[k]) tasksG += S.pts[k][0]; });
+  var san = SECS.map(function (s) {
+    var p = s.req ? secPts(s.id) : [0, 0];
+    return {c:s.n, nazov:s.name, povinny:s.req, hotovy:!!S.done[s.id], body:p[0], max:p[1], percento:p[1] ? Math.round(p[0] / p[1] * 100) : (S.done[s.id] ? 100 : 0)};
+  });
+  var bon = SECS.filter(function (s) { return !s.req; });
+  var o = {format:'inf-vysledok', verzia:2, hodina:{id:LESSON, nazov:LESSON_TITLE, rocnik:'Sekunda'}, ziak:{meno:S.name.trim(), trieda:S.cls.trim()}, odovzdane:new Date().toISOString(),
+    sanony:san, povinne:{hotove:reqDone(), spolu:SECS.filter(function (s) { return s.req; }).length}, bonus:{hotove:bon.filter(function (s) { return S.done[s.id]; }).length, spolu:bon.length},
+    ulohy:{body:tasksG, max:tasksM, percento:taskPct()}, test:{spravne:tp[0], otazok:TEST_N, percento:testPct()},
+    cas:{aktivny_s:S.time.total, ciel_min:TIME_GOAL_MIN, percento:timePct(), sedenia:S.sedenia.map(function (x) { return {s:x.s}; })},
+    vahy:{test:40, ulohy:40, cas:20}, spolu_percento:totalPct(), znamka:g[0], znamka_slovom:g[1], xp:S.xp, doplnky:{kroky_skicar:stepsDone(), rychlovka:S.quick ? S.quick.sc : null}};
+  o.kontrola = fnv(JSON.stringify(o) + '|GIKOA-RS-INF'); return o;
+}
+var SENDING = false;
+function sendResult() {
+  if (!(S.test && S.test.first)) return;
+  SENDING = true; rr('final');
+  var o = resultObj();
+  var p = SYNC && LOGGED ? SYNC.vysledok(o) : Promise.resolve({ok:false, err:'vypnute'});
+  p.then(function (r) { SENDING = false; S.sent = r && r.ok ? {stav:'ok', cas:Date.now()} : {stav:'err', err:r && r.err}; saveLocal(); rr('final'); });
 }
 R.final = function () {
-  var g = gradeOf(totalPct()), testDone = !!(S.test && S.test.first);
-  var h = '<div class="form"><label>Meno a priezvisko<input data-in="name" value="' + esc(S.name) + '" autocomplete="off"></label><label>Trieda<input data-in="cls" value="' + esc(S.cls) + '" placeholder="napr. II.A" autocomplete="off"></label></div>' +
-    '<table class="sum"><tr><td>Aktívny čas na stránke</td><td id="sumTime">' + fmt(S.time.total) + ' min</td></tr>' +
-    '<tr><td>Hotové povinné šanóny</td><td>' + reqDone() + ' / 4</td></tr>' +
-    '<tr><td>Kroky v Skicári (len pre informáciu)</td><td>' + stepsDone() + ' / ' + STEPS.length + '</td></tr>' +
-    '<tr><td>Test (prvý pokus) · 40 %</td><td>' + (testDone ? testPct() + ' %' : 'ešte nie') + '</td></tr>' +
-    '<tr><td>Úlohy (body na prvý pokus) · 40 %</td><td>' + taskPct() + ' %</td></tr>' +
-    '<tr><td>Aktívny čas · 20 %</td><td>' + timePct() + ' %</td></tr>' +
+  var el = $('#a-final'), testDone = !!(S.test && S.test.first);
+  if (!testDone) { el.innerHTML = '<div class="lockmsg"><svg class="i"><use href="#i-lock"/></svg> Výsledok uvidíš po teste.</div>'; return; }
+  var g = gradeOf(totalPct()), bon = SECS.filter(function (s) { return !s.req; });
+  var rows = SECS.filter(function (s) { return s.req; }).map(function (s) { var p = secPts(s.id); return '<tr><td>Šanón ' + s.n + ': ' + esc(s.name) + (S.done[s.id] ? '' : ' (nedokončený)') + '</td><td>' + (p[1] ? Math.round(p[0] / p[1] * 100) : 0) + ' % <span class="small">(' + p[0] + ' / ' + p[1] + ' b)</span></td></tr>'; }).join('');
+  var st = SENDING ? {stav:'wait'} : (S.sent || {}), sendMsg = st.stav === 'ok' ? '<span class="small" style="color:var(--ok);font-weight:800">Odoslané učiteľovi do tabuľky.</span>' : st.stav === 'wait' ? '<span class="small">Odosielam…</span>' : st.stav === 'err' ? '<span class="small" style="color:var(--bad);font-weight:800">Neodoslané (' + (st.err === 'pin' ? 'PIN nesedí' : st.err === 'vypnute' ? 'bez pripojenia k tabuľke' : 'chýba internet') + '). Skús znova alebo odovzdaj zálohu.</span>' : '';
+  var h = '<p><b>' + esc(S.name) + '</b> · ' + esc(S.cls) + '</p><table class="sum">' + rows +
+    '<tr><td>Bonus (nepočíta sa do známky)</td><td>' + bon.filter(function (s) { return S.done[s.id]; }).length + ' / ' + bon.length + '</td></tr>' +
+    '<tr><td>Test (prvý pokus) · 40 %</td><td>' + testPct() + ' %</td></tr>' +
+    '<tr><td>Úlohy šanónov 1 – 3 (body na prvý pokus) · 40 %</td><td>' + taskPct() + ' %</td></tr>' +
+    '<tr><td>Aktívny čas · 20 % <span class="small">(100 % = ' + TIME_GOAL_MIN + ' min, sčítané zo všetkých sedení)</span></td><td><span id="sumTime">' + fmt(S.time.total) + '</span> min · ' + timePct() + ' %</td></tr>' +
     '<tr><th>Spolu</th><td>' + totalPct() + ' % · <span class="grade" style="font-size:1rem;padding:0 8px">' + g[0] + '</span> ' + g[1] + '</td></tr></table>' +
-    '<div class="row mt"><button class="btn" data-a="dl"' + (testDone ? '' : ' disabled') + '><svg class="i"><use href="#i-down"/></svg>Stiahnuť výsledok</button>' +
-    (testDone ? '' : '<span class="small">Najprv dokonči test.</span>') + (S.dl ? '<span class="small">Stiahnuté. Ak treba, môžeš stiahnuť znova.</span>' : '') + '</div>' +
+    '<div class="row mt"><button class="btn" data-a="send"' + (st.stav === 'wait' ? ' disabled' : '') + '>' + (st.stav === 'ok' ? 'Odoslať znova (aktuálny stav)' : 'Odoslať výsledok učiteľovi') + '</button>' + sendMsg + '</div>' +
+    '<div class="row mt"><button class="btn ghost" data-a="dl"><svg class="i"><use href="#i-down"/></svg>Stiahnuť zálohu (.json)</button>' + (S.dl ? '<span class="small">Záloha stiahnutá.</span>' : '<span class="small">Pre istotu, keby nešiel internet.</span>') + '</div>' +
     (IN_FRAME ? '<p class="small mt">V tomto okne sa súbor nemusí dať stiahnuť. Na hodine používaj súbor od učiteľa.</p>' : '') +
-    '<div class="note mt"><b>Odovzdaj dva súbory:</b> výsledok (<span class="mono">.json</span>) a svoje logo <span class="mono">logo_priezvisko.png</span>.</div>' +
+    '<div class="note mt"><b>Odovzdaj aj logo</b> <span class="mono">logo_priezvisko.png</span> podľa pokynov učiteľa.</div>' +
     '<div class="cert" id="cert"><p class="small">Informatika · Sekunda · Gymnázium Ivana Kraska</p><h3>Certifikát</h3><p>Skicár: dokončíme logo</p><div class="nm">' + esc(S.name || 'Tvoje meno') + '</div>' +
     '<p>' + (S.cls ? esc(S.cls) + ' · ' : '') + rankOf(S.xp)[1] + ' · ' + S.xp + ' XP · ' + reqDone() + '/4 šanóny</p><p class="small">Miroslav Lajgút - Informatika - Sekunda</p></div>' +
     '<div class="row mt">' + (IN_FRAME ? '<span class="small">Certifikát si odfoť alebo urob snímku obrazovky.</span>' : '<button class="btn ghost small-b" data-a="print">Vytlačiť certifikát</button>') + '</div>' +
-    '<div class="panel mt"><h3>Domáca úloha</h3><p style="margin:0">Ak logo nie je hotové, dokonči ho doma (Skicár je v každom Windowse) a odovzdaj <span class="mono">logo_priezvisko.png</span>. Kto má logo hotové, môže skúsiť <a href="#s6">bonus: logo do pozvánky</a>.</p></div>';
-  $('#a-final').innerHTML = h;
+    '<div class="panel mt"><h3>Domáca úloha</h3><p style="margin:0">Ak logo nie je hotové, dokonči ho doma (Skicár je v každom Windowse) a odovzdaj <span class="mono">logo_priezvisko.png</span>. Hodinu otvoríš aj doma: zadaj to isté meno, triedu a PIN. Kto má logo hotové, môže skúsiť <a href="#s6">bonus: logo do pozvánky</a>.</p></div>';
+  el.innerHTML = h;
 };
-IN.name = function (el) { S.name = el.value.slice(0, 60); save(); var c = $('#cert .nm'); if (c) c.textContent = S.name || 'Tvoje meno'; };
-IN.cls = function (el) { S.cls = el.value.slice(0, 12); save(); };
+A.send = function () { sendResult(); };
 A.dl = function () {
-  if (!S.name.trim() || !S.cls.trim()) { toast('Vyplň meno aj triedu.'); var f = $('#a-final input'); if (f) f.focus(); return; }
   if (!(S.test && S.test.first)) return;
-  if (!S.done.s4) markDone('s4');
   S.dl = true; save();
   var o = resultObj(), blob = new Blob([JSON.stringify(o, null, 2)], {type:'application/json'});
   var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = LESSON + '_' + slug(S.cls) + '_' + slug(S.name) + '.json';
   document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  toast('Súbor stiahnutý – odovzdaj ho spolu s logom.'); rr('final');
+  toast('Záloha stiahnutá.'); rr('final');
 };
 A.print = function () { if (!IN_FRAME) window.print(); };
 
@@ -1024,19 +1294,19 @@ A.mem = function (el) { var v = el.getAttribute('data-v'); teamSel = teamSel ===
 var resRows = [], resetArm = false;
 function teacherHTML() {
   var rows = [
-    ['0 – 1', 'Spustenie súboru a Skicára, náčrt loga z minulej hodiny na lavici. Pravidlo: „Žltý rámček = zapisujem do pracovného listu.“'],
-    ['1 – 6', 'Šanón 1: nástroje na opravy (Výber, Orezať, Zmeniť veľkosť, Otočiť, Ctrl + Z, Vyplniť farbou) a pravda/mýtus o pixeloch. Úloha 1 na PL.'],
-    ['6 – 15', 'Šanón 2: kreslenie loga v skutočnom Skicári podľa 8 krokov, rozhodnutie o uložení (PNG, názov). Úloha 2 na PL.'],
-    ['15 – 19', 'Šanón 3: simulácia 64 px vs. 512 px (hypotéza v obálke), hodnotiaca karta loga podľa 3 pravidiel. Úloha 3 na PL.'],
-    ['19 – 24', 'Šanón 4: test 8 otázok, meno, trieda, stiahnuť výsledok, odovzdať JSON + logo PNG.'],
+    ['0 – 2', 'Spustenie stránky a Skicára, prihlásenie (meno, trieda, PIN). Rýchlovka: 8 výrokov pravda/mýtus za 90 s (len XP). Pravidlo: „Žltý rámček = zapisujem do pracovného listu.“'],
+    ['2 – 7', 'Šanón 1: tip → pokus (nástroje na opravy: Výber, Orezať, Zmeniť veľkosť, Otočiť, Ctrl + Z, Vyplniť farbou) → záver (text po kliknutí mimo rámika) → teória. Úloha 1 na PL.'],
+    ['7 – 15', 'Šanón 2: tip → pokus (kreslenie loga v Skicári podľa 8 krokov) → záver (uloženie PNG, názov) → teória. Úloha 2 na PL.'],
+    ['15 – 19', 'Šanón 3: tip (hypotéza 64 px vs. 512 px) → pokus (simulácia) → záver (počet pixelov) → teória, hodnotiaca karta loga. Úloha 3 na PL.'],
+    ['19 – 24', 'Šanón 4: test 8 otázok, výsledok sa odošle sám do tabuľky, záloha JSON + logo PNG do EduPage. Spoločná kontrola na projektore.'],
     ['24 – 25', 'Mini hra „Rýchly nástroj“ (len XP). Domáca úloha: dokončiť logo; bonus logo do pozvánky.']
   ];
   var talk = [
-    ['Úvod', '„Minule sme logo navrhli, dnes ho nakreslíme naostro.“ Ukážte na projektore Skicár a kde sú nástroje na úpravy (podržaním myši nad ikonou sa ukáže názov).'],
+    ['Úvod', 'Prihlásenie: „PIN si vymyslite sami (4 číslice) a zapamätajte si ho, doma s ním budete pokračovať.“ Potom: „Minule sme logo navrhli, dnes ho nakreslíme naostro.“ Ukážte na projektore Skicár a kde sú nástroje na úpravy (podržaním myši nad ikonou sa ukáže názov).'],
     ['Šanón 1', 'Kľúčová myšlienka: v Skicári sa nakreslený tvar alebo text po kliknutí mimo zmení na pixely. Kým je okolo neho rámik, dá sa upravovať. Potom pomôže už len Ctrl + Z alebo prekreslenie.'],
     ['Šanón 2', 'Prvý krok je uloženie (Uložiť ako → PNG, logo_priezvisko), potom už len Ctrl + S. Poradie: tvar → výplň → symbol → text → úpravy → orezanie → uložiť. Pri pochôdzke strážte obrys s medzerou pri výplni.'],
     ['Šanón 3', 'Obrázok je štvorcová sieť: 64 × 64 = 4 096 pixelov, 512 × 512 = 262 144. Zmenšiť sa dá bez problémov, zväčšiť bez straty nie, preto kreslíme hneď dosť veľké. Hodnotiaca karta: jednoduché, čitateľné v malom, zapamätateľné.'],
-    ['Šanón 4', 'Odovzdávajú sa dva súbory: výsledok JSON a logo PNG (napr. do jednej úlohy v EduPage).']
+    ['Šanón 4', 'Výsledok testu a šanónov sa po teste odošle sám do vašej tabuľky. Žiak ešte odovzdá logo PNG (a pre istotu zálohu JSON), napr. do jednej úlohy v EduPage.']
   ];
   var warm = [
     'Ako odstrániš prázdne okolie loga? (Výberom označím logo a dám Orezať.)',
@@ -1055,33 +1325,41 @@ function teacherHTML() {
     '<li>Formulácie sú zhrnuté zo ŠVP ŠPÚ – <b>overte</b> presné znenie vo vašom TVVP. Porovnanie PNG a JPEG je len na úrovni „ktorý je na logo lepší“; kompresiu do hĺbky neberieme.</li>' +
     '<li><b>Upozornenie k TVVP</b> (z minulej hodiny): vo vašom TVVP je logo naplánované v <b>Inkscape</b>, v EduPage v <b>Skicári</b>. Táto hodina je pre Skicár – <b>overte</b>, či plán sedí.</li></ul>' +
     '<h3>Priebeh (25 min)</h3><div class="tscroll"><table class="tt"><tr><th>Min</th><th>Činnosť</th></tr>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table></div>' +
-    '<p class="small">Keď sa nestíha: pravdu/mýtus v šanóne 1 povedzte ústne, kreslenie neskracujte – logo sa dá dokončiť doma. Test a stiahnutie výsledku nevynechávajte.</p>' +
+    '<p class="small">Keď sa nestíha: rýchlovku vynechajte alebo ju dajte na doma, kreslenie neskracujte – logo sa dá dokončiť doma (žiak sa prihlási rovnakým menom, triedou a PINom). Test nevynechávajte.</p>' +
     '<h3>Čo povedať pri výklade</h3><ul>' + talk.map(function (x) { return '<li><b>' + x[0] + ':</b> ' + x[1] + '</li>'; }).join('') + '</ul>' +
     '<h3>Rozcvička na ďalšiu hodinu (5 min)</h3><p>Ústne, rýchla päťka:</p><ol>' + warm.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ol>' +
-    '<h3>Hodnotenie</h3><p>Známka zo stránky: test 40 % (8 otázok, prvý pokus) + úlohy šanónov 1 – 3 spolu 40 % (15 b na prvý pokus) + aktívny čas 20 % (100 % = 10 min). Aktívny čas meria len prácu <b>na stránke</b>; keď žiak kreslí v Skicári, nebeží. Preto je cieľ 10 minút, nie 15. Kroky v Skicári si žiak odškrtáva sám, do známky sa nepočítajú, v tabuľke ich vidíte v stĺpci Kroky. Mini hra a bonus sa nepočítajú. Stupnica INF: 90 / 75 / 50 / 25 %.</p><p>Pracovný list: 3 úlohy, 20 b (kľúč je samostatný súbor).</p>' +
+    '<h3>Hodnotenie</h3><p>Známka zo stránky: test 40 % (8 otázok, prvý pokus) + úlohy šanónov 1 – 3 spolu 40 % (12 b na prvý pokus: Š1 7 b, Š2 3 b, Š3 2 b) + aktívny čas 20 %. Výsledok má percentá za každý šanón. Tip a rýchlovka sa nehodnotia, dávajú len XP. Kroky v Skicári si žiak odškrtáva sám, do známky sa nepočítajú.</p>' +
+    '<p><b>Prah času: 100 % = ' + TIME_GOAL_MIN + ' min aktívnej práce na stránke.</b> Zdôvodnenie: povinné šanóny trvajú asi 23 min, ale v šanóne 2 žiak väčšinu času kreslí v Skicári, keď sa čas stránky nepočíta. Na stránke poctivý žiak strávi asi 12 min (Š1 4, Š2 2, Š3 3, Š4 3). Čas sa sčítava zo všetkých sedení (škola aj doma), takže kto dokončí doma, nie je znevýhodnený. Mini hra a bonus sa nepočítajú. Stupnica INF: 90 / 75 / 50 / 25 %.</p><p>Pracovný list: 3 úlohy, 20 b (kľúč je samostatný súbor).</p>' +
     '<p>Samotné <b>logo PNG</b> odporúčame hodnotiť zvlášť, napr. 3 pravidlá × 2 b: jednoduché (najviac 3 farby), čitateľné aj v malom, zapamätateľné (jeden symbol).</p>' +
-    '<h3>Výsledky triedy</h3>' + (IN_FRAME ? '<p class="small">V tomto okne (Claude) sa súbory nedajú stiahnuť – na spracovanie výsledkov otvorte učiteľský súbor alebo žiacky súbor s #ucitel.</p>' : '') +
+    '<h3>Výsledky triedy</h3><p>Hlavný prehľad je Google tabuľka <b>INF - Tabuľky</b>: hárok <b>Postup</b> (kto práve na čom pracuje, aktívny čas, sedenia) a hárok <b>Výsledky</b> (Š1 – Š4 v %, úlohy, test, bonus, čas, sedenia, spolu, známka, kontrola). ◐ = šanón nedokončený. Výsledok sa odošle sám po teste. Zálohy JSON (napr. z EduPage) načítate aj tu:</p>' + (IN_FRAME ? '<p class="small">V tomto okne (Claude) sa súbory nedajú stiahnuť – na spracovanie výsledkov otvorte učiteľský súbor alebo žiacky súbor s #ucitel.</p>' : '') +
     '<p><label class="btn small-b ghost" style="cursor:pointer">Načítať súbory žiakov (.json)<input type="file" accept=".json,application/json" multiple data-file="res" hidden></label> <button class="btn small-b" data-a="csv"' + (resRows.length ? '' : ' disabled') + '>Stiahnuť tabuľku (CSV pre Excel)</button></p><div id="resTable" class="tscroll">' + resTable() + '</div>' +
-    '<h3>Tipy</h3><ul><li>V žiackom súbore tlačidlo Pre učiteľa nie je. Panel otvoríte <b>5 rýchlymi kliknutiami na logo</b> vľavo hore alebo adresou končiacou <b>#ucitel</b>.</li>' +
+    '<h3>Spoločná kontrola</h3><p>Po odovzdaní testu prejdite s triedou otázky testu a úlohy pracovného listu na projektore, po jednej so správnou odpoveďou a vysvetlením.</p><div class="row"><button class="btn small-b" data-a="ck">Spustiť spoločnú kontrolu</button></div>' +
+    '<h3>Tipy</h3><ul><li><b>Zabudnutý PIN:</b> v hárku Postup nájdite riadok žiaka a vymažte bunku „PIN (odtlačok)“ (stĺpec je skrytý, odkryjete ho pravým klikom na hlavičky). Žiak si zadá nový PIN a pokračuje.</li><li>Žiak doma otvorí tú istú stránku (web), zadá rovnaké meno, triedu a PIN a pokračuje. Na dvoch počítačoch naraz mu hodina ponúkne Načítať novšiu verziu / Ponechať túto.</li><li>V žiackom súbore tlačidlo Pre učiteľa nie je. Panel otvoríte <b>5 rýchlymi kliknutiami na logo</b> vľavo hore alebo adresou končiacou <b>#ucitel</b>.</li>' +
     '<li>Aktívny čas beží len vtedy, keď je stránka viditeľná, má fokus a žiak za poslednú minútu klikol, písal alebo posúval.</li>' +
     '<li>Názvy nástrojov v Skicári sa podľa verzie líšia (napr. Zmeniť veľkosť / Zmeniť veľkosť a zošikmiť, Vyplniť farbou / Farebná výplň, preklopenie je v ponuke Otočiť). Pred hodinou otvorte Skicár na školskom PC a <b>overte</b> ich.</li>' +
     '<li>Žiaci potrebujú vedľa seba stránku aj Skicár: na menšej obrazovke prepínajú cez Alt + Tab.</li></ul>' +
-    '<h3>Vymazať postup na tomto zariadení</h3><p class="small">Na spoločných počítačoch medzi triedami. Zmaže XP aj odpovede.</p><div class="row">' +
+    '<h3>Vymazať postup na tomto zariadení</h3><p class="small">Na spoločných počítačoch medzi triedami. Zmaže postup prihláseného žiaka na tomto počítači (tabuľku nemení) a odhlási ho.</p><div class="row">' +
     (resetArm ? '<button class="btn coral small-b" data-a="reset2">Áno, naozaj vymazať</button><button class="btn ghost small-b" data-a="reset0">Zrušiť</button>' : '<button class="btn ghost small-b" data-a="reset1">Vymazať postup…</button>') + '</div>' +
     '<h3>Zdroje</h3><ul><li>Hodina „Od textu k logu: opakovanie a Skicár“ (5. 12. 2026) – náčrt loga, nástroje, poradie krokov.</li><li>Microsoft: Kreslite, tvorte a upravujte v Skicári – microsoft.com/sk-sk/windows/paint (december 2026).</li><li>ŠPÚ: ŠVP Informatika – gymnázium s osemročným vzdelávacím programom.</li></ul></div>';
 }
-function resTable() {
-  if (!resRows.length) return '<p class="small">Zatiaľ nič nenačítané.</p>';
-  return '<table class="tt"><tr><th>Meno</th><th>Trieda</th><th>Akt. čas</th><th>Šanóny</th><th>Úlohy</th><th>Test</th><th>Čas</th><th>Spolu</th><th>Známka</th><th>Kroky</th><th>Kontrola</th></tr>' +
-    resRows.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.cls) + '</td><td>' + fmt(r.active_s) + '</td><td>' + r.sections_done + '/4</td><td>' + r.tasks_pct + ' %</td><td>' + r.test_pct + ' %</td><td>' + r.time_pct + ' %</td><td>' + r.total_pct + ' %</td><td>' + r.grade + '</td><td>' + (r.paint_steps != null ? r.paint_steps + '/8' : '–') + '</td><td>' + r._chk + '</td></tr>'; }).join('') + '</table>';
-}
 function openTeacher() { var p = $('#tpanel'); p.innerHTML = teacherHTML(); p.hidden = false; var c = p.querySelector('[data-a="tClose"]'); if (c) c.focus(); }
-function closeTeacher() { $('#tpanel').hidden = true; if (false) history.replaceState(null, '', location.pathname + location.search); }
+function closeTeacher() { $('#tpanel').hidden = true; if (location.hash === '#ucitel') history.replaceState(null, '', location.pathname + location.search); }
 A.teacher = openTeacher; A.tClose = closeTeacher;
 A.board = function () { document.documentElement.classList.toggle('board'); openTeacher(); };
 A.reset1 = function () { resetArm = true; openTeacher(); };
 A.reset0 = function () { resetArm = false; openTeacher(); };
-A.reset2 = function () { resetArm = false; try { localStorage.removeItem(KEY); } catch (e) {} S = fresh(); fixFb = null; renderAll(); openTeacher(); toast('Postup vymazaný.'); };
+A.reset2 = function () { resetArm = false; try { localStorage.removeItem(KEY); } catch (e) {} location.hash = ''; location.reload(); };
+function resCols(r) {
+  var pov = (r.sanony || []).filter(function (s) { return s.povinny; });
+  return [r.ziak.meno, r.ziak.trieda].concat(pov.map(function (s) { return s.percento + ' %' + (s.hotovy ? '' : ' ◐'); }))
+    .concat([r.ulohy.percento + ' %', r.test.percento + ' %', r.bonus.hotove + ' / ' + r.bonus.spolu, fmt(r.cas.aktivny_s), (r.cas.sedenia || []).length || 1, r.spolu_percento + ' %', r.znamka, r._chk]);
+}
+var RES_HEAD = ['Meno', 'Trieda', 'Š1', 'Š2', 'Š3', 'Š4', 'Úlohy', 'Test', 'Bonus', 'Akt. čas', 'Sedenia', 'Spolu', 'Známka', 'Kontrola'];
+function resTable() {
+  if (!resRows.length) return '<p class="small">Zatiaľ nič nenačítané.</p>';
+  return '<table class="tt"><tr>' + RES_HEAD.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr>' +
+    resRows.map(function (r) { return '<tr>' + resCols(r).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+}
 function loadResults(files) {
   var arr = Array.prototype.slice.call(files), left = arr.length;
   arr.forEach(function (f) {
@@ -1089,29 +1367,114 @@ function loadResults(files) {
     rd.onload = function () {
       try {
         var o = JSON.parse(rd.result);
-        o._chk = o.lesson !== LESSON ? 'iná hodina' : checksum(o) === o.code ? 'OK' : 'upravený';
-        resRows = resRows.filter(function (r) { return !(r.name === o.name && r.cls === o.cls); }); resRows.push(o);
+        if (o.format !== 'inf-vysledok' || !o.ziak) throw new Error('format');
+        var k = Object.assign({}, o); delete k.kontrola; delete k._chk;
+        o._chk = !o.hodina || o.hodina.id !== LESSON ? 'iná hodina' : fnv(JSON.stringify(k) + '|GIKOA-RS-INF') === o.kontrola ? 'OK' : 'upravený';
+        resRows = resRows.filter(function (r) { return !(normKey(r.ziak.meno) === normKey(o.ziak.meno) && normKey(r.ziak.trieda) === normKey(o.ziak.trieda)); }); resRows.push(o);
       } catch (e) { toast('Súbor ' + f.name + ' sa nedá načítať.'); }
-      if (--left === 0) { resRows.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'sk'); }); openTeacher(); }
+      if (--left === 0) { resRows.sort(function (a, b) { return String(a.ziak.meno).localeCompare(String(b.ziak.meno), 'sk'); }); openTeacher(); }
     };
     rd.readAsText(f);
   });
 }
 A.csv = function () {
   if (!resRows.length) return;
-  var head = ['Meno','Trieda','Aktívny čas (min)','Šanóny','Úlohy %','Test %','Čas %','Spolu %','Známka','Kroky v Skicári','Kontrola'];
-  var lines = [head.join(';')].concat(resRows.map(function (r) {
-    return [r.name, r.cls, (r.active_s / 60).toFixed(1).replace('.', ','), r.sections_done + '/4', r.tasks_pct, r.test_pct, r.time_pct, r.total_pct, r.grade, r.paint_steps != null ? r.paint_steps + '/8' : '', r._chk]
-      .map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(';');
-  }));
+  var lines = [RES_HEAD.join(';')].concat(resRows.map(function (r) { return resCols(r).map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(';'); }));
   var blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'}), a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = 'vysledky_' + LESSON + '.csv'; document.body.appendChild(a); a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 };
 A.theme = function () {
   var dark = S.theme ? S.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-  S.theme = dark ? 'light' : 'dark'; save(); applyTheme();
+  S.theme = dark ? 'light' : 'dark'; try { localStorage.setItem(THEMEKEY, S.theme); } catch (e) {} save(); applyTheme();
 };
+
+/* ===== spoločná kontrola (projector) ===== */
+var CK = null;
+function ckItems() {
+  var it = TESTQ.map(function (q, i) { return {h:'Test – otázka ' + (i + 1), q:q.q, a:q.o[0], w:q.fb[0]}; });
+  return it.concat([
+    {h:'Pracovný list – úloha 1', q:'Ku každému problému napíš nástroj Skicára.', a:'1 Výber · 2 Výber + Orezať · 3 Späť (Ctrl + Z) · 4 Zmeniť veľkosť (50 %) · 5 Otočiť → Preklopiť vodorovne · 6 Vyplniť farbou', w:'Text a tvar sa po kliknutí mimo rámika zmenia na pixely – potom pomôže už len Ctrl + Z.'},
+    {h:'Pracovný list – úloha 2', q:'Očísluj kroky kreslenia loga a napíš názov a formát súboru.', a:'Uložiť prázdny PNG → tvar → výplň → symbol → text → detaily → orezať → Ctrl + S. Súbor logo_priezvisko.png, formát PNG.', w:'Symbol a text, ako aj detaily a orezanie môžu byť vymenené. Výplň vždy až po uzavretom obryse.'},
+    {h:'Pracovný list – úloha 3', q:'Koľko pixelov má malé a veľké logo a ktoré je po zväčšení ostrejšie?', a:'64 × 64 = 4 096 px, 512 × 512 = 262 144 px. Ostrejšie je veľké logo.', w:'Zmenšiť sa dá bez straty, zväčšiť nie – preto kreslíme hneď dosť veľké.'}
+  ]);
+}
+function ckHTML() {
+  var items = ckItems(), it = items[CK.i];
+  return '<div class="tp" role="dialog" aria-modal="true" aria-labelledby="ckh" style="max-width:900px"><div class="row" style="justify-content:space-between"><h2 id="ckh">Spoločná kontrola</h2><span class="small">' + (CK.i + 1) + ' / ' + items.length + '</span><button class="btn ghost small-b" data-a="ckClose">Späť do panela</button></div>' +
+    '<p class="ttop mt">' + esc(it.h) + '</p><p class="tq" style="font-size:1.6rem">' + esc(it.q) + '</p>' +
+    (CK.show ? '<div class="fb ok" style="font-size:1.2rem"><b>' + esc(it.a) + '</b><br>' + esc(it.w) + '</div>' : '<div class="row"><button class="btn" data-a="ckShow">Ukázať odpoveď</button></div>') +
+    '<div class="row mt"><button class="btn ghost" data-a="ckPrev"' + (CK.i ? '' : ' disabled') + '>← Predchádzajúca</button><button class="btn" data-a="ckNext"' + (CK.i + 1 < items.length ? '' : ' disabled') + '>Ďalšia →</button></div></div>';
+}
+function ckRender() { var p = $('#tpanel'); p.innerHTML = ckHTML(); p.hidden = false; }
+A.ck = function () { CK = {i:0, show:false}; ckRender(); };
+A.ckShow = function () { CK.show = true; ckRender(); };
+A.ckNext = function () { CK.i++; CK.show = false; ckRender(); };
+A.ckPrev = function () { CK.i--; CK.show = false; ckRender(); };
+A.ckClose = function () { CK = null; openTeacher(); };
+
+/* ===== login + PIN sync ===== */
+function setSync(kind, text) { var el = $('#sync'); if (!el) return; el.hidden = !text; el.className = 'sync ' + (kind || ''); el.textContent = text || ''; el.title = text || ''; }
+var lgErr = '', lgBusy = false, conflict = false;
+function loginHTML() {
+  var c = S.cls || '';
+  return '<div class="box"><h2 id="lgh" style="margin:0">Skicár: dokončíme logo</h2><p class="small" style="margin:.3em 0 0">Prihlás sa, aby si mohol hodinu dokončiť aj doma alebo na inom počítači.</p>' +
+    '<label>Meno a priezvisko<input id="lgName" autocomplete="off" value="' + esc(lgDraft.meno) + '"></label>' +
+    '<label>Trieda<select id="lgCls"><option value="">– vyber –</option>' + CLASSES.map(function (k) { return '<option' + (lgDraft.trieda === k ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></label>' +
+    '<label>PIN (4 číslice, vymysli si ho)<input id="lgPin" inputmode="numeric" maxlength="4" autocomplete="off" pattern="[0-9]*" value="' + esc(lgDraft.pin) + '"></label>' +
+    '<p class="small" style="margin:.6em 0 0">PIN si zapamätaj, budeš ho potrebovať doma alebo na inom počítači.</p>' +
+    '<p class="small" style="margin:.2em 0 0">Učiteľ uvidí tvoje meno, triedu a postup v tabuľke školy.</p>' +
+    '<p class="err" role="alert">' + esc(lgErr) + '</p>' +
+    '<div class="row"><button class="btn" data-a="login"' + (lgBusy ? ' disabled' : '') + '>' + (lgBusy ? 'Hľadám tvoju hodinu…' : 'Začať') + '</button>' +
+    (!STUDENT ? '<button class="btn ghost small-b" data-a="loginSkip">Učiteľ: bez prihlásenia</button>' : '') + '</div></div>';
+}
+var lgDraft = {meno:'', trieda:'', pin:''};
+function renderLogin() { var el = $('#login'); el.hidden = LOGGED; if (!LOGGED) el.innerHTML = loginHTML(); }
+function readDraft() { var n = $('#lgName'), c = $('#lgCls'), p = $('#lgPin'); if (n) lgDraft = {meno:n.value, trieda:c.value, pin:p.value}; }
+A.login = function () {
+  readDraft();
+  var m = lgDraft.meno.trim(), t = lgDraft.trieda, pin = lgDraft.pin.trim();
+  if (m.split(/\s+/).length < 2 || normKey(m).length < 3) { lgErr = 'Napíš celé meno a priezvisko.'; renderLogin(); $('#lgName').focus(); return; }
+  if (!t) { lgErr = 'Vyber triedu.'; renderLogin(); $('#lgCls').focus(); return; }
+  if (!/^\d{4}$/.test(pin)) { lgErr = 'PIN musí mať presne 4 číslice.'; renderLogin(); $('#lgPin').focus(); return; }
+  lgErr = ''; lgBusy = true; renderLogin();
+  KEY = KEYBASE + '|' + normKey(t) + '|' + normKey(m); load();
+  S.name = m; S.cls = t;
+  SYNC.start(m, t, pin).then(function (r) {
+    lgBusy = false;
+    if (r.stav === 'chyba') {
+      lgErr = r.err === 'pin' ? 'Tento PIN nesedí. Ak si ho zabudol, povedz učiteľovi.' : 'Prihlásenie sa nepodarilo (' + r.err + '). Skontroluj meno a skús znova.';
+      KEY = KEYBASE; renderLogin(); return;
+    }
+    S.name = m; S.cls = t;
+    S.sedenia.push({zac:new Date().toISOString(), s:0});
+    LOGGED = true; saveLocal(); if (r.stav === 'novy' || r.stav === 'lokalne') SYNC.zmena();
+    if (r.stav === 'vypnute') setSync('local', 'Ukladám len v tomto počítači');
+    renderLogin(); renderAll(); toast(r.stav === 'nacitane' ? 'Pokračuješ tam, kde si skončil.' : 'Vitaj, ' + m.split(' ')[0] + '!');
+  });
+};
+A.loginSkip = function () { LOGGED = true; S.name = 'Učiteľ'; S.cls = '–'; KEY = KEYBASE + '|ucitel'; renderLogin(); renderAll(); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !LOGGED && e.target.closest && e.target.closest('#login')) { e.preventDefault(); A.login(); } });
+function conflictBar() {
+  var el = $('#conflict');
+  if (!conflict) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'conflict'; el.className = 'fb warn'; el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:55;max-width:640px;margin:auto'; document.body.appendChild(el); }
+  el.innerHTML = '<b>Na inom počítači máš novšiu verziu hodiny.</b><div class="row mt"><button class="btn small-b" data-a="cfLoad">Načítať novšiu verziu</button><button class="btn ghost small-b" data-a="cfKeep">Ponechať túto</button></div>';
+}
+A.cfLoad = function () { conflict = false; conflictBar(); SYNC.vyries('nacitat'); };
+A.cfKeep = function () { conflict = false; conflictBar(); SYNC.vyries('ponechat'); };
+function syncInfo() {
+  var cur = SECS.filter(function (s) { return s.id === curSec; })[0];
+  var g = 0; Object.keys(TASK_KEYS).forEach(function (k) { if (S.pts[k]) g += S.pts[k][0]; });
+  return {stav:S.sent && S.sent.stav === 'ok' ? 'hotové – výsledok odoslaný' : (S.test && S.test.first ? 'test hotový' : 'rozpracované'), sanon:cur ? 'Š' + cur.n + ' ' + cur.name : '', hotove:reqDone() + '/4', body:g + (S.test && S.test.first ? ' + test ' + S.test.first.filter(Boolean).length : ''), aktivny_s:S.time.total, sedenia:S.sedenia.length};
+}
+SYNC = PinSync({url:PIN_URL, hodina:LESSON, nazov:LESSON_TITLE,
+  getData:function () { return S; },
+  setData:function (o) { var th = S.theme; if (o && o.v === 3) { S = Object.assign(fresh(), o); S.theme = th; } saveLocal(); if (LOGGED) renderAll(); },
+  info:syncInfo,
+  onStatus:function (k, t) { setSync(k, t); },
+  onConflict:function () { conflict = true; conflictBar(); }
+});
 
 /* ===== delegation ===== */
 document.addEventListener('click', function (e) {
@@ -1133,19 +1496,20 @@ $('#brand').addEventListener('click', function () {
 });
 function onHash() { if (false) openTeacher(); renderHeader(); }
 window.addEventListener('hashchange', onHash);
-function renderHeader() { $('#teachBtn').hidden = STUDENT; }
+function renderHeader() { $('#teachBtn').hidden = true; }
 
 /* ===== init ===== */
 function renderAll() {
   applyTheme(); renderHeader(); renderXP(); renderPath(); renderStamps(false); renderTimers(); renderTeam();
-  ['fix','myth','steps','save','size','card','test','final','game','bonus'].forEach(rr);
+  ['quick','tip1','fix','zav1','teo1','tip2','steps','save','teo2','size','teo3','card','test','final','game','bonus'].forEach(rr);
 }
-load(); renderAll();
+try { S.theme = localStorage.getItem(THEMEKEY) || ''; } catch (e) {}
+renderAll(); renderLogin();
 if (false) openTeacher();
 setInterval(tick, 1000);
-window.addEventListener('beforeunload', save);
-document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
-setInterval(function () { var s = $('#sumTime'); if (s) s.textContent = fmt(S.time.total) + ' min'; }, 5000);
+window.addEventListener('beforeunload', saveLocal);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveLocal(); });
+setInterval(function () { var s = $('#sumTime'); if (s) s.textContent = fmt(S.time.total); }, 5000);
 
 })();
 </script>
