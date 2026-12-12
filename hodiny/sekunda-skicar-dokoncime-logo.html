@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Miroslav Lajgút">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skicár: dokončíme logo</title>
+<meta name="claude:search" content="Interaktívna hodina informatiky pre sekundu: žiaci dokončia logo školy v Skicári. Precvičia nástroje na úpravy, pravdu a mýtus o pixeloch, postup kreslenia, uloženie ako PNG, kontrolné otázky a mini hru. Štýl kancelárskeho stola so šanónmi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --desk:#EDF1FA;--paper:#FFFFFF;--paper2:#F5F7FD;--ink:#1E1B3A;--muted:#55527A;--line:#1E1B3A;--hair:#D2D8EC;--soft:#E3E8FA;--shadow:#1E1B3A;
+  --doc:#2B5FD9;--draw:#C2410C;--test:#7E47DB;
+  --sun:#FFC93C;--mint:#2EC4B6;--coral:#FF8A80;--sky:#62D2F3;--lilac:#CDAEF7;--peach:#FFB98F;--lime:#C3E670;--rose:#F8AED3;
+  --on-bright:#1E1B3A;
+  --ok:#11743C;--okbg:#DCF2E4;--bad:#BF2830;--badbg:#FBE3E3;--warn:#8A5700;--warnbg:#FFF0C9;--stamp:#C3233F;
+  --fh:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --fb:"Nunito","Segoe UI",system-ui,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --doc:#8AABFF;--draw:#FF9A62;--test:#BC9BFF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --doc:#8AABFF;--draw:#FF9A62;--test:#BC9BFF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{font-size:17px;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 128px)}
+html.board{font-size:20px}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--fb);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.15;margin:0;text-wrap:balance;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.18em}
+.mono{font-family:var(--fm);font-size:.92em}
+kbd{font-family:var(--fh);font-weight:600;font-size:.92em;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:7px;padding:0 .45em;white-space:nowrap}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:var(--paper);border-bottom:3px solid var(--line)}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-block:9px 6px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0;border:0;background:none;padding:0;text-align:left;color:var(--ink)}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-family:var(--fh);font-weight:700;font-size:1.06rem;line-height:1.1}
+.brand small{display:block;font-size:.76rem;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.xp{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:4px 10px 4px 6px;background:var(--paper2);font-weight:800;font-size:.86rem;font-variant-numeric:tabular-nums}
+.xp-rank{font-family:var(--fh);font-weight:600;background:var(--sun);color:var(--on-bright);border-radius:8px;padding:1px 8px;white-space:nowrap}
+.xp-num b{font-family:var(--fh);font-size:1.05rem}
+.xp-bar{width:64px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--hair)}
+.xp-bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .5s}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:5px 10px;font-weight:800;font-size:.85rem;min-height:36px;color:var(--ink)}
+.iconbtn.sq{width:38px;justify-content:center;padding:0}
+.path{display:flex;gap:6px;overflow-x:auto;padding-block:2px 9px;scrollbar-width:thin}
+.path a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:.82rem;padding:3px 10px 3px 3px;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
+.path a .n,.plan a .n{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--c);color:var(--on-bright);font-family:var(--fh);font-weight:600;font-size:.82rem}
+.path a.done{background:color-mix(in srgb,var(--ok) 12%,var(--paper));border-color:var(--ok)}
+.path a.done .n{background:var(--ok);color:var(--paper)}
+.path a.locked{opacity:.55}
+@media (max-width:640px){.brand .bt{display:none}.xp-bar{display:none}.top-row{gap:6px}}
+/* hero */
+main{padding-block:26px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+.kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hero h1{font-weight:700;font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:-.02em}
+.hero .h1b{display:block;font-size:.48em;font-weight:600;letter-spacing:0;margin-top:6px}
+.hero .h1b .a{color:var(--doc)}.hero .h1b .b{color:var(--draw)}
+.story{font-size:1.08rem;max-width:62ch;margin-top:14px}
+.hero-art{width:100%;max-width:420px;height:auto;justify-self:center;overflow:visible}
+.ha-float{animation:float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ha-float.f2{animation-delay:-1.6s}.ha-float.f3{animation-delay:-3.2s}
+@keyframes float{50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team-h{font-family:var(--fh);font-weight:600;font-size:1.05rem;margin:22px 0 10px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.member{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 6px 9px;text-align:center;color:var(--ink)}
+.member .ava{width:58px;height:58px}
+.member b{font-family:var(--fh);font-weight:600;font-size:1.02rem}
+.member small{font-size:.76rem;font-weight:800;color:var(--muted);line-height:1.2}
+.member[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 28%,var(--paper));box-shadow:3px 3px 0 var(--shadow)}
+.bubble{margin-top:12px;border:2px solid var(--line);border-radius:16px;background:var(--paper);padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.bubble .ava{width:46px;height:46px;flex:none}
+.bubble q{font-family:var(--fh);font-weight:500;font-size:1.1rem;quotes:"„" "“"}
+.bubble .go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:800;font-size:.86rem;color:var(--muted);text-decoration:none;border-bottom:2px dotted var(--hair)}
+.goals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:26px}
+.panel{border:2px solid var(--line);border-radius:18px;background:var(--paper);padding:16px 18px}
+.panel h3{font-size:1.15rem;margin-bottom:8px}
+.goals ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.plan{display:flex;flex-wrap:wrap;gap:6px}
+.plan a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:2px solid var(--line);border-radius:10px;padding:3px 9px 3px 3px;font-weight:800;font-size:.84rem;background:var(--paper)}
+.plan a em{font-style:normal;color:var(--muted);font-weight:700}
+.plan-note{font-size:.86rem;color:var(--muted);margin-top:8px}
+.part{display:flex;align-items:center;gap:10px;margin-top:56px;font-family:var(--fh);font-weight:600;font-size:1.05rem;color:var(--muted)}
+.part::after{content:"";flex:1;border-top:3px dotted var(--hair)}
+.part b{color:var(--ink);background:var(--c);border:2px solid var(--line);border-radius:10px;padding:2px 12px;color:var(--on-bright)}
+/* folders */
+.lvl{position:relative;margin-top:62px;background:var(--paper);border:3px solid var(--line);border-radius:0 22px 22px 22px;box-shadow:7px 7px 0 var(--shadow);padding:22px 24px 26px}
+.part+.lvl{margin-top:58px}
+.lvl-tab{position:absolute;left:-3px;bottom:100%;display:flex;align-items:center;gap:9px;background:var(--c);color:var(--on-bright);border:3px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:5px 16px 4px 6px;font-family:var(--fh);font-weight:600;font-size:1rem;max-width:calc(100% - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvl-tab .n{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:700;flex:none}
+.stamp{position:absolute;right:20px;top:-26px;transform:rotate(-7deg);border:3px solid var(--stamp);color:var(--stamp);background:color-mix(in srgb,var(--paper) 88%,transparent);font-family:var(--fh);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:1rem;padding:2px 12px;border-radius:9px;pointer-events:none}
+.stamp.new{animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{0%{transform:rotate(-7deg) scale(2.4);opacity:0}60%{opacity:1}100%{transform:rotate(-7deg) scale(1)}}
+.lvl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 18px;flex-wrap:wrap}
+.lvl-ttl{min-width:0;flex:1 1 420px}
+.lvl-head h2{font-size:clamp(1.45rem,3.4vw,2rem)}
+.lead{color:var(--muted);max-width:70ch;margin-top:8px;font-size:1.02rem}
+.tchip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--paper2);border-radius:10px;padding:4px 10px;font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
+.tchip em{font-style:normal;background:var(--c);color:var(--on-bright);border-radius:6px;padding:0 6px;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+.lockmsg{margin-top:14px;padding:12px 14px;border:2px dashed var(--hair);border-radius:14px;font-weight:700;color:var(--muted)}
+/* activities */
+.act{border-top:2px dashed var(--hair);padding-top:20px;margin-top:22px}
+.act-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.act-h h3{font-size:1.22rem}
+.kind{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.how{color:var(--muted);font-size:.94rem;margin:0 0 12px;max-width:75ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mt{margin-top:14px}
+.small{font-size:.88rem;color:var(--muted)}
+.wl{border:2px dashed var(--warn);background:var(--warnbg);border-radius:14px;padding:10px 14px;margin:18px 0 0;font-weight:700}
+.wl b{font-family:var(--fh);font-weight:600;margin-right:6px}
+.note{border-left:6px solid var(--sky);background:color-mix(in srgb,var(--sky) 14%,var(--paper));border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0;max-width:80ch}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--fh);font-weight:600;font-size:1rem;border:3px solid var(--line);border-radius:12px;padding:7px 16px;background:var(--sun);color:var(--on-bright);box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.mint{background:var(--mint)}.btn.sky{background:var(--sky)}.btn.coral{background:var(--coral)}
+.btn.small-b{font-size:.9rem;padding:4px 11px;border-width:2px;box-shadow:2px 2px 0 var(--shadow)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* options */
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 13px;font-weight:700;color:var(--ink)}
+.opt:hover:not([aria-disabled="true"]){background:var(--paper2)}
+.opt .mk{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);font-family:var(--fh);font-weight:600;font-size:.85rem;background:var(--paper2)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.opt.no{background:var(--badbg);border-color:var(--bad)}
+.opt.no .mk{background:var(--bad);border-color:var(--bad);color:var(--paper)}
+.opt[aria-disabled="true"]{cursor:default}
+.opt[aria-disabled="true"]:not(.ok):not(.no){opacity:.6}
+.fb{margin-top:12px;padding:10px 14px;border-radius:12px;border:2px solid var(--hair);background:var(--paper2);font-weight:600;max-width:80ch}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb.warn{border-color:var(--warn);background:var(--warnbg)}
+.fb b{font-family:var(--fh);font-weight:600}
+.shake{animation:shake .38s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+/* sorting */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:46px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font-weight:800;color:var(--ink);font-size:.95rem;text-align:left}
+.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 35%,var(--paper));box-shadow:3px 3px 0 var(--shadow);transform:translate(-1px,-1px)}
+.chip.placed{border-color:var(--ok);cursor:default;font-size:.86rem;padding:3px 10px}
+.chip.missed{border-color:var(--warn)}
+.zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.zone{display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:left;border:3px dashed var(--zc,var(--line));border-radius:16px;padding:12px;min-height:120px;background:color-mix(in srgb,var(--zc,var(--soft)) 7%,var(--paper));color:var(--ink)}
+.zone.armed{border-style:solid;box-shadow:0 0 0 4px color-mix(in srgb,var(--zc,var(--sun)) 25%,transparent)}
+.zone h4{font-size:1.05rem}
+.zone .in{display:flex;flex-wrap:wrap;gap:6px}
+/* word window */
+.win{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);max-width:640px}
+.win svg{display:block;width:100%;height:auto}
+.wsv .fr{fill:var(--paper);stroke:var(--line);stroke-width:2}
+.wsv .t1{fill:var(--doc)}.wsv .t2{fill:color-mix(in srgb,var(--doc) 12%,var(--paper))}
+.wsv .ln{stroke:var(--hair);stroke-width:5;stroke-linecap:round}
+.wsv .tx{fill:var(--ink);font:700 12px var(--fb)}.wsv .txw{fill:#fff;font:700 12px var(--fb)}
+.wsv .pg{fill:#fff;stroke:var(--hair);stroke-width:2}
+.wsv .bg{fill:var(--paper2)}
+.wsv .ic{fill:var(--soft);stroke:var(--hair)}
+.wsv .num circle{fill:var(--sun);stroke:var(--line);stroke-width:2}.wsv .num text{fill:var(--on-bright);font:700 14px var(--fh);text-anchor:middle}
+.labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:12px;max-width:640px}
+.lab{display:flex;align-items:center;gap:8px}
+.lab .no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);border:2px solid var(--line);font-family:var(--fh);font-weight:700;flex:none;color:var(--on-bright)}
+.lab select{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);font-weight:700}
+.lab select.ok{border-color:var(--ok);background:var(--okbg)}.lab select.no{border-color:var(--bad);background:var(--badbg)}
+/* quiz rows */
+.qrow{border:2px solid var(--hair);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--paper2)}
+.qrow .q{font-weight:800;margin-bottom:8px}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-top:8px}
+.pair select{border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);font-weight:700;min-width:0;width:100%}
+.pair select.ok{border-color:var(--ok);background:var(--okbg)}.pair select.no{border-color:var(--bad);background:var(--badbg)}
+/* test */
+.tcard{border:3px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--paper2);max-width:760px}
+.tprog{display:flex;gap:5px;margin-bottom:12px}
+.tprog i{flex:1;height:8px;border-radius:99px;background:var(--soft)}
+.tprog i.ok{background:var(--ok)}.tprog i.no{background:var(--bad)}.tprog i.cur{background:var(--sun)}
+.ttop{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tq{font-family:var(--fh);font-size:1.25rem;font-weight:500;margin:6px 0 12px}
+.grade{display:inline-block;font-family:var(--fh);font-weight:700;font-size:1.4rem;border:3px solid var(--line);border-radius:12px;padding:2px 14px;background:var(--sun);color:var(--on-bright)}
+.topics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.topics div{border:2px solid var(--hair);border-radius:12px;padding:8px;text-align:center;font-weight:800;font-size:.85rem;background:var(--paper)}
+.topics b{display:block;font-family:var(--fh);font-size:1.2rem}
+/* envelope */
+.env{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:620px}
+.sealed{display:flex;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px;background:var(--paper2);font-weight:800;max-width:620px}
+/* zoom */
+.zoomwrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:center}
+.zoombox{width:100%;aspect-ratio:1;border:3px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.zoombox svg{width:100%;height:100%;display:block}
+input[type=range]{width:100%;accent-color:var(--draw)}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 4px;font-weight:800;font-size:.85rem;color:var(--ink);text-align:center}
+.tool svg{width:30px;height:30px;color:var(--draw);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tool.ok{background:var(--okbg);border-color:var(--ok)}.tool.no{background:var(--badbg);border-color:var(--bad)}
+.tool[aria-disabled="true"]{cursor:default}
+.taskbox{border:3px solid var(--line);border-radius:14px;padding:10px 14px;background:color-mix(in srgb,var(--draw) 10%,var(--paper));font-family:var(--fh);font-size:1.15rem;margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* logo builder */
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:18px;align-items:start}
+.bgrp{margin-bottom:10px}
+.bgrp h4{font-size:.95rem;margin-bottom:6px}
+.bgrp .row{gap:6px}
+.pick{border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:4px 10px;font-weight:800;font-size:.88rem;color:var(--ink)}
+.pick[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 40%,var(--paper));box-shadow:2px 2px 0 var(--shadow)}
+.sw{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink)}
+.preview{border:3px solid var(--line);border-radius:16px;background:#fff;padding:8px}
+.preview svg{width:100%;height:auto;display:block}
+.minis{display:flex;gap:10px;align-items:end;margin-top:8px;justify-content:center}
+.minis div{background:#fff;border:2px solid var(--hair);border-radius:8px;padding:3px}
+.checks{display:grid;gap:4px;margin-top:10px;font-weight:700;font-size:.92rem}
+.checks span{display:flex;gap:8px;align-items:center}
+.checks .y{color:var(--ok)}.checks .n{color:var(--warn)}
+.textin{border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:var(--paper);font-weight:800;width:110px;font-family:var(--fm)}
+/* order */
+.steps{display:grid;gap:8px;max-width:640px}
+.step{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper);font-weight:700;text-align:left;color:var(--ink);width:100%}
+.step .o{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:2px dashed var(--line);font-family:var(--fh);font-weight:700;flex:none}
+.step.set .o{border-style:solid;background:var(--sun);color:var(--on-bright)}
+.step.ok{border-color:var(--ok);background:var(--okbg)}.step.no{border-color:var(--bad);background:var(--badbg)}
+/* final */
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,160px);gap:10px;max-width:520px}
+.form label{display:grid;gap:4px;font-weight:800;font-size:.9rem}
+.form input{border:2px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--paper);min-width:0}
+.sum{width:100%;max-width:620px;border-collapse:collapse;margin-top:12px}
+.sum td,.sum th{border-bottom:2px solid var(--hair);padding:6px 8px;text-align:left}
+.sum td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.cert{margin-top:16px;border:4px double var(--line);border-radius:18px;padding:22px;text-align:center;background:var(--paper2);max-width:620px}
+.cert h3{font-size:1.6rem}.cert .nm{font-family:var(--fh);font-size:1.8rem;font-weight:700;margin:6px 0}
+/* game */
+.arena{border:3px solid var(--line);border-radius:18px;padding:16px;background:var(--paper2);max-width:640px;text-align:center}
+.gq{font-family:var(--fh);font-size:1.35rem;margin:10px 0 14px;min-height:2.6em}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtns .btn{font-size:1.15rem;padding:14px}
+.gbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--coral);width:100%}
+/* teacher */
+.tpanel{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--shadow) 55%,transparent);display:flex;justify-content:flex-end}
+.tpanel .tp{width:min(760px,100%);height:100%;overflow:auto;background:var(--paper);border-left:3px solid var(--line);padding:20px max(20px,env(safe-area-inset-right,0px)) 40px 20px}
+.tp h2{font-size:1.5rem}.tp h3{font-size:1.12rem;margin:20px 0 6px}
+.tp ul,.tp ol{margin:0;padding-left:1.2em}
+.tp p{margin-bottom:6px}
+.tt{width:100%;border-collapse:collapse;font-size:.9rem}
+.tt th,.tt td{border:1px solid var(--hair);padding:5px 7px;text-align:left;vertical-align:top}
+.tt th{background:var(--paper2)}
+.tscroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;font-weight:800;opacity:0;visibility:hidden;transition:.25s;z-index:95;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;padding:20px 16px 40px}
+@media (max-width:760px){
+  .hero,.goals,.builder,.zoomwrap{grid-template-columns:minmax(0,1fr)}
+  .hero-art{max-width:300px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zones{grid-template-columns:minmax(0,1fr)}
+  .labels,.opts.two,.env{grid-template-columns:minmax(0,1fr)}
+  .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lvl{padding:18px 14px 22px;box-shadow:4px 4px 0 var(--shadow)}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .gbtns{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  body *{visibility:hidden}
+  #cert,#cert *{visibility:visible}
+  #cert{position:absolute;left:0;top:0;width:100%;border-color:#000}
+  .top{display:none}
+}
+.gtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.step.chk .o{border-radius:50%}
+.step.chk[aria-pressed="true"]{border-color:var(--ok);background:var(--okbg)}
+.step.chk[aria-pressed="true"] .o{border-style:solid;background:var(--ok);color:#fff}
+.step small{display:block;font-weight:600;color:var(--muted)}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;border:2px solid var(--line);max-width:640px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+@media (max-width:620px){.gtools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-teach" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="t-pencil" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+  <symbol id="t-fill" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7-7 7z"/><path d="M19 15c0 2 1 3 1 4a1 1 0 0 1-2 0c0-1 1-2 1-4z"/></symbol>
+  <symbol id="t-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol>
+  <symbol id="t-eraser" viewBox="0 0 24 24"><path d="M4 15l8-8 6 6-6 6H8z"/><path d="M10 19h10"/></symbol>
+  <symbol id="t-shapes" viewBox="0 0 24 24"><rect x="3" y="12" width="9" height="9" rx="1"/><circle cx="16" cy="8" r="5"/></symbol>
+  <symbol id="t-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5M8 10h4M10 8v4"/></symbol>
+  <symbol id="t-select" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" /><path d="M10 4h4M10 20h4M4 10v4M20 10v4"/></symbol>
+  <symbol id="t-crop" viewBox="0 0 24 24"><path d="M6 2v16h16"/><path d="M2 6h16v16"/></symbol>
+  <symbol id="t-resize" viewBox="0 0 24 24"><rect x="3" y="11" width="10" height="10" rx="1"/><path d="M13 3h8v8M21 3l-8 8"/></symbol>
+  <symbol id="t-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 3v5h-5"/></symbol>
+  <symbol id="t-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+ </defs>
+</svg>
+
+<header class="top">
+ <div class="wrap">
+  <div class="top-row">
+   <button class="brand" id="brand" type="button" aria-label="Logo hodiny">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="11" fill="var(--peach)" stroke="var(--line)" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="#2B5FD9" stroke="var(--line)" stroke-width="2.5"/><text x="24" y="29" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#fff">GIK</text></svg>
+    <span class="bt"><b>Skicár: dokončíme logo</b><small>Informatika · Sekunda</small></span>
+   </button>
+   <div class="xp" aria-live="polite"><span class="xp-rank" id="rank">Nováčik</span><span class="xp-num"><b id="xp">0</b> XP</span><span class="xp-bar"><i id="xpbar"></i></span></div>
+   <button class="iconbtn" id="teachBtn" type="button" data-a="teacher"><svg class="i"><use href="#i-teach"/></svg>Pre učiteľa</button>
+   <button class="iconbtn sq" id="themeBtn" type="button" data-a="theme" aria-label="Svetlé alebo tmavé farby"><svg class="i"><use href="#i-moon"/></svg></button>
+  </div>
+  <nav class="path" id="path" aria-label="Šanóny"></nav>
+ </div>
+</header>
+
+<main class="wrap" id="main">
+ <section class="hero" aria-labelledby="h1">
+  <div>
+   <span class="kicker">3.1 Tvorba loga školy v Skicári · december 2026</span>
+   <h1 id="h1">Skicár: dokončíme logo<span class="h1b"><span class="a">náčrt</span> → <span class="b">hotové logo</span></span></h1>
+   <p class="story">Minule sme logu pre <b>pozvánku na Deň otvorených dverí</b> urobili náčrt. Dnes ho Kubo nakreslí v Skicári <b>naostro</b>. Najprv sa naučíme, ako logo <b>opraviť</b>, keď sa niečo pokazí, potom ho nakreslíme, správne uložíme a odovzdáme.</p>
+   <h3 class="team-h">Redakcia pozvánky – ťukni na postavu</h3>
+   <div class="team" id="team"></div>
+   <div class="bubble" id="bubble" hidden></div>
+  </div>
+  <svg class="hero-art" viewBox="0 0 400 340" aria-hidden="true">
+   <ellipse cx="200" cy="318" rx="160" ry="14" fill="var(--hair)"/>
+   <g class="ha-float"><rect x="30" y="40" width="230" height="200" rx="12" fill="var(--paper)" stroke="var(--line)" stroke-width="3.5"/>
+    <rect x="30" y="40" width="230" height="30" rx="12" fill="var(--peach)" stroke="var(--line)" stroke-width="3.5"/>
+    <text x="145" y="61" text-anchor="middle" font-family="var(--fh)" font-weight="700" font-size="14" fill="var(--on-bright)">Skicár</text>
+    <circle cx="145" cy="155" r="58" fill="#2B5FD9" stroke="var(--line)" stroke-width="3.5"/>
+    <path d="M118 140 Q131 132 145 140 Q159 132 172 140 L172 112 Q159 104 145 112 Q131 104 118 112 Z" fill="#fff"/>
+    <text x="145" y="185" text-anchor="middle" font-family="var(--fh)" font-weight="700" font-size="28" fill="#fff">GIK</text></g>
+   <g class="ha-float f2"><rect x="250" y="150" width="120" height="150" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/>
+    <circle cx="282" cy="185" r="18" fill="#2B5FD9" stroke="var(--line)" stroke-width="2.5"/>
+    <path d="M308 180h46M308 192h34M268 222h88M268 238h88M268 254h60" stroke="var(--hair)" stroke-width="6" stroke-linecap="round"/></g>
+   <g class="ha-float f3" transform="translate(300 30) rotate(35)"><rect x="0" y="0" width="22" height="100" rx="4" fill="var(--sun)" stroke="var(--line)" stroke-width="3"/><path d="M0 100l11 24 11-24z" fill="var(--peach)" stroke="var(--line)" stroke-width="3"/></g>
+  </svg>
+ </section>
+
+ <div class="goals">
+  <div class="panel"><h3>Dnes sa naučíš</h3>
+   <ul>
+    <li>opraviť logo: označiť časť, otočiť ju, zmeniť veľkosť, orezať a vrátiť chybu späť,</li>
+    <li>pochopiť, prečo sa rastrový obrázok pri zväčšení „rozkockuje“,</li>
+    <li>nakresliť svoje logo v Skicári podľa náčrtu,</li>
+    <li>uložiť logo ako obrázok PNG so správnym názvom a odovzdať ho.</li>
+   </ul></div>
+  <div class="panel"><h3>Plán (25 minút)</h3>
+   <div class="plan" id="plan"></div>
+   <p class="plan-note">Najprv krátko na stránke (šanón 1), potom kreslíš v <b>skutočnom Skicári</b> (šanón 2). Stránku nechaj otvorenú vedľa, pomôže ti krok za krokom. Mini hra sa odomkne po teste. <b>Žltý rámček = zapisujem do pracovného listu.</b></p>
+  </div>
+ </div>
+
+ <section class="lvl" id="s1" style="--c:var(--peach)">
+  <div class="lvl-tab"><span class="n">1</span>Opravy v Skicári</div>
+  <div class="stamp" data-stamp="s1" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Keď sa niečo pokazí: nástroje na úpravy</h2>
+   <p class="lead">Minule si spoznal nástroje na kreslenie. Dnes pribudnú nástroje, ktorými logo <b>opravíš</b>: výber, otočenie, zmena veľkosti, orezanie a krok späť.</p></div>
+   <span class="tchip" data-timer="s1"></span></div>
+  <div class="act"><div class="act-h"><h3>Kubo opravuje logo</h3><span class="kind">Výber nástroja</span></div>
+   <p class="how">Pri každom probléme ťukni na nástroj, ktorý ho vyrieši. Bod dostaneš, keď trafíš hneď na prvý raz.</p>
+   <div id="a-fix"></div></div>
+  <div class="act"><div class="act-h"><h3>Pravda, či mýtus o pixeloch?</h3><span class="kind">Pravda / mýtus</span></div>
+   <p class="how">Obrázok v Skicári je z pixelov (minule sme to videli lupou). Čo z toho vyplýva? Rozhodni pri každom tvrdení.</p>
+   <div id="a-myth"></div></div>
+  <div class="wl"><b>Pracovný list – úloha 1</b>Ku každému problému napíš nástroj, ktorým ho opravíš. Potom vlastnými slovami vysvetli, prečo sa malé logo po zväčšení rozkockuje.</div>
+ </section>
+
+ <section class="lvl" id="s2" style="--c:var(--sky)">
+  <div class="lvl-tab"><span class="n">2</span>Kreslíme naostro</div>
+  <div class="stamp" data-stamp="s2" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Nakresli svoje logo v Skicári</h2>
+   <p class="lead">Otvor <b>Skicár</b> (Štart → napíš „Skicár“ alebo „Paint“) a vedľa si nechaj túto stránku. Kresli podľa svojho náčrtu z minulej hodiny. Po každom kroku si ho tu odškrtni.</p></div>
+   <span class="tchip" data-timer="s2"></span></div>
+  <div class="act"><div class="act-h"><h3>Postup krok za krokom</h3><span class="kind">Práca v Skicári</span></div>
+   <p class="how">Odškrtni krok, až keď ho máš v Skicári naozaj hotový. Ak niečo pokazíš, pomôže <kbd>Ctrl + Z</kbd>.</p>
+   <div id="a-steps"></div></div>
+  <div class="act"><div class="act-h"><h3>Ako logo uložiť?</h3><span class="kind">Rozhodovanie</span></div>
+   <p class="how">Samo zbiera logá celej triedy. Pomôž mu: aby sa súbory nepomiešali a logo ostalo ostré, rozhodni pri každej otázke.</p>
+   <div id="a-save"></div></div>
+  <div class="wl"><b>Pracovný list – úloha 2</b>Očísluj kroky kreslenia loga v správnom poradí a napíš, ako sa bude volať tvoj súbor a v akom formáte ho uložíš.</div>
+  <div class="note"><b>Nestíhaš?</b> Ulož, čo máš (<span class="mono">logo_priezvisko.png</span>), a logo dokonči doma alebo nabudúce. Dôležité je, aby bolo uložené.</div>
+ </section>
+
+ <section class="lvl" id="s3" style="--c:var(--lilac)">
+  <div class="lvl-tab"><span class="n">3</span>Kontrola kvality</div>
+  <div class="stamp" data-stamp="s3" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Je logo dosť dobré? Veľkosť a tri pravidlá</h2>
+   <p class="lead">Logo sa raz ocitne na malej ikonke aj na veľkom plagáte. Overíme, ako veľké ho treba kresliť, a skontrolujeme ho podľa troch pravidiel z minulej hodiny.</p></div>
+   <span class="tchip" data-timer="s3"></span></div>
+  <div class="act"><div class="act-h"><h3>Malé, či veľké logo?</h3><span class="kind">Hypotéza a simulácia</span></div>
+   <p class="how">Kubo nakreslil logo malé (64 × 64 px), Ema veľké (512 × 512 px). Na plagát ich treba zväčšiť. Najprv tipni, potom over posuvníkom.</p>
+   <div id="a-size"></div></div>
+  <div class="act"><div class="act-h"><h3>Hodnotiaca karta môjho loga</h3><span class="kind">Sebahodnotenie</span></div>
+   <p class="how">Pozri sa na svoje logo v Skicári a pri každom pravidle odpovedz úprimne. Ak niečo nesedí, ešte ho oprav.</p>
+   <div id="a-card"></div></div>
+  <div class="wl"><b>Pracovný list – úloha 3</b>Zapíš, čo si zistil v simulácii (koľko pixelov má malé a veľké logo a ktoré je po zväčšení ostrejšie). Potom ohodnoť svoje logo podľa troch pravidiel a napíš, čo by si zlepšil.</div>
+ </section>
+
+ <section class="lvl" id="s4" style="--c:var(--lime)">
+  <div class="lvl-tab"><span class="n">4</span>Test a odovzdanie</div>
+  <div class="stamp" data-stamp="s4" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Test a tvoj výsledok</h2>
+   <p class="lead">Osem otázok o Skicári, potom vyplň meno a triedu a stiahni výsledkový súbor. Spolu so súborom <span class="mono">logo_priezvisko.png</span> ho odovzdaj podľa pokynov učiteľa (napr. do úlohy v EduPage).</p></div>
+   <span class="tchip" data-timer="s4"></span></div>
+  <div class="act"><div class="act-h"><h3>Test: Skicár a logo</h3><span class="kind">Test</span></div><div id="a-test"></div></div>
+  <div class="act"><div class="act-h"><h3>Tvoj výsledok</h3><span class="kind">Odovzdanie</span></div><div id="a-final"></div></div>
+ </section>
+
+ <section class="lvl" id="s5" style="--c:var(--coral)">
+  <div class="lvl-tab"><span class="n">5</span>Mini hra</div>
+  <div class="stamp" data-stamp="s5" hidden>Hotovo</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Rýchly nástroj</h2>
+   <p class="lead">45 sekúnd. Ku každej úlohe ťukni na nástroj Skicára, ktorým ju urobíš. Hra dáva len XP, do známky sa nepočíta. Hrať môžeš aj doma.</p></div>
+   <span class="tchip" data-timer="s5"></span></div>
+  <div class="act"><div id="a-game"></div></div>
+ </section>
+
+ <section class="lvl" id="s6" style="--c:var(--rose)">
+  <div class="lvl-tab"><span class="n">B</span>Bonus: logo do pozvánky</div>
+  <div class="lvl-head"><div class="lvl-ttl"><h2>Bonus: vlož logo do pozvánky vo Worde</h2>
+   <p class="lead">Pre rýchlych alebo na doma. Spojíš, čo vieš z Wordu, s tým, čo si dnes nakreslil. Do známky sa nepočíta.</p></div>
+   <span class="tchip" data-timer="s6"></span></div>
+  <div class="act"><div class="act-h"><h3>Postup</h3><span class="kind">Návod · dobrovoľné</span></div>
+   <ol id="a-bonus" style="max-width:75ch;padding-left:1.3em;display:grid;gap:6px"></ol>
+   <div class="note">Logo zmenšuj ťahaním za <b>roh</b>, nie za stranu, inak sa roztiahne alebo zúži. A pozor: veľmi malé logo, ktoré zväčšíš, bude rozkockované – to sú tie pixely.</div>
+  </div>
+ </section>
+</main>
+<footer>Miroslav Lajgút - Informatika - Sekunda</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tpanel" id="tpanel" hidden></div>
+<script>window.KB_STUDENT=true;</script>
+<script>
+(function(){
+"use strict";
+/* ===== core ===== */
+var LESSON = 'skicar-dokoncime-logo';
+var KEY = 'inf-sek-skicar-logo2-v1';
+var STUDENT = !!window.KB_STUDENT;
+var IN_FRAME = (function(){ try { return window.self !== window.top; } catch (e) { return true; } })();
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+var SECS = [
+  {id:'s1', n:'1', name:'Opravy v Skicári', min:5, c:'var(--peach)', req:true},
+  {id:'s2', n:'2', name:'Kreslíme naostro', min:9, c:'var(--sky)', req:true},
+  {id:'s3', n:'3', name:'Kontrola kvality', min:4, c:'var(--lilac)', req:true},
+  {id:'s4', n:'4', name:'Test a odovzdanie', min:5, c:'var(--lime)', req:true},
+  {id:'s5', n:'5', name:'Mini hra', min:2, c:'var(--coral)', req:false},
+  {id:'s6', n:'B', name:'Bonus: logo do pozvánky', min:0, c:'var(--rose)', req:false}
+];
+var RANKS = [[0,'Nováčik'],[80,'Kresliar'],[170,'Ilustrátor'],[260,'Grafik'],[350,'Art director']];
+
+function fresh() {
+  return { v:1, xp:0, done:{}, doneAt:{}, pts:{}, ans:{}, time:{total:0, per:{}}, test:null, name:'', cls:'', dl:false, game:{best:null, played:0}, theme:'' };
+}
+var S = fresh();
+function load() {
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.v === 1) S = Object.assign(fresh(), o); } } catch (e) {}
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function toast(msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+}
+function addXP(n, why) {
+  if (!n) return;
+  S.xp += n; save(); renderXP();
+  toast('+' + n + ' XP' + (why ? ' · ' + why : ''));
+}
+function rankOf(xp) { var r = RANKS[0]; RANKS.forEach(function (x) { if (xp >= x[0]) r = x; }); return r; }
+function renderXP() {
+  $('#xp').textContent = S.xp;
+  var r = rankOf(S.xp), idx = RANKS.indexOf(r), nx = RANKS[idx + 1];
+  $('#rank').textContent = r[1];
+  $('#xpbar').style.width = (nx ? Math.round((S.xp - r[0]) / (nx[0] - r[0]) * 100) : 100) + '%';
+}
+
+/* record first-attempt points of a task: key -> [got, max] (only once) */
+function setPts(key, got, max) {
+  if (S.pts[key]) return false;
+  S.pts[key] = [got, max]; save();
+  addXP(got * 10, 'prvý pokus');
+  return true;
+}
+function markDone(id) {
+  if (S.done[id]) return;
+  S.done[id] = true; S.doneAt[id] = S.time.total; save();
+  addXP(20, 'šanón hotový');
+  renderPath(); renderStamps(true, id);
+  rr('game'); rr('final');
+}
+function renderStamps(anim, which) {
+  $$('[data-stamp]').forEach(function (el) {
+    var id = el.getAttribute('data-stamp');
+    el.hidden = !S.done[id];
+    if (anim && id === which) { el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); }
+  });
+}
+function renderPath() {
+  var unlocked = !!(S.test && S.test.first);
+  $('#path').innerHTML = SECS.map(function (s) {
+    var cls = S.done[s.id] ? 'done' : (s.id === 's5' && !unlocked ? 'locked' : '');
+    return '<a href="#' + s.id + '" class="' + cls + '" style="--c:' + s.c + '"><span class="n">' + s.n + '</span>' + esc(s.name) + '</a>';
+  }).join('');
+  $('#plan').innerHTML = SECS.map(function (s) {
+    return '<a href="#' + s.id + '" style="--c:' + s.c + '"><span class="n">' + s.n + '</span>' + esc(s.name) + (s.min ? ' <em>' + s.min + ' min</em>' : ' <em>doma</em>') + '</a>';
+  }).join('');
+}
+
+/* ---- active time ---- */
+var lastAct = Date.now(), curSec = 's1';
+['click','keydown','scroll','pointerdown','input','touchstart'].forEach(function (ev) {
+  window.addEventListener(ev, function () { lastAct = Date.now(); }, {passive:true, capture:true});
+});
+function currentSection() {
+  var best = null, bestV = 0, h = window.innerHeight;
+  SECS.forEach(function (s) {
+    var el = document.getElementById(s.id); if (!el) return;
+    var r = el.getBoundingClientRect();
+    var v = Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0));
+    if (v > bestV) { bestV = v; best = s.id; }
+  });
+  return best;
+}
+function fmt(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+var tickN = 0;
+function tick() {
+  var active = document.visibilityState === 'visible' && document.hasFocus() && (Date.now() - lastAct < 60000);
+  if (active) {
+    S.time.total++;
+    var cs = currentSection();
+    if (cs) { curSec = cs; S.time.per[cs] = (S.time.per[cs] || 0) + 1; }
+    if (++tickN % 5 === 0) save();
+    renderTimers();
+  }
+}
+function renderTimers() {
+  $$('[data-timer]').forEach(function (el) {
+    var id = el.getAttribute('data-timer'), s = SECS.filter(function (x) { return x.id === id; })[0];
+    var t = S.time.per[id] || 0;
+    el.innerHTML = '<svg class="i"><use href="#i-clock"/></svg>' + fmt(t) + (s && s.min ? ' / ' + s.min + ' min' : '') + ' <em>aktívne</em>';
+  });
+}
+
+/* ---- grading ---- */
+function gradeOf(p) {
+  if (p >= 90) return [1, 'výborný'];
+  if (p >= 75) return [2, 'chválitebný'];
+  if (p >= 50) return [3, 'dobrý'];
+  if (p >= 25) return [4, 'dostatočný'];
+  return [5, 'nedostatočný'];
+}
+var TEST_N = 8;
+var TASK_KEYS = { fix:6, myth:4, save:3, size:2 };
+function taskPct() {
+  var g = 0, m = 0;
+  Object.keys(TASK_KEYS).forEach(function (k) { m += TASK_KEYS[k]; if (S.pts[k]) g += S.pts[k][0]; });
+  return m ? Math.round(g / m * 100) : 0;
+}
+function testPct() { return S.test && S.test.first ? Math.round(S.test.first.filter(Boolean).length / TEST_N * 100) : 0; }
+function timePct() { return Math.min(100, Math.round(S.time.total / (10 * 60) * 100)); }
+function totalPct() { return Math.round(testPct() * 0.4 + taskPct() * 0.4 + timePct() * 0.2); }
+function reqDone() { return SECS.filter(function (s) { return s.req && S.done[s.id]; }).length; }
+
+/* deterministic shuffle */
+function seeded(seed) { var x = 0; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
+function shuffle(arr, seed) { var a = arr.slice(), r = seeded(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+/* checksum for result file */
+function checksum(o) {
+  var s = [o.lesson, o.name, o.cls, o.active_s, o.tasks_pct, o.test_pct, o.time_pct, o.total_pct, o.grade, o.sections_done].join('|') + '|gik-inf';
+  var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return h.toString(36).toUpperCase();
+}
+
+/* theme */
+function applyTheme() {
+  if (S.theme) document.documentElement.setAttribute('data-theme', S.theme); else document.documentElement.removeAttribute('data-theme');
+  var dark = S.theme ? S.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  $('#themeBtn').innerHTML = '<svg class="i"><use href="#' + (dark ? 'i-sun' : 'i-moon') + '"/></svg>';
+}
+
+/* ===== handlers registry ===== */
+var A = {}, CH = {}, R = {}, IN = {};
+function rr(id) { if (R[id]) R[id](); }
+
+/* ===== shared MCQ (one question, first option is correct) ===== */
+function mcq(key, q, chosen, act) {
+  var order = shuffle(q.o.map(function (_, i) { return i; }), key), L = 'ABCD', ans = chosen != null;
+  var h = '<div class="opts two" role="group">' + order.map(function (oi, k) {
+    var cls = '', mk = L[k];
+    if (ans) { if (oi === 0) { cls = 'ok'; mk = '✓'; } else if (oi === chosen) { cls = 'no'; mk = '✗'; } }
+    return '<button class="opt ' + cls + '" data-a="' + act + '" data-k="' + key + '" data-v="' + oi + '"' + (ans ? ' aria-disabled="true"' : '') + '><span class="mk">' + mk + '</span><span>' + esc(q.o[oi]) + '</span></button>';
+  }).join('') + '</div>';
+  if (ans) h += '<div class="fb ' + (chosen === 0 ? 'ok' : 'no') + '" role="status">' + (chosen === 0 ? '<b>Správne.</b> ' + esc(q.fb[0]) : '<b>Nie.</b> ' + esc(q.fb[chosen]) + ' Správne: <b>' + esc(q.o[0]) + '</b>. ' + esc(q.fb[0])) + '</div>';
+  return h;
+}
+
+/* ===== S1: fix tools ===== */
+var TOOLS = [
+  {id:'select', n:'Výber', ic:'t-select', d:'označí časť obrázka, ktorú potom môžeš posunúť, skopírovať alebo zmazať'},
+  {id:'crop', n:'Orezať', ic:'t-crop', d:'nechá z obrázka len označenú časť, zvyšok odstráni'},
+  {id:'resize', n:'Zmeniť veľkosť', ic:'t-resize', d:'zmenší alebo zväčší obrázok (alebo výber) v percentách či pixeloch'},
+  {id:'rotate', n:'Otočiť', ic:'t-rotate', d:'otočí obrázok o 90° či 180° alebo ho preklopí ako v zrkadle'},
+  {id:'undo', n:'Späť (Ctrl + Z)', ic:'t-undo', d:'vráti posledný krok, akoby si ho neurobil'},
+  {id:'fill', n:'Vyplniť farbou', ic:'t-fill', d:'vyfarbí celú uzavretú plochu jedným kliknutím'},
+  {id:'text', n:'Text', ic:'t-text', d:'napíše do obrázka text'},
+  {id:'eraser', n:'Guma', ic:'t-eraser', d:'zmaže časť kresby'}
+];
+var FTASK = [
+  {t:'Kniha v logu je príliš vľavo. Treba ju posunúť do stredu.', a:'select', tip:'Označ knihu obdĺžnikom a potiahni ju myšou. Kým je okolo nej prerušovaný rámik, dá sa presúvať.'},
+  {t:'Okolo loga je veľa prázdnej bielej plochy. Chceš ju odstrániť.', a:'crop', tip:'Najprv Výberom označ logo, potom Orezať. Ostane len to, čo si označil.'},
+  {t:'Výplň „vytiekla“ cez medzeru a zafarbila celé pozadie.', a:'undo', tip:'Ctrl + Z vráti výplň späť. Potom dokresli medzeru v obryse a vyfarbi znova.'},
+  {t:'Celý obrázok je obrovský. Na pozvánku stačí polovičný.', a:'resize', tip:'Nastav 50 % a nechaj zapnuté zachovanie pomeru strán, aby sa kruh nezmenil na vajce.'},
+  {t:'Pero v logu smeruje doprava, ale chceš ho mať zrkadlovo, doľava.', a:'rotate', tip:'V ponuke Otočiť je aj preklopenie vodorovne – obrázok sa otočí ako v zrkadle.'},
+  {t:'Kruh chceš mať namiesto modrého zelený.', a:'fill', tip:'Vyber zelenú a klikni Vyplniť farbou dovnútra kruhu. Funguje to, lebo plocha je uzavretá.'}
+];
+var fixFb = null;
+R.fix = function () {
+  var a = S.ans.fix || {}, i = 0; while (i < FTASK.length && a[i] && a[i].ok) i++;
+  var h = '';
+  if (i < FTASK.length) h += '<div class="taskbox"><span>Problém ' + (i + 1) + ' / ' + FTASK.length + ': ' + esc(FTASK[i].t) + '</span></div>';
+  else h += '<div class="fb ok" role="status"><b>Logo je opravené – ' + (S.pts.fix ? S.pts.fix[0] : 0) + ' z 6 na prvý pokus.</b></div>';
+  h += '<div class="tools mt">' + TOOLS.map(function (t) {
+    return '<button class="tool" data-a="fixT" data-v="' + t.id + '"' + (i >= FTASK.length ? ' aria-disabled="true"' : '') + ' title="' + esc(t.d) + '"><svg aria-hidden="true"><use href="#' + t.ic + '"/></svg>' + t.n + '</button>';
+  }).join('') + '</div>';
+  if (fixFb) h += '<div class="fb ' + (fixFb.ok ? 'ok' : 'no') + '" role="status">' + fixFb.t + '</div>';
+  $('#a-fix').innerHTML = h;
+};
+A.fixT = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  S.ans.fix = S.ans.fix || {};
+  var a = S.ans.fix, i = 0; while (i < FTASK.length && a[i] && a[i].ok) i++;
+  if (i >= FTASK.length) return;
+  var id = el.getAttribute('data-v'), task = FTASK[i], tool = TOOLS.filter(function (t) { return t.id === id; })[0], ok = id === task.a;
+  if (!a[i]) a[i] = {first: ok ? 1 : 0};
+  if (ok) { a[i].ok = 1; fixFb = {ok:true, t:'<b>' + tool.n + '</b> – áno, ' + tool.d + '. ' + task.tip}; }
+  else fixFb = {ok:false, t:'<b>' + tool.n + '</b> ' + tool.d + '. Tento problém to nevyrieši – skús iný nástroj.'};
+  save();
+  if (FTASK.every(function (_, k) { return a[k] && a[k].ok; }) && !S.pts.fix) {
+    var g = 0; FTASK.forEach(function (_, k) { g += a[k].first; }); setPts('fix', g, 6);
+  }
+  rr('fix'); checkS1();
+  var b = $('#a-fix [data-v="' + id + '"]'); if (b) b.focus({preventScroll:true});
+};
+
+/* myth or truth */
+var MYTH = [
+  {t:'Keď malé logo zväčšíš na 400 %, bude rozkockované a zúbkaté.', ok:true, why:'Pravda. Skicár nemá viac pixelov, len každý pixel zväčší. Preto kresli logo hneď dosť veľké.'},
+  {t:'Text v logu môžeš zajtra opraviť ako vo Worde – klikneš doň a prepíšeš ho.', ok:false, why:'Mýtus. Kým je okolo textu rámik, dá sa upraviť. Keď klikneš mimo neho, z písmen sa stanú pixely. Preto text pred kliknutím mimo skontroluj.'},
+  {t:'Kým je okolo nakresleného tvaru rámik s úchytmi, môžeš ho ešte posunúť alebo zmeniť.', ok:true, why:'Pravda. Po kliknutí mimo sa tvar „prilepí“ do pixelov a potom ho už len prekreslíš alebo vrátiš cez Ctrl + Z.'},
+  {t:'Logo zmenšené na 25 % a potom zväčšené späť na 100 % bude rovnako ostré ako predtým.', ok:false, why:'Mýtus. Pri zmenšení sa pixely stratia a späť sa nevrátia. Ak si zmenšil omylom, použi radšej Ctrl + Z.'}
+];
+R.myth = function () {
+  var a = S.ans.myth || {};
+  $('#a-myth').innerHTML = MYTH.map(function (m, i) {
+    var v = a[i], ans = v != null, right = ans && v === m.ok;
+    var btn = function (val, label) {
+      var cls = ans ? (val === m.ok ? 'ok' : (val === v ? 'no' : '')) : '';
+      return '<button class="opt ' + cls + '" data-a="myth" data-k="' + i + '" data-v="' + (val ? 1 : 0) + '"' + (ans ? ' aria-disabled="true"' : '') + '><span class="mk">' + (ans && val === m.ok ? '✓' : ans && val === v ? '✗' : label[0]) + '</span><span>' + label + '</span></button>';
+    };
+    return '<div class="qrow"><p class="q">' + (i + 1) + '. ' + esc(m.t) + '</p><div class="opts two" role="group">' + btn(true, 'Pravda') + btn(false, 'Mýtus') + '</div>' +
+      (ans ? '<div class="fb ' + (right ? 'ok' : 'no') + '" role="status">' + esc(m.why) + '</div>' : '') + '</div>';
+  }).join('');
+};
+A.myth = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  var i = +el.getAttribute('data-k'); S.ans.myth = S.ans.myth || {};
+  if (S.ans.myth[i] != null) return;
+  S.ans.myth[i] = el.getAttribute('data-v') === '1'; save();
+  if (Object.keys(S.ans.myth).length === MYTH.length) {
+    var g = 0; MYTH.forEach(function (m, k) { if (S.ans.myth[k] === m.ok) g++; }); setPts('myth', g, 4);
+  }
+  rr('myth'); checkS1();
+};
+function checkS1() { if (S.pts.fix && S.pts.myth) markDone('s1'); }
+
+/* ===== S2: steps in real Paint ===== */
+var STEPS = [
+  {t:'Otvor Skicár a hneď ulož prázdny obrázok.', d:'Súbor → Uložiť ako → obrázok PNG, názov logo_priezvisko. Odteraz ukladáš cez Ctrl + S.'},
+  {t:'Nakresli základný tvar loga.', d:'Tvary → elipsa (so Shiftom kruh), obdĺžnik alebo iný tvar. Vyber hrubší obrys.'},
+  {t:'Vyfarbi vnútro hlavnou farbou.', d:'Vyplniť farbou → klikni dovnútra. Ak farba vytečie, Ctrl + Z a dokresli medzeru.'},
+  {t:'Pridaj jeden symbol.', d:'Kniha, pero, hviezda… Tvarmi, Ceruzkou alebo Štetcom, bielou alebo kontrastnou farbou.'},
+  {t:'Napíš skratku školy.', d:'Text → veľké hrubé písmo, kontrastná farba. Kým je rámik okolo textu, skontroluj ho a posuň.'},
+  {t:'Dolaď detaily.', d:'Výberom posuň časti do stredu, Gumou zmaž, čo ušlo, Lupou skontroluj okraje.'},
+  {t:'Orež prázdne okolie.', d:'Výberom označ logo s malým okrajom a klikni Orezať.'},
+  {t:'Ulož hotové logo.', d:'Ctrl + S. Skontroluj, že súbor sa volá logo_priezvisko.png.'}
+];
+R.steps = function () {
+  var a = S.ans.steps || {}, n = STEPS.filter(function (_, i) { return a[i]; }).length;
+  $('#a-steps').innerHTML = '<div class="prog" aria-hidden="true"><i style="width:' + Math.round(n / STEPS.length * 100) + '%"></i></div><p class="small">Hotové kroky: <b>' + n + ' / ' + STEPS.length + '</b></p>' +
+    '<div class="steps">' + STEPS.map(function (s, i) {
+      return '<button class="step chk" data-a="step" data-v="' + i + '" aria-pressed="' + (!!a[i]) + '"><span class="o">' + (a[i] ? '✓' : i + 1) + '</span><span>' + esc(s.t) + '<small>' + esc(s.d) + '</small></span></button>';
+    }).join('') + '</div>';
+};
+A.step = function (el) {
+  var i = +el.getAttribute('data-v'); S.ans.steps = S.ans.steps || {};
+  var first = !S.ans.stepsXP || !S.ans.stepsXP[i];
+  S.ans.steps[i] = !S.ans.steps[i];
+  if (S.ans.steps[i] && first) { S.ans.stepsXP = S.ans.stepsXP || {}; S.ans.stepsXP[i] = 1; addXP(5, 'krok v Skicári'); }
+  save(); rr('steps'); checkS2();
+  var b = $('#a-steps [data-v="' + i + '"]'); if (b) b.focus({preventScroll:true});
+};
+function stepsDone() { var a = S.ans.steps || {}; return STEPS.filter(function (_, i) { return a[i]; }).length; }
+
+var SAVEQ = [
+  {q:'V akom formáte logo uložíš?', o:['PNG','JPEG','Dokument Word (.docx)','Je to jedno'],
+   fb:['PNG uloží každý pixel presne, takže okraje písmen a farebné plochy ostanú ostré.','JPEG je dobrý na fotky, ale pri ukladaní zmenšuje súbor tak, že okolo písmen a ostrých hrán môžu vzniknúť rozmazané škvrny.','Skicár ukladá obrázky, nie dokumenty Wordu. Logo do Wordu vložíš až potom ako obrázok.','Nie je. Pri logu s ostrými hranami je PNG lepší ako JPEG.']},
+  {q:'Aký názov súboru dáš?', o:['logo_novak.png','Nový obrázok (3).png','logo hotové!!!.png','obrazok.png'],
+   fb:['Z názvu je jasné, čo to je a čie je. Bez medzier a mäkčeňov sa súbor nikde nepokazí.','Učiteľ dostane 25 súborov s podobnými názvami a nebude vedieť, čí je ktorý.','Výkričníky, medzery a dĺžne v názve môžu robiť problémy pri odovzdávaní cez internet.','Takých „obrázkov“ bude v triede veľa. Chýba v ňom, čo to je a čie je.']},
+  {q:'Kedy logo ukladáš?', o:['Hneď na začiatku cez Uložiť ako a potom priebežne cez Ctrl + S','Až na konci, keď je hotové','Netreba, Skicár si obrázok pamätá sám','Len keď ho chcem vytlačiť'],
+   fb:['Keď sa počítač zasekne alebo zazvoní, práca ti ostane uložená.','Ak sa niečo pokazí pred koncom, prídeš o všetko.','Skicár neukladá sám. Po zatvorení bez uloženia je kresba preč.','Ukladanie a tlač sú dve rôzne veci. Uložiť treba vždy.']}
+];
+R.save = function () {
+  var a = S.ans.save || {};
+  $('#a-save').innerHTML = SAVEQ.map(function (q, i) { return '<div class="qrow"><p class="q">' + (i + 1) + '. ' + esc(q.q) + '</p>' + mcq('save' + i, q, a[i], 'saveAns') + '</div>'; }).join('');
+};
+A.saveAns = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  var i = +el.getAttribute('data-k').slice(4); S.ans.save = S.ans.save || {};
+  if (S.ans.save[i] != null) return;
+  S.ans.save[i] = +el.getAttribute('data-v'); save();
+  if (Object.keys(S.ans.save).length === SAVEQ.length) {
+    var g = 0; SAVEQ.forEach(function (_, k) { if (S.ans.save[k] === 0) g++; }); setPts('save', g, 3);
+  }
+  rr('save'); checkS2();
+};
+function checkS2() { var a = S.ans.steps || {}; if (S.pts.save && a[0] && a[7]) markDone('s2'); }
+
+/* ===== S3: size simulation + self-check card ===== */
+var SZHYP = [['big','Emino veľké (512 px) bude ostrejšie'],['same','Obe budú rovnako ostré'],['small','Kubovo malé (64 px) bude ostrejšie']];
+var szZoom = 1;
+function drawLogo(px) {
+  var c = document.createElement('canvas'); c.width = c.height = px; var x = c.getContext('2d'), r = px / 2;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, px, px);
+  x.beginPath(); x.arc(r, r, r * 0.9, 0, Math.PI * 2); x.fillStyle = '#2B5FD9'; x.fill(); x.lineWidth = Math.max(1, px * 0.03); x.strokeStyle = '#1E1B3A'; x.stroke();
+  x.fillStyle = '#fff'; x.font = 'bold ' + Math.round(px * 0.3) + 'px Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('GIK', r, r * 1.05);
+  return c;
+}
+var LOGO64 = null, LOGO512 = null;
+function paintZoom() {
+  if (!LOGO64) { LOGO64 = drawLogo(64); LOGO512 = drawLogo(512); }
+  [['#zc1', LOGO64], ['#zc2', LOGO512]].forEach(function (p) {
+    var cv = $(p[0]); if (!cv) return; var x = cv.getContext('2d'), W = cv.width, src = p[1], s = src.width;
+    /* show the upper-left part of the logo, enlarged szZoom times relative to fitting the whole logo */
+    var view = s / szZoom, ox = Math.min(s - view, Math.max(0, s * 0.34 - view / 2)), oy = Math.min(s - view, Math.max(0, s * 0.52 - view / 2));
+    x.imageSmoothingEnabled = false; x.clearRect(0, 0, W, W); x.drawImage(src, ox, oy, view, view, 0, 0, W, W);
+  });
+}
+var SZQ = [
+  {q:'Koľko pixelov má Kubovo logo 64 × 64 px spolu?', o:['4 096','128','640','64'], fb:['64 · 64 = 4 096 pixelov. Emino 512 × 512 má 262 144 – vyše 60-krát viac.','128 je 64 + 64. Pixely tvoria štvorcovú sieť, preto násobíme.','To nie je súčin 64 · 64.','64 je len počet pixelov v jednom riadku.']},
+  {q:'Čo z toho vyplýva pre tvoje logo?', o:['Kresli ho hneď dosť veľké – zmenšiť sa dá, zväčšiť bez straty nie','Kresli ho malé, neskôr ho Skicár zväčší bez straty','Na veľkosti nezáleží','Veľké logo treba ukladať ako JPEG'], fb:['Pri zmenšení sa pixely zlúčia a logo ostane pekné. Pri zväčšení nové podrobnosti nevzniknú.','Skicár pri zväčšení len zväčší pixely – vznikne rozkockované logo.','Simulácia ukázala, že záleží.','Formát s veľkosťou nesúvisí. Logo ukladaj ako PNG.']}
+];
+R.size = function () {
+  var h = S.ans.szHyp, out;
+  if (!h) {
+    out = '<p class="q" style="font-weight:800">Ktoré logo bude po zväčšení na plagát ostrejšie?</p><div class="env">' + SZHYP.map(function (x) { return '<button class="opt" data-a="szHyp" data-v="' + x[0] + '"><span class="mk">?</span>' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+    $('#a-size').innerHTML = out; return;
+  }
+  out = '<div class="sealed">Tvoj tip je v obálke: „' + esc(SZHYP.filter(function (x) { return x[0] === h; })[0][1]) + '“. Over ho posuvníkom.</div>' +
+    '<div class="row mt" style="gap:14px;align-items:flex-start"><figure style="margin:0;text-align:center"><canvas id="zc1" width="200" height="200" style="border:2px solid var(--line);border-radius:10px;width:200px;max-width:100%"></canvas><figcaption class="small">Kubo: 64 × 64 px</figcaption></figure>' +
+    '<figure style="margin:0;text-align:center"><canvas id="zc2" width="200" height="200" style="border:2px solid var(--line);border-radius:10px;width:200px;max-width:100%"></canvas><figcaption class="small">Ema: 512 × 512 px</figcaption></figure></div>' +
+    '<label for="szr" style="font-weight:800;display:block;margin-top:8px">Zväčšenie: <span id="szv">' + szZoom + '×</span></label><input id="szr" type="range" min="1" max="8" step="1" value="' + szZoom + '" data-in="szZoom" style="max-width:420px;width:100%"><p class="small">Potiahni až na 8× a porovnaj okraj písmen.</p>';
+  if (S.ans.szSeen) {
+    var ok = h === 'big';
+    out += '<div class="fb ' + (ok ? 'ok' : 'warn') + '" role="status"><b>' + (ok ? 'Tip sedí!' : 'Tip nesedí – nevadí, preto overujeme.') + '</b> Emino veľké logo ostáva ostré, Kubovo malé je pri zväčšení rozkockované. Malé logo má málo pixelov a pri zväčšení sa len zväčšia.</div>';
+    var a = S.ans.szQ || {};
+    out += SZQ.map(function (q, i) { return '<div class="qrow"><p class="q">' + (i + 1) + '. ' + esc(q.q) + '</p>' + mcq('sz' + i, q, a[i], 'szAns') + '</div>'; }).join('');
+  }
+  $('#a-size').innerHTML = out; paintZoom();
+};
+A.szHyp = function (el) { if (S.ans.szHyp) return; S.ans.szHyp = el.getAttribute('data-v'); save(); toast('Tip je zalepený v obálke.'); rr('size'); };
+IN.szZoom = function (el) {
+  szZoom = +el.value; $('#szv').textContent = szZoom + '×'; paintZoom();
+  if (szZoom >= 8 && !S.ans.szSeen) { S.ans.szSeen = 1; save(); addXP(10, 'overená hypotéza'); rr('size'); var r = $('#szr'); if (r) r.focus({preventScroll:true}); }
+};
+A.szAns = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  var i = +el.getAttribute('data-k').slice(2); S.ans.szQ = S.ans.szQ || {};
+  if (S.ans.szQ[i] != null) return;
+  S.ans.szQ[i] = +el.getAttribute('data-v'); save();
+  if (Object.keys(S.ans.szQ).length === SZQ.length) { var g = 0; SZQ.forEach(function (_, k) { if (S.ans.szQ[k] === 0) g++; }); setPts('size', g, 2); }
+  rr('size'); checkS3();
+};
+var RULES = [
+  ['Jednoduché', 'Má najviac 3 farby a jeden hlavný tvar.'],
+  ['Čitateľné aj v malom', 'Skratku prečítam, aj keď si logo predstavím veľké ako známka.'],
+  ['Zapamätateľné', 'Má jeden výrazný symbol, podľa ktorého ho spoznám.']
+];
+R.card = function () {
+  var a = S.ans.card || {};
+  var h = '<div class="steps">' + RULES.map(function (r, i) {
+    return '<div class="step" style="flex-wrap:wrap"><span style="flex:1 1 220px"><b>' + esc(r[0]) + '</b><small>' + esc(r[1]) + '</small></span><span class="row"><button class="pick" data-a="card" data-k="' + i + '" data-v="1" aria-pressed="' + (a[i] === 1) + '">Áno</button><button class="pick" data-a="card" data-k="' + i + '" data-v="0" aria-pressed="' + (a[i] === 0) + '">Ešte nie</button></span></div>';
+  }).join('') + '</div>';
+  var n = RULES.filter(function (_, i) { return a[i] != null; }).length, yes = RULES.filter(function (_, i) { return a[i] === 1; }).length;
+  if (n === RULES.length) h += '<div class="fb ' + (yes === 3 ? 'ok' : 'warn') + '" role="status">' + (yes === 3 ? '<b>Logo spĺňa všetky tri pravidlá.</b> Nezabudni ho uložiť (Ctrl + S).' : '<b>' + yes + ' z 3 pravidiel.</b> Ak máš čas, logo ešte uprav. Čo by si zlepšil, zapíš do pracovného listu.') + '</div>';
+  $('#a-card').innerHTML = h;
+};
+A.card = function (el) {
+  S.ans.card = S.ans.card || {}; var i = +el.getAttribute('data-k'), first = Object.keys(S.ans.card).length < RULES.length;
+  S.ans.card[i] = +el.getAttribute('data-v'); save();
+  if (first && Object.keys(S.ans.card).length === RULES.length) addXP(15, 'hodnotiaca karta');
+  rr('card'); checkS3();
+  var b = $('#a-card [data-k="' + i + '"][data-v="' + el.getAttribute('data-v') + '"]'); if (b) b.focus({preventScroll:true});
+};
+function checkS3() { var c = S.ans.card || {}; if (S.pts.size && Object.keys(c).length === RULES.length) markDone('s3'); }
+
+/* ===== S3: check questions (5) ===== */
+var TESTQ = [
+  {q:'Z čoho sa skladá obrázok nakreslený v Skicári?', o:['z pixelov – malých farebných štvorčekov','z písmen a riadkov ako dokument','z tvarov, ktoré si program pamätá a dajú sa kedykoľvek meniť','z vrstiev papiera'],
+   fb:['Taký obrázok voláme rastrový. Lupa na 800 % ukáže jednotlivé pixely.','Písmená a riadky má dokument vo Worde, nie obrázok.','Tak funguje vektorová grafika (napr. Inkscape). V Skicári sa tvar po kliknutí mimo zmení na pixely.','Papier s obrázkom v počítači nesúvisí.']},
+  {q:'Kubo chce z obrázka odstrániť prázdne biele okolie loga. Čo urobí?', o:['Výberom označí logo a klikne Orezať','Klikne Vyplniť farbou na bielu plochu','Zmení veľkosť na 50 %','Gumou zotrie celú bielu plochu'],
+   fb:['Orezať nechá len označenú časť a okolie odstráni.','Výplň plochu len prefarbí, neodstráni ju.','Zmena veľkosti zmenší celý obrázok aj s okolím.','Guma maže farbu na bielu, plocha by ostala.']},
+  {q:'Výplň vytiekla cez medzeru v obryse a zafarbila pozadie. Čo urobíš najskôr?', o:['Ctrl + Z','Ctrl + S','Ctrl + C','zatvorím Skicár'],
+   fb:['Späť vráti poslednú akciu. Potom dokresli medzeru a vyfarbi znova.','Ctrl + S by chybu ešte uložilo.','Ctrl + C kopíruje výber do schránky, nič neopraví.','Bez uloženia by si prišiel o celé logo.']},
+  {q:'Prečo sa malé logo po zväčšení na 400 % „rozkockuje“?', o:['pixely sa len zväčšia, nové podrobnosti nepribudnú','Skicár pri zväčšení pridá chyby naschvál','lebo bolo uložené ako PNG','lebo je v ňom text'],
+   fb:['Rastrový obrázok má pevný počet pixelov. Preto kresli logo hneď dosť veľké.','Nie je to naschvál, takto sa správa každý rastrový obrázok.','PNG obrázok neporuší, ukladá každý pixel presne.','Rozkockuje sa celé logo, nielen text.']},
+  {q:'Kruh v logu má byť presne okrúhly, nie vajce. Čo robíš pri kreslení elipsy?', o:['držím Shift','držím Ctrl','dvakrát kliknem','kreslím veľmi pomaly'],
+   fb:['Shift pri ťahaní udrží rovnakú šírku aj výšku – vznikne kruh.','Ctrl tvar neudrží okrúhly.','Dvojklik kruh nenakreslí.','Rýchlosť ťahania na tvar nemá vplyv.']},
+  {q:'Kubo napísal text, klikol mimo neho a až potom si všimol preklep. Čo urobí najjednoduchšie?', o:['Ctrl + Z a text napíše znova','klikne do textu a prepíše ho ako vo Worde','opraví písmeno ceruzkou','uloží obrázok cez Ctrl + S'],
+   fb:['Po kliknutí mimo sú z písmen pixely. Späť vráti text do stavu pred potvrdením alebo ho zruší, potom ho napíše znova.','Po kliknutí mimo už text nie je text, ale pixely – prepísať sa nedá.','Dá sa to, ale je to pracné a výsledok býva škaredý.','Uloženie chybu neopraví, len ju uloží.']},
+  {q:'Prečo vyfarbujeme plochu až vtedy, keď je jej obrys uzavretý?', o:['inak farba vytečie cez medzeru von','výplň funguje len na kruhoch','inak sa obrázok neuloží','uzavretý obrys je rýchlejší na kreslenie'],
+   fb:['Vyplniť farbou vyfarbí všetky súvislé pixely rovnakej farby. Cez medzeru „pretečie“ aj von.','Výplň funguje na každej uzavretej ploche, nielen na kruhu.','Výplň s ukladaním nesúvisí.','Nejde o rýchlosť, ale o to, kam sa farba rozleje.']},
+  {q:'Ktorý súbor je správne uložené logo na odovzdanie?', o:['logo_novak.png','logo_novak.docx','Nový obrázok.jpg','logo novák!!.png'],
+   fb:['Formát PNG a názov bez medzier a mäkčeňov s tvojím priezviskom.','Skicár neukladá dokumenty Wordu – obrázok má byť PNG.','Z názvu nie je jasné, čí je, a JPEG môže rozmazať ostré hrany.','Medzery, mäkčene a výkričníky v názve môžu robiť problémy pri odovzdávaní.']}
+];
+function testInit() {
+  var seed = 'test' + (S.test && S.test.round || 0);
+  S.test = S.test || {};
+  S.test.round = (S.test.round || 0) + 1;
+  S.test.order = shuffle(TESTQ.map(function (_, i) { return i; }), seed);
+  S.test.i = 0; S.test.a = []; S.test.done = false; save();
+}
+R.test = function () {
+  var T = S.test, n = TEST_N, h = '';
+  if (!T || !T.order) {
+    $('#a-test').innerHTML = '<p>Osem otázok, po jednej, s vysvetlením. Do známky sa počíta prvý pokus, potom si test môžeš zopakovať.</p><div class="row mt"><button class="btn" data-a="tStart">Začať test (8 otázok)</button></div>';
+    return;
+  }
+  var dots = '<div class="tprog" aria-hidden="true">' + T.order.map(function (x, k) {
+    var a = T.a[k]; return '<i class="' + (a == null ? (k === T.i && !T.done ? 'cur' : '') : a === 0 ? 'ok' : 'no') + '"></i>';
+  }).join('') + '</div>';
+  if (T.done) {
+    var s = T.a.filter(function (a) { return a === 0; }).length, f = T.first.filter(Boolean).length;
+    h = '<div class="tcard">' + dots + '<div class="row"><span class="grade">' + Math.round(f / n * 100) + ' %</span><div><h3>Prvý pokus: ' + f + ' z ' + n + ' – ' + gradeOf(Math.round(f / n * 100))[1] + '</h3>' +
+      '<p class="small">Do známky sa počíta prvý pokus. Tento pokus: ' + s + ' z ' + n + '.</p></div></div>' +
+      '<div class="row mt"><button class="btn ghost small-b" data-a="tStart">Precvičiť znova</button></div></div>';
+    $('#a-test').innerHTML = h; return;
+  }
+  var qi = T.order[T.i], q = TESTQ[qi], a = T.a[T.i];
+  h = '<div class="tcard">' + dots + '<div class="ttop">Otázka ' + (T.i + 1) + ' / ' + n + '</div><p class="tq">' + esc(q.q) + '</p>' + mcq('tq' + qi + '_' + T.round, q, a, 'tAns');
+  if (a != null) h += '<div class="row mt"><button class="btn" data-a="tNext">' + (T.i + 1 < n ? 'Ďalšia otázka' : 'Vyhodnotiť') + '</button></div>';
+  $('#a-test').innerHTML = h + '</div>';
+};
+A.tStart = function () { testInit(); rr('test'); };
+A.tAns = function (el) {
+  var T = S.test; if (!T || T.done || T.a[T.i] != null || el.getAttribute('aria-disabled') === 'true') return;
+  T.a[T.i] = +el.getAttribute('data-v'); save(); rr('test');
+  var b = $('#a-test [data-a="tNext"]'); if (b) b.focus({preventScroll:true});
+};
+A.tNext = function () {
+  var T = S.test; if (T.a[T.i] == null) return;
+  if (T.i + 1 < T.order.length) { T.i++; save(); rr('test'); var o = $('#a-test .opt'); if (o) o.focus({preventScroll:true}); return; }
+  T.done = true;
+  if (!T.first) {
+    T.first = T.order.map(function (x, k) { return T.a[k] === 0; });
+    addXP(T.first.filter(Boolean).length * 10, 'test');
+    renderPath();
+  }
+  save(); rr('test'); rr('final'); rr('game');
+};
+
+/* ===== S3: result ===== */
+function slug(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'ziak'; }
+function resultObj() {
+  var g = gradeOf(totalPct());
+  var o = { lesson:LESSON, name:S.name.trim(), cls:S.cls.trim(), date:new Date().toISOString().slice(0, 10), active_s:S.time.total, per_section_s:S.time.per,
+    sections_done:reqDone(), sections_total:4, tasks_pct:taskPct(), test_pct:testPct(), time_pct:timePct(), total_pct:totalPct(), grade:g[0], grade_name:g[1],
+    tasks:S.pts, test_first:S.test && S.test.first ? S.test.first.map(function (x) { return x ? 1 : 0; }) : null, paint_steps:stepsDone() };
+  o.code = checksum(o); return o;
+}
+R.final = function () {
+  var g = gradeOf(totalPct()), testDone = !!(S.test && S.test.first);
+  var h = '<div class="form"><label>Meno a priezvisko<input data-in="name" value="' + esc(S.name) + '" autocomplete="off"></label><label>Trieda<input data-in="cls" value="' + esc(S.cls) + '" placeholder="napr. II.A" autocomplete="off"></label></div>' +
+    '<table class="sum"><tr><td>Aktívny čas na stránke</td><td id="sumTime">' + fmt(S.time.total) + ' min</td></tr>' +
+    '<tr><td>Hotové povinné šanóny</td><td>' + reqDone() + ' / 4</td></tr>' +
+    '<tr><td>Kroky v Skicári (len pre informáciu)</td><td>' + stepsDone() + ' / ' + STEPS.length + '</td></tr>' +
+    '<tr><td>Test (prvý pokus) · 40 %</td><td>' + (testDone ? testPct() + ' %' : 'ešte nie') + '</td></tr>' +
+    '<tr><td>Úlohy (body na prvý pokus) · 40 %</td><td>' + taskPct() + ' %</td></tr>' +
+    '<tr><td>Aktívny čas · 20 %</td><td>' + timePct() + ' %</td></tr>' +
+    '<tr><th>Spolu</th><td>' + totalPct() + ' % · <span class="grade" style="font-size:1rem;padding:0 8px">' + g[0] + '</span> ' + g[1] + '</td></tr></table>' +
+    '<div class="row mt"><button class="btn" data-a="dl"' + (testDone ? '' : ' disabled') + '><svg class="i"><use href="#i-down"/></svg>Stiahnuť výsledok</button>' +
+    (testDone ? '' : '<span class="small">Najprv dokonči test.</span>') + (S.dl ? '<span class="small">Stiahnuté. Ak treba, môžeš stiahnuť znova.</span>' : '') + '</div>' +
+    (IN_FRAME ? '<p class="small mt">V tomto okne sa súbor nemusí dať stiahnuť. Na hodine používaj súbor od učiteľa.</p>' : '') +
+    '<div class="note mt"><b>Odovzdaj dva súbory:</b> výsledok (<span class="mono">.json</span>) a svoje logo <span class="mono">logo_priezvisko.png</span>.</div>' +
+    '<div class="cert" id="cert"><p class="small">Informatika · Sekunda · Gymnázium Ivana Kraska</p><h3>Certifikát</h3><p>Skicár: dokončíme logo</p><div class="nm">' + esc(S.name || 'Tvoje meno') + '</div>' +
+    '<p>' + (S.cls ? esc(S.cls) + ' · ' : '') + rankOf(S.xp)[1] + ' · ' + S.xp + ' XP · ' + reqDone() + '/4 šanóny</p><p class="small">Miroslav Lajgút - Informatika - Sekunda</p></div>' +
+    '<div class="row mt">' + (IN_FRAME ? '<span class="small">Certifikát si odfoť alebo urob snímku obrazovky.</span>' : '<button class="btn ghost small-b" data-a="print">Vytlačiť certifikát</button>') + '</div>' +
+    '<div class="panel mt"><h3>Domáca úloha</h3><p style="margin:0">Ak logo nie je hotové, dokonči ho doma (Skicár je v každom Windowse) a odovzdaj <span class="mono">logo_priezvisko.png</span>. Kto má logo hotové, môže skúsiť <a href="#s6">bonus: logo do pozvánky</a>.</p></div>';
+  $('#a-final').innerHTML = h;
+};
+IN.name = function (el) { S.name = el.value.slice(0, 60); save(); var c = $('#cert .nm'); if (c) c.textContent = S.name || 'Tvoje meno'; };
+IN.cls = function (el) { S.cls = el.value.slice(0, 12); save(); };
+A.dl = function () {
+  if (!S.name.trim() || !S.cls.trim()) { toast('Vyplň meno aj triedu.'); var f = $('#a-final input'); if (f) f.focus(); return; }
+  if (!(S.test && S.test.first)) return;
+  if (!S.done.s4) markDone('s4');
+  S.dl = true; save();
+  var o = resultObj(), blob = new Blob([JSON.stringify(o, null, 2)], {type:'application/json'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = LESSON + '_' + slug(S.cls) + '_' + slug(S.name) + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('Súbor stiahnutý – odovzdaj ho spolu s logom.'); rr('final');
+};
+A.print = function () { if (!IN_FRAME) window.print(); };
+
+/* ===== S4: mini game ===== */
+var GTOOLS = ['shapes','fill','text','select','crop','undo'];
+var GN = {shapes:'Tvary', fill:'Vyplniť farbou', text:'Text', select:'Výber', crop:'Orezať', undo:'Ctrl + Z'};
+var GIC = {shapes:'t-shapes', fill:'t-fill', text:'t-text', select:'t-select', crop:'t-crop', undo:'t-undo'};
+var GITEMS = [
+  ['Nakresliť presný kruh','shapes'],['Nakresliť obdĺžnik','shapes'],['Nakresliť rovnú čiaru','shapes'],
+  ['Vyfarbiť vnútro kruhu','fill'],['Prefarbiť pozadie na žlto','fill'],['Zmeniť farbu hviezdy','fill'],
+  ['Napísať skratku GIK','text'],['Pridať do loga rok 2026','text'],
+  ['Posunúť knihu do stredu','select'],['Označiť časť loga na skopírovanie','select'],
+  ['Odstrániť prázdne okolie loga','crop'],['Nechať z obrázka len logo','crop'],
+  ['Vrátiť výplň, ktorá vytiekla','undo'],['Zrušiť omylom nakreslenú čiaru','undo']
+];
+var G = {on:false, t:0, list:[], i:0, sc:0, timer:null, fb:''};
+R.game = function () {
+  var el = $('#a-game');
+  if (!(S.test && S.test.first)) { el.innerHTML = '<div class="lockmsg"><svg class="i"><use href="#i-lock"/></svg> Mini hra sa odomkne po teste (šanón 4).</div>'; return; }
+  if (G.on) {
+    el.innerHTML = '<div class="arena"><div class="gbar"><i id="gbar" style="width:' + (G.t / 450 * 100) + '%"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><b>Body: ' + G.sc + '</b><span class="small" id="gsec">' + Math.ceil(G.t / 10) + ' s</span></div>' +
+      '<p class="gq">' + esc(G.list[G.i][0]) + '</p><div class="gtools">' + GTOOLS.map(function (k) { return '<button class="tool" data-a="gAns" data-v="' + k + '"><svg aria-hidden="true"><use href="#' + GIC[k] + '"/></svg>' + GN[k] + '</button>'; }).join('') + '</div><p class="small mt" style="min-height:1.4em">' + G.fb + '</p></div>';
+    return;
+  }
+  el.innerHTML = '<div class="arena"><p class="gq">Rýchly nástroj</p><p>Máš 45 sekúnd. Za správny nástroj +1, za chybný −1.</p>' +
+    (S.game.best != null ? '<p><b>Tvoj rekord: ' + S.game.best + '</b> · odohrané hry: ' + S.game.played + '</p>' : '') +
+    '<div class="row" style="justify-content:center"><button class="btn" data-a="gStart">' + (S.game.played ? 'Hrať znova' : 'Štart') + '</button></div></div>';
+};
+A.gStart = function () {
+  G.on = true; G.t = 450; G.sc = 0; G.i = 0; G.fb = '';
+  G.list = shuffle(GITEMS, 'g' + Date.now()).concat(shuffle(GITEMS, 'h' + Date.now()));
+  clearInterval(G.timer);
+  G.timer = setInterval(function () {
+    G.t--; var b = $('#gbar'); if (b) b.style.width = (G.t / 450 * 100) + '%';
+    if (G.t % 10 === 0) { var s = $('#gsec'); if (s) s.textContent = Math.ceil(G.t / 10) + ' s'; }
+    if (G.t <= 0) gEnd();
+  }, 100);
+  rr('game'); var w = $('#a-game .tool'); if (w) w.focus({preventScroll:true});
+};
+A.gAns = function (el) {
+  if (!G.on) return; var it = G.list[G.i], v = el.getAttribute('data-v'), ok = v === it[1];
+  if (ok) { G.sc++; G.fb = '✓ ' + it[0] + ' → ' + GN[it[1]]; } else { G.sc = Math.max(0, G.sc - 1); G.fb = '✗ ' + it[0] + ': správne je ' + GN[it[1]] + '.'; }
+  G.i = (G.i + 1) % G.list.length;
+  rr('game'); var b = $('#a-game [data-v="' + v + '"]'); if (b) b.focus({preventScroll:true});
+};
+function gEnd() {
+  clearInterval(G.timer); G.on = false;
+  var first = !S.game.played; S.game.played++; S.game.best = Math.max(S.game.best || 0, G.sc); save();
+  if (first) { addXP(G.sc * 3, 'mini hra'); markDone('s5'); } else toast('Hra skončila: ' + G.sc + ' bodov.');
+  rr('game');
+}
+
+/* ===== S5: bonus ===== */
+R.bonus = function () {
+  $('#a-bonus').innerHTML = [
+    'Otvor svoju pozvánku vo Worde (alebo nový prázdny dokument a napíš nadpis Pozvánka na Deň otvorených dverí).',
+    'Klikni tam, kam chceš logo dať, a vyber <b>Vložiť → Obrázky → Toto zariadenie</b>. Nájdi <span class="mono">logo_priezvisko.png</span>.',
+    'Logo zmenši ťahaním za <b>roh</b> obrázka.',
+    'Pri obrázku klikni na <b>Možnosti rozloženia</b> alebo <b>Zalomiť text</b> a vyber <b>Štvorec</b>, aby text obtekal okolo loga.',
+    'Ulož pozvánku cez <kbd>Ctrl + S</kbd>.'
+  ].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+};
+
+/* ===== team ===== */
+var TEAM = [
+  {id:'kubo', n:'Kubo', r:'kreslí logo', skin:'#D9A47A', hair:'#3A2A1A', shirt:'var(--peach)', go:'s1', q:'Náčrt mám, ale pri kreslení sa vždy niečo pokazí. Ako to opravím bez toho, aby som začínal odznova?'},
+  {id:'ema', n:'Ema', r:'píše pozvánku', skin:'#F2C9A0', hair:'#6B3E1F', shirt:'var(--sky)', go:'s2', q:'Kreslime spolu krok za krokom. Hlavne si logo hneď na začiatku ulož!'},
+  {id:'samo', n:'Samo', r:'zbiera súbory', skin:'#E0AC7E', hair:'#1E1B3A', shirt:'var(--lime)', go:'s4', q:'Od každého potrebujem logo PNG so správnym názvom a výsledkový súbor.'},
+  {id:'lea', n:'Lea', r:'skladá pozvánku', skin:'#F5D3B5', hair:'#C2410C', shirt:'var(--rose)', go:'s6', q:'Keď bude logo hotové, vložíme ho do pozvánky vo Worde. To už vieme!'}
+];
+var teamSel = null;
+function ava(m) {
+  return '<svg class="ava" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="var(--paper2)" stroke="var(--line)" stroke-width="2"/>' +
+    '<path d="M12 56 Q14 40 30 40 Q46 40 48 56 Z" fill="' + m.shirt + '" stroke="var(--line)" stroke-width="2"/>' +
+    '<circle cx="30" cy="26" r="12" fill="' + m.skin + '" stroke="var(--line)" stroke-width="2"/>' +
+    (m.id === 'ema' || m.id === 'lea' ? '<path d="M17 28 Q16 11 30 12 Q44 11 43 28 Q42 18 30 18 Q20 18 17 28 Z M17 26 L15 40 L20 38 Z M43 26 L45 40 L40 38 Z" fill="' + m.hair + '"/>' : '<path d="M18 24 Q18 12 30 12 Q42 12 42 24 Q38 17 30 18 Q22 17 18 24 Z" fill="' + m.hair + '"/>') +
+    '<circle cx="25.5" cy="27" r="1.6" fill="#1E1B3A"/><circle cx="34.5" cy="27" r="1.6" fill="#1E1B3A"/><path d="M26 32 Q30 35 34 32" fill="none" stroke="#1E1B3A" stroke-width="1.6" stroke-linecap="round"/></svg>';
+}
+function renderTeam() {
+  $('#team').innerHTML = TEAM.map(function (m) { return '<button class="member" data-a="mem" data-v="' + m.id + '" aria-pressed="' + (teamSel === m.id) + '">' + ava(m) + '<b>' + m.n + '</b><small>' + m.r + '</small></button>'; }).join('');
+  var m = TEAM.filter(function (x) { return x.id === teamSel; })[0], b = $('#bubble');
+  if (!m) { b.hidden = true; return; }
+  var s = SECS.filter(function (x) { return x.id === m.go; })[0];
+  b.hidden = false; b.innerHTML = ava(m) + '<div><q>' + esc(m.q) + '</q><br><a class="go" href="#' + m.go + '">Šanón ' + s.n + ': ' + esc(s.name) + ' →</a></div>';
+}
+A.mem = function (el) { var v = el.getAttribute('data-v'); teamSel = teamSel === v ? null : v; renderTeam(); };
+
+/* ===== teacher panel ===== */
+var resRows = [], resetArm = false;
+function teacherHTML() {
+  var rows = [
+    ['0 – 1', 'Spustenie súboru a Skicára, náčrt loga z minulej hodiny na lavici. Pravidlo: „Žltý rámček = zapisujem do pracovného listu.“'],
+    ['1 – 6', 'Šanón 1: nástroje na opravy (Výber, Orezať, Zmeniť veľkosť, Otočiť, Ctrl + Z, Vyplniť farbou) a pravda/mýtus o pixeloch. Úloha 1 na PL.'],
+    ['6 – 15', 'Šanón 2: kreslenie loga v skutočnom Skicári podľa 8 krokov, rozhodnutie o uložení (PNG, názov). Úloha 2 na PL.'],
+    ['15 – 19', 'Šanón 3: simulácia 64 px vs. 512 px (hypotéza v obálke), hodnotiaca karta loga podľa 3 pravidiel. Úloha 3 na PL.'],
+    ['19 – 24', 'Šanón 4: test 8 otázok, meno, trieda, stiahnuť výsledok, odovzdať JSON + logo PNG.'],
+    ['24 – 25', 'Mini hra „Rýchly nástroj“ (len XP). Domáca úloha: dokončiť logo; bonus logo do pozvánky.']
+  ];
+  var talk = [
+    ['Úvod', '„Minule sme logo navrhli, dnes ho nakreslíme naostro.“ Ukážte na projektore Skicár a kde sú nástroje na úpravy (podržaním myši nad ikonou sa ukáže názov).'],
+    ['Šanón 1', 'Kľúčová myšlienka: v Skicári sa nakreslený tvar alebo text po kliknutí mimo zmení na pixely. Kým je okolo neho rámik, dá sa upravovať. Potom pomôže už len Ctrl + Z alebo prekreslenie.'],
+    ['Šanón 2', 'Prvý krok je uloženie (Uložiť ako → PNG, logo_priezvisko), potom už len Ctrl + S. Poradie: tvar → výplň → symbol → text → úpravy → orezanie → uložiť. Pri pochôdzke strážte obrys s medzerou pri výplni.'],
+    ['Šanón 3', 'Obrázok je štvorcová sieť: 64 × 64 = 4 096 pixelov, 512 × 512 = 262 144. Zmenšiť sa dá bez problémov, zväčšiť bez straty nie, preto kreslíme hneď dosť veľké. Hodnotiaca karta: jednoduché, čitateľné v malom, zapamätateľné.'],
+    ['Šanón 4', 'Odovzdávajú sa dva súbory: výsledok JSON a logo PNG (napr. do jednej úlohy v EduPage).']
+  ];
+  var warm = [
+    'Ako odstrániš prázdne okolie loga? (Výberom označím logo a dám Orezať.)',
+    'Výplň vytiekla. Čo urobíš? (Ctrl + Z a dokreslím medzeru v obryse.)',
+    'Prečo sa malé logo po zväčšení rozkockuje? (Je z pixelov, pri zväčšení sa len zväčšia.)',
+    'Prečo logo ukladáme ako PNG, a nie JPEG? (PNG ostane ostré, JPEG môže rozmazať okraje písmen.)',
+    'Ako vložíš logo do dokumentu vo Worde? (Vložiť → Obrázky → Toto zariadenie.)'
+  ];
+  return '<div class="tp" role="dialog" aria-modal="true" aria-labelledby="tph"><div class="row" style="justify-content:space-between"><h2 id="tph">Pre učiteľa</h2><button class="btn ghost small-b" data-a="tClose">Zavrieť</button></div>' +
+    '<p class="small">Miroslav Lajgút - Informatika - Sekunda · 3.1 Tvorba loga školy v Skicári – dokončenie · plán na 25 min</p>' +
+    '<div class="row mt"><button class="btn small-b sky" data-a="board">' + (document.documentElement.classList.contains('board') ? 'Vypnúť' : 'Zapnúť') + ' režim tabule</button></div>' +
+    '<h3>Ciele</h3><ul><li>Žiak použije nástroje Výber, Orezať, Zmeniť veľkosť, Otočiť a krok Späť na opravu obrázka.</li><li>Žiak vysvetlí, prečo sa rastrový obrázok pri zväčšení rozkockuje a prečo text v Skicári nejde neskôr upraviť.</li><li>Žiak nakreslí logo podľa náčrtu v správnom poradí krokov.</li><li>Žiak uloží obrázok vo formáte PNG s vhodným názvom a odovzdá ho.</li><li>Žiak vypočíta počet pixelov obrázka a vysvetlí, prečo logo kreslíme dosť veľké.</li></ul>' +
+    '<h3>Súvis so štandardom</h3><ul>' +
+    '<li><b>Reprezentácie a nástroje – práca s grafikou</b> (ŠVP Informatika, gymnázium s 8-ročným programom): používať nástroje grafického editora na tvorbu a úpravu obrázka; obrázok ako štvorcová sieť farebných bodov (rastrový obrázok); kreslenie geometrických tvarov, vyfarbovanie, výber a jeho úpravy; navrhnúť a dodržať postupnosť grafických operácií.</li>' +
+    '<li><b>Práca so súbormi:</b> uložiť obrázok v grafickom formáte, vhodne pomenovať súbor.</li>' +
+    '<li>Formulácie sú zhrnuté zo ŠVP ŠPÚ – <b>overte</b> presné znenie vo vašom TVVP. Porovnanie PNG a JPEG je len na úrovni „ktorý je na logo lepší“; kompresiu do hĺbky neberieme.</li>' +
+    '<li><b>Upozornenie k TVVP</b> (z minulej hodiny): vo vašom TVVP je logo naplánované v <b>Inkscape</b>, v EduPage v <b>Skicári</b>. Táto hodina je pre Skicár – <b>overte</b>, či plán sedí.</li></ul>' +
+    '<h3>Priebeh (25 min)</h3><div class="tscroll"><table class="tt"><tr><th>Min</th><th>Činnosť</th></tr>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') + '</table></div>' +
+    '<p class="small">Keď sa nestíha: pravdu/mýtus v šanóne 1 povedzte ústne, kreslenie neskracujte – logo sa dá dokončiť doma. Test a stiahnutie výsledku nevynechávajte.</p>' +
+    '<h3>Čo povedať pri výklade</h3><ul>' + talk.map(function (x) { return '<li><b>' + x[0] + ':</b> ' + x[1] + '</li>'; }).join('') + '</ul>' +
+    '<h3>Rozcvička na ďalšiu hodinu (5 min)</h3><p>Ústne, rýchla päťka:</p><ol>' + warm.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ol>' +
+    '<h3>Hodnotenie</h3><p>Známka zo stránky: test 40 % (8 otázok, prvý pokus) + úlohy šanónov 1 – 3 spolu 40 % (15 b na prvý pokus) + aktívny čas 20 % (100 % = 10 min). Aktívny čas meria len prácu <b>na stránke</b>; keď žiak kreslí v Skicári, nebeží. Preto je cieľ 10 minút, nie 15. Kroky v Skicári si žiak odškrtáva sám, do známky sa nepočítajú, v tabuľke ich vidíte v stĺpci Kroky. Mini hra a bonus sa nepočítajú. Stupnica INF: 90 / 75 / 50 / 25 %.</p><p>Pracovný list: 3 úlohy, 20 b (kľúč je samostatný súbor).</p>' +
+    '<p>Samotné <b>logo PNG</b> odporúčame hodnotiť zvlášť, napr. 3 pravidlá × 2 b: jednoduché (najviac 3 farby), čitateľné aj v malom, zapamätateľné (jeden symbol).</p>' +
+    '<h3>Výsledky triedy</h3>' + (IN_FRAME ? '<p class="small">V tomto okne (Claude) sa súbory nedajú stiahnuť – na spracovanie výsledkov otvorte učiteľský súbor alebo žiacky súbor s #ucitel.</p>' : '') +
+    '<p><label class="btn small-b ghost" style="cursor:pointer">Načítať súbory žiakov (.json)<input type="file" accept=".json,application/json" multiple data-file="res" hidden></label> <button class="btn small-b" data-a="csv"' + (resRows.length ? '' : ' disabled') + '>Stiahnuť tabuľku (CSV pre Excel)</button></p><div id="resTable" class="tscroll">' + resTable() + '</div>' +
+    '<h3>Tipy</h3><ul><li>V žiackom súbore tlačidlo Pre učiteľa nie je. Panel otvoríte <b>5 rýchlymi kliknutiami na logo</b> vľavo hore alebo adresou končiacou <b>#ucitel</b>.</li>' +
+    '<li>Aktívny čas beží len vtedy, keď je stránka viditeľná, má fokus a žiak za poslednú minútu klikol, písal alebo posúval.</li>' +
+    '<li>Názvy nástrojov v Skicári sa podľa verzie líšia (napr. Zmeniť veľkosť / Zmeniť veľkosť a zošikmiť, Vyplniť farbou / Farebná výplň, preklopenie je v ponuke Otočiť). Pred hodinou otvorte Skicár na školskom PC a <b>overte</b> ich.</li>' +
+    '<li>Žiaci potrebujú vedľa seba stránku aj Skicár: na menšej obrazovke prepínajú cez Alt + Tab.</li></ul>' +
+    '<h3>Vymazať postup na tomto zariadení</h3><p class="small">Na spoločných počítačoch medzi triedami. Zmaže XP aj odpovede.</p><div class="row">' +
+    (resetArm ? '<button class="btn coral small-b" data-a="reset2">Áno, naozaj vymazať</button><button class="btn ghost small-b" data-a="reset0">Zrušiť</button>' : '<button class="btn ghost small-b" data-a="reset1">Vymazať postup…</button>') + '</div>' +
+    '<h3>Zdroje</h3><ul><li>Hodina „Od textu k logu: opakovanie a Skicár“ (5. 12. 2026) – náčrt loga, nástroje, poradie krokov.</li><li>Microsoft: Kreslite, tvorte a upravujte v Skicári – microsoft.com/sk-sk/windows/paint (december 2026).</li><li>ŠPÚ: ŠVP Informatika – gymnázium s osemročným vzdelávacím programom.</li></ul></div>';
+}
+function resTable() {
+  if (!resRows.length) return '<p class="small">Zatiaľ nič nenačítané.</p>';
+  return '<table class="tt"><tr><th>Meno</th><th>Trieda</th><th>Akt. čas</th><th>Šanóny</th><th>Úlohy</th><th>Test</th><th>Čas</th><th>Spolu</th><th>Známka</th><th>Kroky</th><th>Kontrola</th></tr>' +
+    resRows.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.cls) + '</td><td>' + fmt(r.active_s) + '</td><td>' + r.sections_done + '/4</td><td>' + r.tasks_pct + ' %</td><td>' + r.test_pct + ' %</td><td>' + r.time_pct + ' %</td><td>' + r.total_pct + ' %</td><td>' + r.grade + '</td><td>' + (r.paint_steps != null ? r.paint_steps + '/8' : '–') + '</td><td>' + r._chk + '</td></tr>'; }).join('') + '</table>';
+}
+function openTeacher() { var p = $('#tpanel'); p.innerHTML = teacherHTML(); p.hidden = false; var c = p.querySelector('[data-a="tClose"]'); if (c) c.focus(); }
+function closeTeacher() { $('#tpanel').hidden = true; if (false) history.replaceState(null, '', location.pathname + location.search); }
+A.teacher = openTeacher; A.tClose = closeTeacher;
+A.board = function () { document.documentElement.classList.toggle('board'); openTeacher(); };
+A.reset1 = function () { resetArm = true; openTeacher(); };
+A.reset0 = function () { resetArm = false; openTeacher(); };
+A.reset2 = function () { resetArm = false; try { localStorage.removeItem(KEY); } catch (e) {} S = fresh(); fixFb = null; renderAll(); openTeacher(); toast('Postup vymazaný.'); };
+function loadResults(files) {
+  var arr = Array.prototype.slice.call(files), left = arr.length;
+  arr.forEach(function (f) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var o = JSON.parse(rd.result);
+        o._chk = o.lesson !== LESSON ? 'iná hodina' : checksum(o) === o.code ? 'OK' : 'upravený';
+        resRows = resRows.filter(function (r) { return !(r.name === o.name && r.cls === o.cls); }); resRows.push(o);
+      } catch (e) { toast('Súbor ' + f.name + ' sa nedá načítať.'); }
+      if (--left === 0) { resRows.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), 'sk'); }); openTeacher(); }
+    };
+    rd.readAsText(f);
+  });
+}
+A.csv = function () {
+  if (!resRows.length) return;
+  var head = ['Meno','Trieda','Aktívny čas (min)','Šanóny','Úlohy %','Test %','Čas %','Spolu %','Známka','Kroky v Skicári','Kontrola'];
+  var lines = [head.join(';')].concat(resRows.map(function (r) {
+    return [r.name, r.cls, (r.active_s / 60).toFixed(1).replace('.', ','), r.sections_done + '/4', r.tasks_pct, r.test_pct, r.time_pct, r.total_pct, r.grade, r.paint_steps != null ? r.paint_steps + '/8' : '', r._chk]
+      .map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(';');
+  }));
+  var blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'vysledky_' + LESSON + '.csv'; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+A.theme = function () {
+  var dark = S.theme ? S.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  S.theme = dark ? 'light' : 'dark'; save(); applyTheme();
+};
+
+/* ===== delegation ===== */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-a]'); if (!el) { if (e.target.id === 'tpanel') closeTeacher(); return; }
+  var fn = A[el.getAttribute('data-a')]; if (fn) { if (el.tagName === 'A') e.preventDefault(); fn(el, e); }
+});
+document.addEventListener('change', function (e) {
+  var el = e.target;
+  if (el.getAttribute('data-ch') && CH[el.getAttribute('data-ch')]) CH[el.getAttribute('data-ch')](el);
+  if (el.getAttribute('data-file') === 'res' && el.files && el.files.length) loadResults(el.files);
+});
+document.addEventListener('input', function (e) { var k = e.target.getAttribute('data-in'); if (k && IN[k]) IN[k](e.target); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#tpanel').hidden) closeTeacher(); });
+
+var brandClicks = [];
+$('#brand').addEventListener('click', function () {
+  var now = Date.now(); brandClicks = brandClicks.filter(function (t) { return now - t < 2000; }); brandClicks.push(now);
+  if (false) { brandClicks = []; openTeacher(); }
+});
+function onHash() { if (false) openTeacher(); renderHeader(); }
+window.addEventListener('hashchange', onHash);
+function renderHeader() { $('#teachBtn').hidden = STUDENT; }
+
+/* ===== init ===== */
+function renderAll() {
+  applyTheme(); renderHeader(); renderXP(); renderPath(); renderStamps(false); renderTimers(); renderTeam();
+  ['fix','myth','steps','save','size','card','test','final','game','bonus'].forEach(rr);
+}
+load(); renderAll();
+if (false) openTeacher();
+setInterval(tick, 1000);
+window.addEventListener('beforeunload', save);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') save(); });
+setInterval(function () { var s = $('#sumTime'); if (s) s.textContent = fmt(S.time.total) + ' min'; }, 5000);
+
+})();
+</script>
+<div class="ml-author" style="font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:14px 16px 18px;opacity:.75;color:inherit">© 2026 Miroslav Lajgút · Informatika · Gymnázium Ivana Kraska – Ivan Krasko Gimnázium a Obchodná akadémia – Kereskedelmi Akadémia, Rimavská Sobota<br>Všetky práva vyhradené · Použitie len so súhlasom autora · <a href="../" style="color:inherit">Všetky hodiny</a></div>
+</body>
+</html>
