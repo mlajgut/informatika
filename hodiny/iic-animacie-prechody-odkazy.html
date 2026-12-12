@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Miroslav Lajgút">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Animációk, áttűnések, hiperhivatkozások · Animácie, prechody, hypertextové odkazy</title>
+<meta name="claude:search" content="Interaktívna dvojjazyčná (HU/SK) hodina informatiky pre II.C: animácie, prechody snímok a hypertextové odkazy v PowerPointe. Prihlásenie menom, triedou a PIN-om, simulátor prechodov, časovanie animácií, interaktívne menu s odkazmi, test a mini hra. Štýl kancelárskeho stola so šanónmi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --desk:#EEF0F8;--paper:#FFFFFF;--paper2:#F6F7FC;--ink:#1D1B36;--muted:#55526F;--line:#1D1B36;--hair:#D3D6E6;--soft:#E4E7F5;--shadow:#1D1B36;
+  --ppt:#C43E1C;--anim:#7E47DB;--link:#1F6FD1;
+  --sun:#FFC93C;--mint:#2EC4B6;--coral:#FF8A80;--sky:#62D2F3;--lilac:#CDAEF7;--peach:#FFB98F;--lime:#C3E670;--rose:#F8AED3;
+  --on-bright:#1D1B36;
+  --ok:#11743C;--okbg:#DCF2E4;--bad:#BF2830;--badbg:#FBE3E3;--warn:#8A5700;--warnbg:#FFF0C9;--stamp:#C3233F;
+  --fh:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --fb:"Nunito","Segoe UI",system-ui,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --ppt:#FF9A7A;--anim:#BC9BFF;--link:#8AB8FF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --ppt:#FF9A7A;--anim:#BC9BFF;--link:#8AB8FF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{font-size:17px;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 128px)}
+html.board{font-size:20px}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--fb);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.15;margin:0;text-wrap:balance;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.18em}
+.mono{font-family:var(--fm);font-size:.92em}
+.sk{font-weight:600;color:var(--muted);font-size:.92em}
+kbd{font-family:var(--fh);font-weight:600;font-size:.92em;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:7px;padding:0 .45em;white-space:nowrap}
+.ui{font-weight:800;background:var(--soft);border-radius:6px;padding:0 .3em;white-space:nowrap}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:var(--paper);border-bottom:3px solid var(--line)}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-block:9px 6px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0;border:0;background:none;padding:0;text-align:left;color:var(--ink)}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-family:var(--fh);font-weight:700;font-size:1.06rem;line-height:1.1}
+.brand small{display:block;font-size:.76rem;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.xp{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:4px 10px 4px 6px;background:var(--paper2);font-weight:800;font-size:.86rem;font-variant-numeric:tabular-nums}
+.xp-rank{font-family:var(--fh);font-weight:600;background:var(--sun);color:var(--on-bright);border-radius:8px;padding:1px 8px;white-space:nowrap}
+.xp-num b{font-family:var(--fh);font-size:1.05rem}
+.xp-bar{width:64px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--hair)}
+.xp-bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .5s}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:5px 10px;font-weight:800;font-size:.85rem;min-height:36px;color:var(--ink)}
+.iconbtn.sq{width:38px;justify-content:center;padding:0}
+.langsw{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.langsw button{border:0;background:var(--paper);padding:5px 9px;font-weight:800;font-size:.82rem;min-height:32px;color:var(--ink)}
+.langsw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.path{display:flex;gap:6px;overflow-x:auto;padding-block:2px 9px;scrollbar-width:thin}
+.path a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:.82rem;padding:3px 10px 3px 3px;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
+.path a .n,.plan a .n{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--c);color:var(--on-bright);font-family:var(--fh);font-weight:600;font-size:.82rem}
+.path a.done{background:color-mix(in srgb,var(--ok) 12%,var(--paper));border-color:var(--ok)}
+.path a.done .n{background:var(--ok);color:var(--paper)}
+.path a.locked{opacity:.55}
+@media (max-width:640px){.brand .bt{display:none}.xp-bar{display:none}.top-row{gap:6px}}
+/* hero */
+main{padding-block:26px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+.kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hero h1{font-weight:700;font-size:clamp(2rem,5.4vw,3.3rem);letter-spacing:-.02em}
+.hero .h1b{display:block;font-size:.46em;font-weight:600;letter-spacing:0;margin-top:6px}
+.hero .h1b .a{color:var(--ppt)}.hero .h1b .b{color:var(--anim)}.hero .h1b .c{color:var(--link)}
+.story{font-size:1.08rem;max-width:62ch;margin-top:14px}
+.hero-art{width:100%;max-width:420px;height:auto;justify-self:center;overflow:visible}
+.ha-float{animation:float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ha-float.f2{animation-delay:-1.6s}.ha-float.f3{animation-delay:-3.2s}
+@keyframes float{50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team-h{font-family:var(--fh);font-weight:600;font-size:1.05rem;margin:22px 0 10px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.member{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 6px 9px;text-align:center;color:var(--ink)}
+.member .ava{width:58px;height:58px}
+.member b{font-family:var(--fh);font-weight:600;font-size:1.02rem}
+.member small{font-size:.76rem;font-weight:800;color:var(--muted);line-height:1.2}
+.member[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 28%,var(--paper));box-shadow:3px 3px 0 var(--shadow)}
+.bubble{margin-top:12px;border:2px solid var(--line);border-radius:16px;background:var(--paper);padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.bubble .ava{width:46px;height:46px;flex:none}
+.bubble q{font-family:var(--fh);font-weight:500;font-size:1.1rem;quotes:"„" "”"}
+.bubble .go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:800;font-size:.86rem;color:var(--muted);text-decoration:none;border-bottom:2px dotted var(--hair)}
+.goals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:26px}
+.panel{border:2px solid var(--line);border-radius:18px;background:var(--paper);padding:16px 18px}
+.panel h3{font-size:1.15rem;margin-bottom:8px}
+.goals ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.plan{display:flex;flex-wrap:wrap;gap:6px}
+.plan a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:2px solid var(--line);border-radius:10px;padding:3px 9px 3px 3px;font-weight:800;font-size:.84rem;background:var(--paper)}
+.plan a em{font-style:normal;color:var(--muted);font-weight:700}
+.plan-note{font-size:.86rem;color:var(--muted);margin-top:8px}
+/* folders */
+.lvl{position:relative;margin-top:62px;background:var(--paper);border:3px solid var(--line);border-radius:0 22px 22px 22px;box-shadow:7px 7px 0 var(--shadow);padding:22px 24px 26px}
+.lvl-tab{position:absolute;left:-3px;bottom:100%;display:flex;align-items:center;gap:9px;background:var(--c);color:var(--on-bright);border:3px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:5px 16px 4px 6px;font-family:var(--fh);font-weight:600;font-size:1rem;max-width:calc(100% - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvl-tab .n{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:700;flex:none}
+.stamp{position:absolute;right:20px;top:-26px;transform:rotate(-7deg);border:3px solid var(--stamp);color:var(--stamp);background:color-mix(in srgb,var(--paper) 88%,transparent);font-family:var(--fh);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:1rem;padding:2px 12px;border-radius:9px;pointer-events:none}
+.stamp.new{animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{0%{transform:rotate(-7deg) scale(2.4);opacity:0}60%{opacity:1}100%{transform:rotate(-7deg) scale(1)}}
+.lvl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 18px;flex-wrap:wrap}
+.lvl-ttl{min-width:0;flex:1 1 420px}
+.lvl-head h2{font-size:clamp(1.45rem,3.4vw,2rem)}
+.lead{color:var(--muted);max-width:70ch;margin-top:8px;font-size:1.02rem}
+.tchip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--paper2);border-radius:10px;padding:4px 10px;font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
+.tchip em{font-style:normal;background:var(--c);color:var(--on-bright);border-radius:6px;padding:0 6px;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+.lockmsg{margin-top:14px;padding:12px 14px;border:2px dashed var(--hair);border-radius:14px;font-weight:700;color:var(--muted)}
+/* activities */
+.act{border-top:2px dashed var(--hair);padding-top:20px;margin-top:22px}
+.act-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.act-h h3{font-size:1.22rem}
+.kind{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.how{color:var(--muted);font-size:.94rem;margin:0 0 12px;max-width:75ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mt{margin-top:14px}
+.small{font-size:.88rem;color:var(--muted)}
+.wl{border:2px dashed var(--warn);background:var(--warnbg);border-radius:14px;padding:10px 14px;margin:18px 0 0;font-weight:700}
+.wl b{font-family:var(--fh);font-weight:600;margin-right:6px}
+.note{border-left:6px solid var(--sky);background:color-mix(in srgb,var(--sky) 14%,var(--paper));border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0;max-width:80ch}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--fh);font-weight:600;font-size:1rem;border:3px solid var(--line);border-radius:12px;padding:7px 16px;background:var(--sun);color:var(--on-bright);box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.mint{background:var(--mint)}.btn.sky{background:var(--sky)}.btn.coral{background:var(--coral)}
+.btn.small-b{font-size:.9rem;padding:4px 11px;border-width:2px;box-shadow:2px 2px 0 var(--shadow)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* options */
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 13px;font-weight:700;color:var(--ink)}
+.opt:hover:not([aria-disabled="true"]){background:var(--paper2)}
+.opt .mk{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);font-family:var(--fh);font-weight:600;font-size:.85rem;background:var(--paper2)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.opt.no{background:var(--badbg);border-color:var(--bad)}
+.opt.no .mk{background:var(--bad);border-color:var(--bad);color:var(--paper)}
+.opt[aria-disabled="true"]{cursor:default}
+.opt[aria-disabled="true"]:not(.ok):not(.no){opacity:.6}
+.fb{margin-top:12px;padding:10px 14px;border-radius:12px;border:2px solid var(--hair);background:var(--paper2);font-weight:600;max-width:80ch}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb.warn{border-color:var(--warn);background:var(--warnbg)}
+.fb b{font-family:var(--fh);font-weight:600}
+/* sorting */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:46px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font-weight:800;color:var(--ink);font-size:.95rem;text-align:left}
+.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 35%,var(--paper));box-shadow:3px 3px 0 var(--shadow);transform:translate(-1px,-1px)}
+.chip.placed{border-color:var(--ok);cursor:default;font-size:.86rem;padding:3px 10px}
+.chip.missed{border-color:var(--warn)}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.zone{display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:left;border:3px dashed var(--zc,var(--line));border-radius:16px;padding:12px;min-height:120px;background:color-mix(in srgb,var(--zc,var(--soft)) 7%,var(--paper));color:var(--ink)}
+.zone.armed{border-style:solid;box-shadow:0 0 0 4px color-mix(in srgb,var(--zc,var(--sun)) 25%,transparent)}
+.zone h4{font-size:1.05rem}
+.zone .in{display:flex;flex-wrap:wrap;gap:6px}
+/* quiz rows */
+.qrow{border:2px solid var(--hair);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--paper2)}
+.qrow .q{font-weight:800;margin-bottom:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;margin-top:8px}
+.pair select,.sel{border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);font-weight:700;min-width:0;width:100%;color:var(--ink)}
+.pair select.ok,.sel.ok{border-color:var(--ok);background:var(--okbg)}.pair select.no,.sel.no{border-color:var(--bad);background:var(--badbg)}
+/* test */
+.tcard{border:3px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--paper2);max-width:760px}
+.tprog{display:flex;gap:5px;margin-bottom:12px}
+.tprog i{flex:1;height:8px;border-radius:99px;background:var(--soft)}
+.tprog i.ok{background:var(--ok)}.tprog i.no{background:var(--bad)}.tprog i.cur{background:var(--sun)}
+.ttop{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tq{font-family:var(--fh);font-size:1.25rem;font-weight:500;margin:6px 0 12px}
+.grade{display:inline-block;font-family:var(--fh);font-weight:700;font-size:1.4rem;border:3px solid var(--line);border-radius:12px;padding:2px 14px;background:var(--sun);color:var(--on-bright)}
+/* envelope */
+.env{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:680px}
+.sealed{display:flex;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px;background:var(--paper2);font-weight:800;max-width:680px}
+/* slide simulator */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:16px;align-items:start}
+.screen{position:relative;aspect-ratio:16/9;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#111;max-width:560px;width:100%}
+.slide{position:absolute;inset:0;background:#fff;color:#1D1B36;font-family:var(--fb)}
+.slide .st{position:absolute;left:6%;top:9%;font:700 clamp(14px,3.2vw,26px) var(--fh);color:#1D1B36}
+.slide .sp{position:absolute;left:6%;top:30%;font-size:clamp(11px,1.9vw,15px);font-weight:700;color:#55526F;max-width:52%}
+.screen .lg{position:absolute;display:grid;place-items:center;border-radius:50%;background:#C43E1C;color:#fff;font:700 clamp(10px,2vw,16px) var(--fh);border:3px solid #1D1B36}
+.slide.b2{background:#FFF7E6}
+.ctl{display:grid;gap:8px}
+.ctl h4{font-size:.95rem;margin-top:4px}
+.pick{border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:5px 10px;font-weight:800;font-size:.88rem;color:var(--ink);text-align:left}
+.pick[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 40%,var(--paper));box-shadow:2px 2px 0 var(--shadow)}
+.ribbon{display:flex;flex-wrap:wrap;gap:4px;border:2px solid var(--line);border-radius:10px 10px 0 0;background:var(--paper2);padding:4px 6px;max-width:560px}
+.ribbon span{font-size:.78rem;font-weight:800;padding:2px 8px;border-radius:6px;color:var(--muted)}
+.ribbon span.on{background:var(--ppt);color:#fff}
+/* timeline */
+.tl{display:grid;gap:10px;max-width:760px}
+.tlrow{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr);gap:8px;align-items:center;border:2px solid var(--hair);border-radius:12px;padding:8px 10px;background:var(--paper2)}
+.tlrow b{font-family:var(--fh);font-weight:600}
+.tlrow label{display:grid;gap:2px;font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pane{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;max-width:760px}
+.pane h4{font-size:.95rem;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-weight:700;font-size:.88rem}
+.track{position:relative;height:18px;background:var(--soft);border-radius:6px;overflow:hidden}
+.track i{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--anim)}
+.track i.d{background:repeating-linear-gradient(45deg,var(--hair) 0 4px,transparent 4px 8px)}
+.clk{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--sun);color:var(--on-bright);font-family:var(--fh);font-weight:700;font-size:.8rem;margin-right:6px;padding:0 4px}
+.playview{position:relative;aspect-ratio:16/9;flex:1 1 280px;max-width:420px;border:3px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;color:#1D1B36}
+.playview .o{position:absolute;opacity:0;transition:opacity .35s}
+.playview .o.on{opacity:1}
+/* link builder */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px}
+.mbtn{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;font-weight:800;text-align:left;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mbtn small{font-weight:700;color:var(--muted);font-size:.78rem}
+.mbtn.set{border-color:var(--link);background:color-mix(in srgb,var(--link) 10%,var(--paper))}
+.mbtn.ok{border-color:var(--ok);background:var(--okbg)}
+.mbtn[aria-pressed="true"]{box-shadow:3px 3px 0 var(--shadow)}
+.dlg{border:3px solid var(--line);border-radius:14px;background:var(--paper);max-width:620px;margin-top:12px;overflow:hidden}
+.dlg-h{background:var(--paper2);border-bottom:2px solid var(--line);padding:6px 12px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.dlg-b{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0}
+.dlg-side{display:grid;align-content:start;gap:4px;padding:8px;border-right:2px solid var(--hair);background:var(--paper2)}
+.dlg-side button{border:2px solid transparent;border-radius:8px;background:none;padding:6px 8px;font-weight:800;font-size:.86rem;text-align:left;color:var(--ink)}
+.dlg-side button[aria-pressed="true"]{border-color:var(--line);background:var(--paper)}
+.dlg-main{padding:10px 12px;display:grid;gap:8px;align-content:start}
+.dlg-main label{display:grid;gap:3px;font-weight:800;font-size:.85rem}
+.dlg-main input{border:2px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--paper);min-width:0}
+.slist{display:grid;gap:4px}
+.slist button{border:2px solid var(--hair);border-radius:8px;background:var(--paper);padding:4px 8px;text-align:left;font-weight:700;color:var(--ink)}
+.slist button[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 14%,var(--paper))}
+.show{border:3px solid var(--line);border-radius:12px;background:#111;padding:10px;max-width:560px}
+.show .sl{background:#fff;color:#1D1B36;border-radius:6px;aspect-ratio:16/9;padding:4% 5%;display:flex;flex-direction:column;gap:6px}
+.show .sl h4{font-size:clamp(14px,2.6vw,22px)}
+.show .sl .lk{color:#1F6FD1;text-decoration:underline;font-weight:800;background:none;border:0;padding:0;text-align:left;font-size:clamp(12px,2vw,16px)}
+.show .sl .mg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.show .sl .mg button{border:2px solid #1D1B36;border-radius:8px;background:#FFF0C9;font-weight:800;padding:6px;color:#1D1B36}
+/* final */
+.sum{width:100%;max-width:620px;border-collapse:collapse;margin-top:12px}
+.sum td,.sum th{border-bottom:2px solid var(--hair);padding:6px 8px;text-align:left}
+.sum td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.cert{margin-top:16px;border:4px double var(--line);border-radius:18px;padding:22px;text-align:center;background:var(--paper2);max-width:620px}
+.cert h3{font-size:1.6rem}.cert .nm{font-family:var(--fh);font-size:1.8rem;font-weight:700;margin:6px 0}
+/* game */
+.arena{border:3px solid var(--line);border-radius:18px;padding:16px;background:var(--paper2);max-width:680px;text-align:center}
+.gq{font-family:var(--fh);font-size:1.3rem;margin:10px 0 14px;min-height:2.6em}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtns .btn{font-size:1.15rem;padding:14px}
+.gbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--coral);width:100%}
+.gtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 4px;font-weight:800;font-size:.86rem;color:var(--ink);text-align:center}
+.tool small{font-weight:700;color:var(--muted);font-size:.74rem}
+/* steps */
+.steps{display:grid;gap:8px;max-width:680px}
+.step{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper);font-weight:700;text-align:left;color:var(--ink);width:100%}
+.step .o{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px dashed var(--line);font-family:var(--fh);font-weight:700;flex:none}
+.step[aria-pressed="true"]{border-color:var(--ok);background:var(--okbg)}
+.step[aria-pressed="true"] .o{border-style:solid;background:var(--ok);color:#fff}
+.step small{display:block;font-weight:600;color:var(--muted)}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;border:2px solid var(--line);max-width:680px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+/* teacher */
+.tpanel{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--shadow) 55%,transparent);display:flex;justify-content:flex-end}
+.tpanel .tp{width:min(780px,100%);height:100%;overflow:auto;background:var(--paper);border-left:3px solid var(--line);padding:20px max(20px,env(safe-area-inset-right,0px)) 40px 20px}
+.tp h2{font-size:1.5rem}.tp h3{font-size:1.12rem;margin:20px 0 6px}
+.tp ul,.tp ol{margin:0;padding-left:1.2em}
+.tp p{margin-bottom:6px}
+.tt{width:100%;border-collapse:collapse;font-size:.9rem}
+.tt th,.tt td{border:1px solid var(--hair);padding:5px 7px;text-align:left;vertical-align:top}
+.tt th{background:var(--paper2)}
+.tscroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;font-weight:800;opacity:0;visibility:hidden;transition:.25s;z-index:95;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;padding:20px 16px 40px}
+.login{position:fixed;inset:0;z-index:70;background:color-mix(in srgb,var(--desk) 92%,transparent);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px;overflow:auto}
+.login .box{background:var(--paper);border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);padding:22px;max-width:460px;width:100%}
+.login label{display:grid;gap:4px;font-weight:800;margin-top:10px}
+.login input,.login select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--paper2);color:var(--ink);min-height:44px}
+.login .err{color:var(--bad);font-weight:800;min-height:1.4em;margin:8px 0 0}
+.sync{font-size:.78rem;font-weight:800;border:2px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--paper);white-space:nowrap;max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+.sync.ok{background:var(--okbg)}.sync.off,.sync.local{background:var(--warnbg)}
+.teo{border:2px solid var(--line);border-radius:14px;background:var(--paper2);padding:12px 16px;max-width:78ch}
+.teo p{margin:.3em 0}
+.teo ul{margin:.3em 0;padding-left:1.2em}
+.quick{margin:18px 0}
+.qk{display:grid;gap:8px;max-width:760px}
+@media (max-width:760px){
+  .hero,.goals,.stage,.dlg-b{grid-template-columns:minmax(0,1fr)}
+  .dlg-side{border-right:0;border-bottom:2px solid var(--hair);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-art{max-width:300px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zones,.opts.two,.env,.menu,.pair{grid-template-columns:minmax(0,1fr)}
+  .tlrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tlrow b{grid-column:1/-1}
+  .tlrow label.wide{grid-column:1/-1}
+  .gtools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lvl{padding:18px 14px 22px;box-shadow:4px 4px 0 var(--shadow)}
+  .gbtns{grid-template-columns:minmax(0,1fr)}
+  .bar{grid-template-columns:minmax(0,1fr)}
+  .sync{max-width:30vw}
+}
+@media print{
+  body *{visibility:hidden}
+  #cert,#cert *{visibility:visible}
+  #cert{position:absolute;left:0;top:0;width:100%;border-color:#000}
+  .top{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-teach" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+  <symbol id="t-trans" viewBox="0 0 24 24"><rect x="2" y="5" width="11" height="9" rx="1.5"/><rect x="11" y="10" width="11" height="9" rx="1.5"/><path d="M14 4h4v4"/></symbol>
+  <symbol id="t-anim" viewBox="0 0 24 24"><path d="M5 19l5-12 3 7 2-4 4 9"/><circle cx="18" cy="6" r="2"/></symbol>
+  <symbol id="t-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="t-pane" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M14 3v18M16.5 7h2M16.5 11h2M16.5 15h2"/></symbol>
+  <symbol id="t-show" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></symbol>
+  <symbol id="t-trig" viewBox="0 0 24 24"><path d="M9 3v9"/><path d="M9 12l-3 3 4 6h7l2-8-4-1-2 0"/><path d="M12 7l6-2"/></symbol>
+ </defs>
+</svg>
+
+<div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="lgh"></div>
+<header class="top">
+ <div class="wrap">
+  <div class="top-row">
+   <button class="brand" id="brand" type="button" aria-label="Logo">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="11" fill="var(--peach)" stroke="var(--line)" stroke-width="3"/><rect x="10" y="13" width="28" height="19" rx="3" fill="#fff" stroke="var(--line)" stroke-width="2.5"/><path d="M17 37h14M24 32v5" stroke="var(--line)" stroke-width="2.5" stroke-linecap="round"/><path d="M16 27l5-8 4 5 3-3 4 6" fill="none" stroke="#C43E1C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="bt"><b id="brandT"></b><small id="brandS"></small></span>
+   </button>
+   <div class="xp" aria-live="polite"><span class="xp-rank" id="rank"></span><span class="xp-num"><b id="xp">0</b> XP</span><span class="xp-bar"><i id="xpbar"></i></span></div>
+   <span class="sync" id="sync" hidden></span>
+   <div class="langsw" role="group" aria-label="Nyelv / Jazyk"><button type="button" data-a="lang" data-v="hu" id="lgHu">HU</button><button type="button" data-a="lang" data-v="sk" id="lgSk">SK</button></div>
+   <button class="iconbtn" id="teachBtn" type="button" data-a="teacher"><svg class="i"><use href="#i-teach"/></svg>Pre učiteľa</button>
+   <button class="iconbtn sq" id="themeBtn" type="button" data-a="theme" aria-label="Svetlé / tmavé"><svg class="i"><use href="#i-moon"/></svg></button>
+  </div>
+  <nav class="path" id="path" aria-label="Šanóny"></nav>
+ </div>
+</header>
+
+<main class="wrap" id="main"></main>
+<footer>Miroslav Lajgút - Informatika - II.C</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tpanel" id="tpanel" hidden></div>
+<script>window.KB_STUDENT=true;</script>
+<script>
+(function(){
+"use strict";
+/* ===== core ===== */
+var LESSON = 'ppt-animacie-prechody-odkazy';
+var LESSON_TITLE = 'Animácie, prechody, hypertextové odkazy';
+var PIN_URL = 'https://script.google.com/macros/s/AKfycbwR1zheRkP8iKRunRlikHY_4cskwVmK_TGFEo22PRevhd7FE8mR3qTclhnyDlaj9QD3MQ/exec';
+var CLASSES = ['II.C', 'Sekunda'];
+var KEYBASE = 'inf-2c-ppt-anim-v1', KEY = KEYBASE, THEMEKEY = 'inf-theme', LANGKEY = 'inf-lang-2c';
+var TIME_GOAL_MIN = 16;
+var SYNC = null;
+var STUDENT = !!window.KB_STUDENT;
+var IN_FRAME = (function(){ try { return window.self !== window.top; } catch (e) { return true; } })();
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+/* ---- language: HU default, SK second ---- */
+var LANG = 'sk';
+try { LANG = localStorage.getItem(LANGKEY) === 'hu' ? 'hu' : 'sk'; } catch (e) {}
+/* tr(sk, hu) – the only way texts are chosen */
+function tr(sk, hu) { return LANG === 'hu' ? hu : sk; }
+/* L([sk, hu]) or plain string */
+function L(x) { return Array.isArray(x) ? (LANG === 'hu' ? x[1] : x[0]) : x; }
+
+var SECS = [
+  {id:'s1', n:'1', name:['Prechod, či animácia?','Áttűnés vagy animáció?'], min:5, c:'var(--peach)', req:true},
+  {id:'s2', n:'2', name:['Časovanie animácií','Animációk időzítése'], min:5, c:'var(--lilac)', req:true},
+  {id:'s3', n:'3', name:['Hypertextové odkazy','Hiperhivatkozások'], min:5, c:'var(--sky)', req:true},
+  {id:'s4', n:'4', name:['Test a odovzdanie','Teszt és leadás'], min:7, c:'var(--lime)', req:true},
+  {id:'s5', n:'5', name:['Mini hra','Minijáték'], min:3, c:'var(--coral)', req:false},
+  {id:'s6', n:'B', name:['Bonus: menu v PowerPointe','Bónusz: menü PowerPointban'], min:0, c:'var(--rose)', req:false}
+];
+var RANKS = [[0,['Stážista','Gyakornok']],[80,['Tvorca snímok','Diakészítő']],[180,['Animátor','Animátor']],[280,['Režisér prezentácie','Bemutató-rendező']],[380,['Majster PowerPointu','PowerPoint-mester']]];
+
+function fresh() {
+  return { v:1, xp:0, done:{}, doneAt:{}, pts:{}, ans:{}, tips:{}, quick:null, time:{total:0, per:{}}, sedenia:[], test:null, name:'', cls:'', dl:false, sent:null, game:{best:null, played:0}, theme:'' };
+}
+var S = fresh();
+function normKey(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+function load() {
+  var th = S.theme; S = fresh(); S.theme = th;
+  try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); if (o && o.v === 1) S = Object.assign(fresh(), o); } } catch (e) {}
+}
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { saveLocal(); if (SYNC && LOGGED) SYNC.zmena(); }
+var LOGGED = false;
+
+function toast(msg) {
+  var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2600);
+}
+function addXP(n, why) {
+  if (!n) return;
+  S.xp += n; save(); renderXP();
+  toast('+' + n + ' XP' + (why ? ' · ' + why : ''));
+}
+function rankOf(xp) { var r = RANKS[0]; RANKS.forEach(function (x) { if (xp >= x[0]) r = x; }); return r; }
+function renderXP() {
+  $('#xp').textContent = S.xp;
+  var r = rankOf(S.xp), idx = RANKS.indexOf(r), nx = RANKS[idx + 1];
+  $('#rank').textContent = L(r[1]);
+  $('#xpbar').style.width = (nx ? Math.round((S.xp - r[0]) / (nx[0] - r[0]) * 100) : 100) + '%';
+}
+
+/* first-attempt points of a task: key -> [got, max] (only once; 0 is recorded too) */
+function setPts(key, got, max) {
+  if (S.pts[key]) return false;
+  S.pts[key] = [got, max]; save();
+  addXP(got * 10, tr('prvý pokus', 'első próbálkozás'));
+  return true;
+}
+function markDone(id) {
+  if (S.done[id]) return;
+  S.done[id] = true; S.doneAt[id] = S.time.total; save();
+  addXP(20, tr('šanón hotový', 'dosszié kész'));
+  renderPath(); renderStamps(true, id);
+  rr('game'); rr('final');
+}
+function renderStamps(anim, which) {
+  $$('[data-stamp]').forEach(function (el) {
+    var id = el.getAttribute('data-stamp');
+    el.hidden = !S.done[id];
+    el.textContent = tr('Hotovo', 'Kész');
+    if (anim && id === which) { el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); }
+  });
+}
+function renderPath() {
+  var unlocked = !!(S.test && S.test.first);
+  $('#path').innerHTML = SECS.map(function (s) {
+    var cls = S.done[s.id] ? 'done' : (s.id === 's5' && !unlocked ? 'locked' : '');
+    return '<a href="#' + s.id + '" class="' + cls + '" style="--c:' + s.c + '"><span class="n">' + s.n + '</span>' + esc(L(s.name)) + '</a>';
+  }).join('');
+  var pl = $('#plan'); if (!pl) return;
+  pl.innerHTML = SECS.map(function (s) {
+    return '<a href="#' + s.id + '" style="--c:' + s.c + '"><span class="n">' + s.n + '</span>' + esc(L(s.name)) + (s.min ? ' <em>' + s.min + ' min</em>' : ' <em>' + tr('doma', 'otthon') + '</em>') + '</a>';
+  }).join('');
+}
+
+/* ---- active time: visible + focus + activity within last minute ---- */
+var lastAct = Date.now(), curSec = 's1';
+['click','keydown','scroll','pointerdown','input','touchstart'].forEach(function (ev) {
+  window.addEventListener(ev, function () { lastAct = Date.now(); }, {passive:true, capture:true});
+});
+function currentSection() {
+  var best = null, bestV = 0, h = window.innerHeight;
+  SECS.forEach(function (s) {
+    var el = document.getElementById(s.id); if (!el) return;
+    var r = el.getBoundingClientRect();
+    var v = Math.max(0, Math.min(r.bottom, h) - Math.max(r.top, 0));
+    if (v > bestV) { bestV = v; best = s.id; }
+  });
+  return best;
+}
+function fmt(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+var tickN = 0;
+function tick() {
+  var active = LOGGED && document.visibilityState === 'visible' && document.hasFocus() && (Date.now() - lastAct < 60000);
+  if (active) {
+    S.time.total++;
+    if (S.sedenia.length) S.sedenia[S.sedenia.length - 1].s++;
+    var cs = currentSection();
+    if (cs) { curSec = cs; S.time.per[cs] = (S.time.per[cs] || 0) + 1; }
+    if (++tickN % 5 === 0) save();
+    renderTimers();
+  }
+}
+function renderTimers() {
+  $$('[data-timer]').forEach(function (el) {
+    var id = el.getAttribute('data-timer'), s = SECS.filter(function (x) { return x.id === id; })[0];
+    var t = S.time.per[id] || 0;
+    el.innerHTML = '<svg class="i"><use href="#i-clock"/></svg>' + fmt(t) + (s && s.min ? ' / ' + s.min + ' min' : '') + ' <em>' + tr('aktívne', 'aktív') + '</em>';
+  });
+}
+
+/* ---- grading ---- */
+function gradeOf(p) {
+  if (p >= 90) return [1, 'výborný', 'jeles'];
+  if (p >= 75) return [2, 'chválitebný', 'jó'];
+  if (p >= 50) return [3, 'dobrý', 'közepes'];
+  if (p >= 25) return [4, 'dostatočný', 'elégséges'];
+  return [5, 'nedostatočný', 'elégtelen'];
+}
+function gradeWord(g) { return LANG === 'hu' ? g[2] : g[1]; }
+var TEST_N = 8;
+/* task keys -> max points (first attempt); Š1 11 b, Š2 8 b, Š3 6 b */
+var TASK_KEYS = { sim:2, sort:8, zav1:1, timing:3, types:4, zav2:1, links:4, zav3:2 };
+var SAN_PTS = { s1:['sim','sort','zav1'], s2:['timing','types','zav2'], s3:['links','zav3'] };
+function taskPct() {
+  var g = 0, m = 0;
+  Object.keys(TASK_KEYS).forEach(function (k) { m += TASK_KEYS[k]; if (S.pts[k]) g += S.pts[k][0]; });
+  return m ? Math.round(g / m * 100) : 0;
+}
+function testPct() { return S.test && S.test.first ? Math.round(S.test.first.filter(Boolean).length / TEST_N * 100) : 0; }
+function timePct() { return Math.min(100, Math.round(S.time.total / (TIME_GOAL_MIN * 60) * 100)); }
+function totalPct() { return Math.round(testPct() * 0.4 + taskPct() * 0.4 + timePct() * 0.2); }
+function reqDone() { return SECS.filter(function (s) { return s.req && S.done[s.id]; }).length; }
+
+/* deterministic shuffle */
+function seeded(seed) { var x = 0; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
+function shuffle(arr, seed) { var a = arr.slice(), r = seeded(seed); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function fnv(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return (h >>> 0).toString(36); }
+
+/* theme */
+function applyTheme() {
+  if (S.theme) document.documentElement.setAttribute('data-theme', S.theme); else document.documentElement.removeAttribute('data-theme');
+  var dark = S.theme ? S.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  $('#themeBtn').innerHTML = '<svg class="i"><use href="#' + (dark ? 'i-sun' : 'i-moon') + '"/></svg>';
+}
+
+/* ===== handlers registry ===== */
+var A = {}, CH = {}, R = {}, IN = {};
+function rr(id) { if (R[id]) R[id](); }
+
+/* =====================================================================
+   Pokračovanie hodiny cez meno + triedu + PIN – vzorový kód pre hodinu
+   Protokol „inf-pokracovanie“ verzia 1 (server: Code.gs v Google tabuľke)
+   Autor: Miroslav Lajgút - Informatika - Sekunda
+
+   Použitie v hodine (stručne):
+     const SYNC = PinSync({
+       url: PIN_URL,                       // adresa webovej aplikácie (…/exec)
+       hodina: LESSON_ID, nazov: LESSON_TITLE,
+       getData: () => S,                   // celý stav hodiny (objekt)
+       setData: o => { S = o; save(); renderAll(); },
+       info: () => ({ stav, sanon, hotove, body, aktivny_s, sedenia }),
+       onStatus: (druh, text) => { ...zobraziť v hlavičke... },
+       onConflict: ulozene => { ...ponúknuť „Načítať novšiu“ / „Ponechať túto“... }
+     });
+     SYNC.start(meno, trieda, pin).then(r => ...)   // pri štarte hodiny
+     SYNC.zmena()                                    // po každej zmene stavu (napr. v save())
+     SYNC.vysledok(obj)                              // po teste: jednotný výsledok inf-vysledok
+   ===================================================================== */
+function PinSync(cfg) {
+  'use strict';
+  var INTERVAL = 2 * 60 * 1000;      // na server najviac raz za 2 min (+ pri skrytí/zatvorení stránky)
+  var RETRY = 60 * 1000;             // po výpadku internetu skúsiť znova o 1 min
+  var on = /^https:\/\/script\.google(usercontent)?\.com\//.test(cfg.url || '');
+  var who = null, rev = 0, dirty = false, busy = false, again = false, blocked = false, timer = null, retry = null;
+  var dev = '';
+  try {
+    dev = localStorage.getItem('inf:zariadenie') || '';
+    if (!dev) { dev = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem('inf:zariadenie', dev); }
+  } catch (e) { dev = 'x' + Math.random().toString(36).slice(2, 6); }
+
+  function status(druh, text) { if (cfg.onStatus) cfg.onStatus(druh, text); }
+  function body(o) {
+    return JSON.stringify(Object.assign({ hodina: cfg.hodina, nazov: cfg.nazov, zariadenie: dev }, who, o));
+  }
+  function call(o) {
+    // bez hlavičky Content-Type => jednoduchá požiadavka bez CORS preflightu (Apps Script ju prijme)
+    return fetch(cfg.url, { method: 'POST', body: body(o) }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  }
+  function hhmm(ms) {
+    var d = new Date(ms);
+    return d.toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric' }) + ' o ' +
+      d.toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  /* štart: nájde uloženú hodinu alebo založí novú.
+     Výsledok: {stav:'nacitane'|'novy'|'lokalne'|'vypnute'} alebo {stav:'chyba', err:'pin'|...} */
+  function start(meno, trieda, pin) {
+    who = { meno: String(meno || '').trim(), trieda: String(trieda || '').trim(), pin: String(pin || '') };
+    if (!on) return Promise.resolve({ stav: 'vypnute' });
+    status('wait', 'Hľadám tvoju uloženú hodinu…');
+    return call({ a: 'load' }).then(function (r) {
+      if (!r.ok) {
+        who = null;
+        status('', '');
+        return { stav: 'chyba', err: r.err };
+      }
+      if (r.novy) { rev = 0; blocked = false; push(); return { stav: 'novy' }; }
+      var o = null;
+      try { o = JSON.parse(r.data); } catch (e) {}
+      rev = r.rev || 0; blocked = false;
+      if (o) cfg.setData(o);
+      status('ok', 'Pokračuješ tam, kde si skončil (uložené ' + hhmm(r.ulozene) + ').');
+      return { stav: 'nacitane', ulozene: r.ulozene };
+    }).catch(function () {
+      // bez internetu: pracuje sa v tomto počítači, uloží sa neskôr
+      status('off', 'Bez internetu – ukladám len v tomto počítači, skúsim znova.');
+      dirty = true; retry = setTimeout(push, RETRY);
+      return { stav: 'lokalne' };
+    });
+  }
+
+  /* zavolať po každej zmene stavu */
+  function zmena() {
+    if (!on || !who || blocked) return;
+    dirty = true;
+    if (!busy) status('pend', 'Uložené v počítači, na server do 2 min.');
+    if (!timer) timer = setTimeout(function () { timer = null; if (dirty) push(); }, INTERVAL);
+  }
+
+  function push(force) {
+    if (!on || !who || (blocked && !force)) return Promise.resolve(false);
+    if (busy) { again = true; return Promise.resolve(false); }
+    clearTimeout(timer); timer = null; clearTimeout(retry);
+    busy = true; dirty = false; status('wait', 'Ukladám…');
+    return call({ a: 'save', rev: rev, force: !!force, data: JSON.stringify(cfg.getData()), info: cfg.info() })
+      .then(function (r) {
+        busy = false;
+        if (r.ok) {
+          rev = r.rev; blocked = false;
+          status('ok', 'Uložené o ' + new Date().toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' }));
+        } else if (r.err === 'conflict') {
+          blocked = true; status('local', 'Na inom zariadení je novšia verzia.');
+          if (cfg.onConflict) cfg.onConflict(r.ulozene);
+        } else if (r.err === 'pin') {
+          blocked = true; status('local', 'PIN nesedí s uloženou hodinou. Povedz to učiteľovi.');
+        } else throw new Error(r.err || 'server');
+        if (again) { again = false; zmena(); }
+        return r.ok;
+      })
+      .catch(function () {
+        busy = false; dirty = true; again = false;
+        status('off', 'Neuložené na server – chýba internet, skúsim znova.');
+        retry = setTimeout(push, RETRY);
+        return false;
+      });
+  }
+
+  /* konflikt: 'nacitat' = vziať verziu zo servera, 'ponechat' = prepísať server touto */
+  function vyries(volba) {
+    if (volba === 'ponechat') return push(true);
+    return call({ a: 'load' }).then(function (r) {
+      if (r.ok && !r.novy) {
+        var o = null; try { o = JSON.parse(r.data); } catch (e) {}
+        rev = r.rev; blocked = false;
+        if (o) cfg.setData(o);
+        status('ok', 'Načítaná novšia verzia.');
+      }
+      return r.ok;
+    });
+  }
+
+  /* pri skrytí alebo zatvorení stránky: odošle neuložené zmeny */
+  function beacon() {
+    if (!on || !who || blocked || !dirty || !navigator.sendBeacon) return;
+    clearTimeout(timer); timer = null;
+    try {
+      var ok = navigator.sendBeacon(cfg.url, new Blob([body({ a: 'save', rev: rev, data: JSON.stringify(cfg.getData()), info: cfg.info() })], { type: 'text/plain' }));
+      if (ok) dirty = false;
+    } catch (e) {}
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') beacon(); });
+    addEventListener('pagehide', beacon);
+    addEventListener('online', function () { if (dirty) push(); });
+  }
+
+  /* výsledok po teste do listu Výsledky (JSON súbor na stiahnutie ostáva ako záloha) */
+  function vysledok(obj) {
+    if (!on || !who) return Promise.resolve({ ok: false, err: 'vypnute' });
+    return push().then(function () { return call({ a: 'vysledok', vysledok: obj }); })
+      .catch(function () { return { ok: false, err: 'siet' }; });
+  }
+
+  return { start: start, zmena: zmena, push: push, vyries: vyries, beacon: beacon, vysledok: vysledok,
+    get zapnute() { return on; }, get prihlaseny() { return !!who; } };
+}
+
+
+/* ===== shared MCQ (one question, first option is correct; texts are [sk, hu]) ===== */
+function mcq(key, q, chosen, act) {
+  var order = shuffle(q.o.map(function (_, i) { return i; }), key), Lt = 'ABCD', ans = chosen != null;
+  var h = '<div class="opts two" role="group">' + order.map(function (oi, k) {
+    var cls = '', mk = Lt[k];
+    if (ans) { if (oi === 0) { cls = 'ok'; mk = '✓'; } else if (oi === chosen) { cls = 'no'; mk = '✗'; } }
+    return '<button class="opt ' + cls + '" data-a="' + act + '" data-k="' + key + '" data-v="' + oi + '"' + (ans ? ' aria-disabled="true"' : '') + '><span class="mk">' + mk + '</span><span>' + esc(L(q.o[oi])) + '</span></button>';
+  }).join('') + '</div>';
+  if (ans) h += '<div class="fb ' + (chosen === 0 ? 'ok' : 'no') + '" role="status">' + (chosen === 0 ? '<b>' + tr('Správne.', 'Helyes.') + '</b> ' + esc(L(q.fb[0])) : '<b>' + tr('Nie.', 'Nem.') + '</b> ' + esc(L(q.fb[chosen])) + ' ' + tr('Správne', 'Helyes') + ': <b>' + esc(L(q.o[0])) + '</b>. ' + esc(L(q.fb[0]))) + '</div>';
+  return h;
+}
+
+/* ===== tip → pokus → záver → teória ===== */
+var TIPS = {
+  1: {q:['Lili chce, aby nadpis vletel na snímku a ďalšia snímka sa pomaly objavila. Kde to nastaví?','Lili azt szeretné, hogy a cím berepüljön a diára, a következő dia pedig lassan előtűnjön. Hol állítja be?'],
+      o:[['Nadpis na karte Animácie, výmenu snímky na karte Prechody','A címet az Animációk lapon, a dia váltását az Áttűnések lapon'],['Oboje na karte Animácie','Mindkettőt az Animációk lapon'],['Oboje na karte Prechody','Mindkettőt az Áttűnések lapon'],['Oboje na karte Vložiť','Mindkettőt a Beszúrás lapon']], res:0},
+  2: {q:['Nadpis sa spúšťa Pri kliknutí, obrázok Po predchádzajúcej. Koľko kliknutí treba, aby sa objavili oba?','A cím Kattintásra indul, a kép Az előző után. Hány kattintás kell, hogy mindkettő megjelenjen?'],
+      o:[['1 kliknutie','1 kattintás'],['2 kliknutia','2 kattintás'],['Ani jedno, spustia sa samy','Egy sem, maguktól indulnak'],['3 kliknutia','3 kattintás']], res:0},
+  3: {q:['Po kliknutí na tlačidlo „O nás“ v menu má prezentácia skočiť na 2. snímku. Čo nastavíš?','A menüben az „Rólunk” gombra kattintva a 2. diára kell ugrani. Mit állítasz be?'],
+      o:[['Hypertextový odkaz na snímku tejto prezentácie','Hiperhivatkozást a bemutató egyik diájára'],['Prechod na 2. snímke','Áttűnést a 2. diára'],['Animáciu tlačidla','Animációt a gombra'],['Hypertextový odkaz na webovú stránku','Hiperhivatkozást egy weboldalra']], res:0}
+};
+function tipHTML(n) {
+  var t = TIPS[n], v = S.tips[n];
+  if (v == null) return '<p class="q" style="font-weight:800">' + esc(L(t.q)) + '</p><p class="small">' + tr('Tipni bez hľadania. Tip sa nehodnotí, na konci šanónu ho porovnáš s výsledkom.', 'Tippelj keresgélés nélkül. A tippet nem pontozzuk, a dosszié végén összeveted az eredménnyel.') + '</p><div class="env">' +
+    t.o.map(function (o, i) { return '<button class="opt" data-a="tip" data-k="' + n + '" data-v="' + i + '"><span class="mk">?</span>' + esc(L(o)) + '</button>'; }).join('') + '</div>';
+  return '<div class="sealed">' + tr('Tvoj tip je v obálke: ', 'A tipped a borítékban van: ') + '„' + esc(L(t.o[v])) + '”. ' + tr('Teraz to vyskúšaj.', 'Most próbáld ki.') + '</div>';
+}
+function tipCmp(n) {
+  var t = TIPS[n], v = S.tips[n]; if (v == null) return '';
+  var ok = v === t.res;
+  return '<div class="fb ' + (ok ? 'ok' : 'warn') + ' tipcmp" role="status"><b>' + tr('Tvoj tip', 'A tipped') + ': „' + esc(L(t.o[v])) + '” – ' + (ok ? tr('sedel!', 'bejött!') : tr('nesedel, nevadí, na to je pokus.', 'nem jött be, nem baj, erre való a kísérlet.')) + '</b> ' + tr('Správne je', 'A helyes') + ': ' + esc(L(t.o[t.res])) + '.</div>';
+}
+R.tip1 = function () { var e = $('#a-tip1'); if (e) e.innerHTML = tipHTML(1); };
+R.tip2 = function () { var e = $('#a-tip2'); if (e) e.innerHTML = tipHTML(2); };
+R.tip3 = function () { var e = $('#a-tip3'); if (e) e.innerHTML = tipHTML(3); };
+A.tip = function (el) {
+  var n = +el.getAttribute('data-k'); if (S.tips[n] != null) return;
+  S.tips[n] = +el.getAttribute('data-v'); save(); addXP(5, 'tip'); rr('tip' + n); rr('teo' + n);
+};
+
+/* theory cards: [html sk, html hu, unlocked()] – filled in section files */
+var TEO = {};
+function teo(n) {
+  var el = $('#a-teo' + n); if (!el || !TEO[n]) return;
+  if (!TEO[n][2]()) { el.innerHTML = '<div class="lockmsg"><svg class="i"><use href="#i-lock"/></svg> ' + tr('Teória sa odomkne po pokuse a závere.', 'Az elmélet a kísérlet és a következtetés után nyílik meg.') + '</div>'; return; }
+  el.innerHTML = '<div class="teo">' + (LANG === 'hu' ? TEO[n][1] : TEO[n][0]) + '</div>' + tipCmp(n);
+}
+R.teo1 = function () { teo(1); }; R.teo2 = function () { teo(2); }; R.teo3 = function () { teo(3); };
+function lockMsg(sk, hu) { return '<div class="lockmsg"><svg class="i"><use href="#i-lock"/></svg> ' + tr(sk, hu) + '</div>'; }
+
+/* ===== page shell (re-rendered on language switch) ===== */
+function act(title, kind, id, how) {
+  return '<div class="act"><div class="act-h"><h3>' + title + '</h3><span class="kind">' + kind + '</span></div>' + (how ? '<p class="how">' + how + '</p>' : '') + '<div id="' + id + '"></div></div>';
+}
+function sec(id, c, n, tab, h2, lead, body) {
+  return '<section class="lvl" id="' + id + '" style="--c:' + c + '"><div class="lvl-tab"><span class="n">' + n + '</span>' + tab + '</div><div class="stamp" data-stamp="' + id + '" hidden></div>' +
+    '<div class="lvl-head"><div class="lvl-ttl"><h2>' + h2 + '</h2><p class="lead">' + lead + '</p></div><span class="tchip" data-timer="' + id + '"></span></div>' + body + '</section>';
+}
+function wl(n, sk, hu) { return '<div class="wl"><b>' + tr('Pracovný list – úloha ', 'Munkalap – ') + n + tr(':', '. feladat:') + '</b>' + tr(sk, hu) + '</div>'; }
+function renderShell() {
+  document.documentElement.lang = LANG;
+  $('#brandT').textContent = tr('Animácie, prechody, odkazy', 'Animációk, áttűnések, hivatkozások');
+  $('#brandS').textContent = tr('Informatika · II.C', 'Informatika · II.C');
+  $('#lgHu').setAttribute('aria-pressed', LANG === 'hu'); $('#lgSk').setAttribute('aria-pressed', LANG === 'sk');
+  var h = '<section class="hero" aria-labelledby="h1"><div>' +
+    '<span class="kicker">PowerPoint · ' + tr('december 2026', '2026. december') + '</span>' +
+    '<h1 id="h1">' + tr('Animácie, prechody, hypertextové odkazy', 'Animációk, áttűnések, hiperhivatkozások') + '<span class="h1b"><span class="a">' + tr('prechod', 'áttűnés') + '</span> · <span class="b">' + tr('animácia', 'animáció') + '</span> · <span class="c">' + tr('odkaz', 'hivatkozás') + '</span></span></h1>' +
+    '<p class="story">' + tr('II.C pripravuje <b>interaktívnu prezentáciu o škole</b> pre budúcich prvákov. Pobeží na notebooku vo vestibule a návštevníci si v nej budú sami klikať. Minule ste sa naučili, ako postaviť dobrú prezentáciu. Dnes ju oživíme: <b>prechody, animácie a hypertextové odkazy</b> – ale len tam, kde pomáhajú.',
+      'A II.C <b>interaktív bemutatót készít az iskoláról</b> a leendő elsősöknek. Az aulában egy laptopon fut majd, és a látogatók maguk kattintanak benne. A múlt órán megtanultátok, hogyan épül fel egy jó prezentáció. Ma életet viszünk bele: <b>áttűnések, animációk és hiperhivatkozások</b> – de csak ott, ahol segítenek.') + '</p>' +
+    '<h3 class="team-h">' + tr('Tím prezentácie – ťukni na postavu', 'A bemutató csapata – koppints egy szereplőre') + '</h3><div class="team" id="team"></div><div class="bubble" id="bubble" hidden></div></div>' +
+    heroArt() + '</section>' +
+    '<div class="goals"><div class="panel"><h3>' + tr('Dnes sa naučíš', 'Ma megtanulod') + '</h3><ul>' +
+    tr('<li>rozlíšiť <b>prechod</b> a <b>animáciu</b> a nájsť ich na páse s nástrojmi,</li><li>nastaviť poradie a <b>časovanie animácií</b> (spustenie, trvanie, oneskorenie),</li><li>vložiť <b>hypertextový odkaz</b> na snímku, webovú stránku alebo e-mail,</li><li>posúdiť, kedy efekt pomáha a kedy ruší.</li>',
+       '<li>megkülönböztetni az <b>áttűnést</b> <span class="sk">(prechod)</span> és az <b>animációt</b> <span class="sk">(animácia)</span>, és megtalálni őket a menüszalagon,</li><li>beállítani az <b>animációk sorrendjét és időzítését</b> (indítás, időtartam, késleltetés),</li><li><b>hiperhivatkozást</b> <span class="sk">(hypertextový odkaz)</span> készíteni diára, weboldalra vagy e-mail-címre,</li><li>eldönteni, mikor segít egy effektus, és mikor zavar.</li>') +
+    '</ul></div><div class="panel"><h3>' + tr('Plán (25 minút)', 'Terv (25 perc)') + '</h3><div class="plan" id="plan"></div><p class="plan-note">' +
+    tr('Postup sa ukladá aj do tabuľky učiteľa, takže hodinu dokončíš aj doma: zadáš to isté meno, triedu a PIN. Mini hra sa odomkne po teste. <b>Žltý rámček = zapisujem do pracovného listu.</b> PowerPoint si môžeš otvoriť vedľa a všetko hneď vyskúšať.',
+       'A haladásod a tanár táblázatába is mentődik, így otthon is befejezheted az órát: ugyanazt a nevet, osztályt és PIN-t adod meg. A minijáték a teszt után nyílik meg. <b>Sárga keret = írok a munkalapra.</b> A PowerPointot megnyithatod mellette, és mindent rögtön kipróbálhatsz.') + '</p></div></div>' +
+    '<div class="panel quick" id="quick"><div class="act-h"><h3>' + tr('Rýchlovka: pravda, či mýtus?', 'Villámkör: igaz vagy tévhit?') + '</h3><span class="kind">' + tr('Na úvod · len XP', 'Bemelegítés · csak XP') + '</span></div><p class="how">' +
+    tr('8 výrokov za 90 sekúnd – niektoré z minulej hodiny o zásadách prezentácie, niektoré o dnešnej téme. Vysvetlenie uvidíš na konci. Do známky sa nepočíta.', '8 állítás 90 másodperc alatt – néhány a múlt órai prezentációs szabályokról, néhány a mai témáról. A magyarázatot a végén látod. Nem számít bele a jegybe.') + '</p><div id="a-quick"></div></div>';
+
+  h += sec('s1', 'var(--peach)', '1', L(SECS[0].name), tr('Prechod, či animácia? A kde ich nájdem?', 'Áttűnés vagy animáció? És hol találom őket?'),
+    tr('Bence dal na každú snímku iný prechod, Lili nechá každý nadpis vletieť. Aký je rozdiel medzi prechodom a animáciou a na ktorej karte ich nájdeš? Najprv tipni, potom vyskúšaj, a až potom si prečítaj teóriu.', 'Bence minden diára más áttűnést tett, Lili minden címet berepít. Mi a különbség az áttűnés és az animáció között, és melyik lapon találod őket? Előbb tippelj, aztán próbáld ki, és csak utána olvasd el az elméletet.'),
+    act(tr('Tvoj tip', 'A tipped'), 'Tip', 'a-tip1') +
+    act(tr('Pokus: simulátor prechodu', 'Kísérlet: áttűnés-szimulátor'), tr('Simulácia', 'Szimuláció'), 'a-sim', tr('Vyber prechod pre 2. snímku a spusti prezentáciu. Vyskúšaj všetky tri prechody a sleduj logo školy.', 'Válassz áttűnést a 2. diához, és indítsd a vetítést. Próbáld ki mindhárom áttűnést, és figyeld az iskola logóját.')) +
+    act(tr('Pokus: kam to patrí?', 'Kísérlet: hová tartozik?'), tr('Triedenie', 'Csoportosítás'), 'a-sort', tr('Ťukni na kartičku a potom na skupinu. Bod dostaneš, keď trafíš na prvý raz.', 'Koppints egy kártyára, aztán a csoportra. Pontot akkor kapsz, ha elsőre eltalálod.')) +
+    act(tr('Záver', 'Következtetés'), tr('Záver', 'Következtetés'), 'a-zav1') +
+    act(tr('Teória: prechod a animácia', 'Elmélet: áttűnés és animáció'), tr('Teória', 'Elmélet'), 'a-teo1') +
+    wl(1, 'Pri každej zo 6 situácií v tabuľke napíš, či ide o prechod, alebo animáciu, a na ktorej karte to nastavíš.', 'A táblázat 6 helyzeténél írd be, hogy áttűnésről vagy animációról van-e szó, és melyik lapon állítod be.'));
+
+  h += sec('s2', 'var(--lilac)', '2', L(SECS[1].name), tr('Kedy sa čo objaví? Poradie a časovanie', 'Mikor mi jelenik meg? Sorrend és időzítés'),
+    tr('Dóra má na snímke s menu tri prvky: nadpis, obrázok a krátky text. Chce, aby sa po jednom kliknutí objavil nadpis spolu s obrázkom a text o chvíľu neskôr sám. Nastavíš to v simulátore tably animácií.', 'Dóra menüdiáján három elem van: cím, kép és rövid szöveg. Azt szeretné, hogy egy kattintásra megjelenjen a cím a képpel együtt, a szöveg pedig kicsit később, magától. Az Animáció munkaablak szimulátorában állítod be.'),
+    act(tr('Tvoj tip', 'A tipped'), 'Tip', 'a-tip2') +
+    act(tr('Pokus: tabla animácií', 'Kísérlet: Animáció munkaablak'), tr('Simulácia', 'Szimuláció'), 'a-timing', tr('Nastav pre každý prvok Spustenie a Oneskorenie, pozri si časovú os a prehraj snímku. Keď to sedí s Dóriným zadaním, klikni Skontrolovať. Body: na prvý raz 3, na druhý 2, potom 1.', 'Állítsd be minden elemnél az Indítást és a Késleltetést, nézd meg az idővonalat, és játszd le a diát. Ha megfelel Dóra kérésének, kattints az Ellenőrzésre. Pont: elsőre 3, másodikra 2, utána 1.')) +
+    act(tr('Pokus: štyri druhy animácií', 'Kísérlet: az animációk négy fajtája'), tr('Priraďovanie', 'Párosítás'), 'a-types', tr('Ku každému popisu vyber druh efektu. Počíta sa prvá voľba.', 'Minden leíráshoz válaszd ki az effektus fajtáját. Az első választás számít.')) +
+    act(tr('Záver', 'Következtetés'), tr('Záver', 'Következtetés'), 'a-zav2') +
+    act(tr('Teória: časovanie animácií', 'Elmélet: az animációk időzítése'), tr('Teória', 'Elmélet'), 'a-teo2') +
+    wl(2, 'Zapíš Dórino nastavenie (Spustenie, Oneskorenie) pre všetky tri prvky a vypočítaj, koľko sekúnd uplynie od kliknutia po úplné zobrazenie textu.', 'Írd be Dóra beállítását (Indítás, Késleltetés) mindhárom elemhez, és számold ki, hány másodperc telik el a kattintástól a szöveg teljes megjelenéséig.'));
+
+  h += sec('s3', 'var(--sky)', '3', L(SECS[2].name), tr('Interaktívne menu: hypertextové odkazy', 'Interaktív menü: hiperhivatkozások'),
+    tr('Vo vestibule si návštevník kliká sám. Dóra robí menu: z úvodnej snímky sa jedným kliknutím dostaneš na správnu snímku a odtiaľ späť do menu. Nastav odkazy a vyskúšaj ich v prezentácii.', 'Az aulában a látogató maga kattint. Dóra menüt készít: a nyitódiáról egy kattintással a megfelelő diára jutsz, onnan pedig vissza a menübe. Állítsd be a hivatkozásokat, és próbáld ki őket vetítés közben.'),
+    act(tr('Tvoj tip', 'A tipped'), 'Tip', 'a-tip3') +
+    act(tr('Pokus: okno Vložiť prepojenie', 'Kísérlet: a Hivatkozás beszúrása ablak'), tr('Simulácia', 'Szimuláció'), 'a-links', tr('Vyber tlačidlo, potom v okne druh odkazu a cieľ a potvrď OK. Bod dostaneš za každý odkaz nastavený správne na prvý raz.', 'Válassz egy gombot, majd az ablakban a hivatkozás típusát és célját, és nyomd meg az OK-t. Minden elsőre jól beállított hivatkozásért pont jár.')) +
+    act(tr('Záver', 'Következtetés'), tr('Záver', 'Következtetés'), 'a-zav3') +
+    act(tr('Teória: hypertextové odkazy', 'Elmélet: hiperhivatkozások'), tr('Teória', 'Elmélet'), 'a-teo3') +
+    wl(3, 'Nakresli mapu menu: ku každému tlačidlu napíš druh odkazu a jeho cieľ. Pridaj, čo sa stane s odkazom na súbor v počítači, keď prezentáciu prenesieš na iný notebook.', 'Rajzold le a menü térképét: minden gombhoz írd be a hivatkozás típusát és célját. Írd mellé, mi történik a gépen lévő fájlra mutató hivatkozással, ha a bemutatót másik laptopra viszed.'));
+
+  h += sec('s4', 'var(--lime)', '4', L(SECS[3].name), tr('Test a tvoj výsledok', 'Teszt és az eredményed'),
+    tr('Osem otázok, potom uvidíš výsledok s percentami za každý šanón. Výsledok sa sám odošle učiteľovi do tabuľky; zálohu (.json) si stiahneš pre istotu.', 'Nyolc kérdés, utána látod az eredményedet dossziénként százalékban. Az eredmény magától elmegy a tanár táblázatába; a biztonsági mentést (.json) is letöltöd.'),
+    act(tr('Test: animácie, prechody, odkazy', 'Teszt: animációk, áttűnések, hivatkozások'), 'Test', 'a-test') +
+    act(tr('Tvoj výsledok', 'Az eredményed'), tr('Odovzdanie', 'Leadás'), 'a-final'));
+
+  h += sec('s5', 'var(--coral)', '5', L(SECS[4].name), tr('Kde to nájdem?', 'Hol találom?'),
+    tr('45 sekúnd. Ku každej úlohe ťukni, kde ju v PowerPointe nastavíš. Hra dáva len XP, do známky sa nepočíta. Hrať môžeš aj doma.', '45 másodperc. Minden feladatnál koppints arra, hol állítod be a PowerPointban. A játék csak XP-t ad, nem számít bele a jegybe. Otthon is játszhatsz.'),
+    '<div class="act"><div id="a-game"></div></div>');
+
+  h += sec('s6', 'var(--rose)', 'B', L(SECS[5].name), tr('Bonus: postav interaktívne menu v PowerPointe', 'Bónusz: építs interaktív menüt PowerPointban'),
+    tr('Pre rýchlych alebo na doma. Všetko z dnešnej hodiny v skutočnom PowerPointe. Odškrtni krok, keď ho máš naozaj hotový. Do známky sa nepočíta.', 'A gyorsaknak vagy otthonra. A mai óra minden eleme valódi PowerPointban. Akkor pipáld ki a lépést, ha tényleg kész. Nem számít bele a jegybe.'),
+    '<div class="act"><div id="a-bonus"></div></div>');
+  $('#main').innerHTML = h;
+}
+function heroArt() {
+  return '<svg class="hero-art" viewBox="0 0 400 330" aria-hidden="true"><ellipse cx="200" cy="312" rx="160" ry="13" fill="var(--hair)"/>' +
+    '<g class="ha-float"><rect x="24" y="40" width="250" height="160" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="3.5"/><rect x="24" y="40" width="250" height="26" rx="10" fill="var(--peach)" stroke="var(--line)" stroke-width="3.5"/>' +
+    '<rect x="44" y="84" width="130" height="16" rx="4" fill="var(--ink)" opacity=".85"/><rect x="44" y="112" width="96" height="10" rx="4" fill="var(--hair)"/><rect x="44" y="130" width="110" height="10" rx="4" fill="var(--hair)"/>' +
+    '<circle cx="222" cy="136" r="30" fill="#C43E1C" stroke="var(--line)" stroke-width="3"/><path d="M196 172 Q222 150 248 172" fill="none" stroke="var(--anim)" stroke-width="3" stroke-dasharray="5 5"/></g>' +
+    '<g class="ha-float f2"><rect x="236" y="176" width="140" height="96" rx="9" fill="var(--paper)" stroke="var(--line)" stroke-width="3"/>' +
+    '<rect x="250" y="192" width="52" height="28" rx="6" fill="var(--sun)" stroke="var(--line)" stroke-width="2.5"/><rect x="310" y="192" width="52" height="28" rx="6" fill="var(--sky)" stroke="var(--line)" stroke-width="2.5"/>' +
+    '<rect x="250" y="228" width="52" height="28" rx="6" fill="var(--lime)" stroke="var(--line)" stroke-width="2.5"/><rect x="310" y="228" width="52" height="28" rx="6" fill="var(--rose)" stroke="var(--line)" stroke-width="2.5"/></g>' +
+    '<g class="ha-float f3"><path d="M70 236 l40 -18 l-8 14 l30 0 l0 10 l-30 0 l8 14 z" fill="var(--link)" stroke="var(--line)" stroke-width="2.5" stroke-linejoin="round"/></g></svg>';
+}
+
+/* ===== team ===== */
+var TEAM = [
+  {id:'lili', n:['Lili','Lili'], r:['animácie','animációk'], skin:'#F2C9A0', hair:'#6B3E1F', shirt:'var(--lilac)', go:'s1', f:1,
+   q:['Dala som animáciu ku každému nadpisu aj odrážke. Vyzerá to živo… ale všetci pozerajú len na lietajúce písmená.','Minden címre és felsorolásra animációt tettem. Élénk lett… csak mindenki a repkedő betűket nézi.']},
+  {id:'bence', n:['Bence','Bence'], r:['prechody','áttűnések'], skin:'#E0AC7E', hair:'#3A2A1A', shirt:'var(--peach)', go:'s1',
+   q:['Každá snímka má iný prechod. Ako to urobím, aby celá prezentácia mala jeden pokojný prechod?','Minden diának más áttűnése van. Hogyan érem el, hogy az egész bemutatónak egy nyugodt áttűnése legyen?']},
+  {id:'dora', n:['Dóra','Dóra'], r:['menu a odkazy','menü és hivatkozások'], skin:'#F5D3B5', hair:'#C2410C', shirt:'var(--sky)', go:'s3', f:1,
+   q:['Návštevník si má v menu vybrať tému a jedným kliknutím sa tam dostať. A potom späť!','A látogató a menüben választ témát, és egy kattintással odajut. Aztán vissza!']},
+  {id:'mate', n:['Máté','Máté'], r:['testuje prezentáciu','teszteli a bemutatót'], skin:'#D9A47A', hair:'#1D1B36', shirt:'var(--lime)', go:'s4',
+   q:['Pred dňom otvorených dverí všetko preklikám. Odkaz, ktorý nefunguje, je horší ako žiadny.','A bemutató előtt mindent végigkattintok. A nem működő hivatkozás rosszabb, mint ha nem is lenne.']}
+];
+var teamSel = null;
+function ava(m) {
+  return '<svg class="ava" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="var(--paper2)" stroke="var(--line)" stroke-width="2"/>' +
+    '<path d="M12 56 Q14 40 30 40 Q46 40 48 56 Z" fill="' + m.shirt + '" stroke="var(--line)" stroke-width="2"/>' +
+    '<circle cx="30" cy="26" r="12" fill="' + m.skin + '" stroke="var(--line)" stroke-width="2"/>' +
+    (m.f ? '<path d="M17 28 Q16 11 30 12 Q44 11 43 28 Q42 18 30 18 Q20 18 17 28 Z M17 26 L15 42 L20 40 Z M43 26 L45 42 L40 40 Z" fill="' + m.hair + '"/>' : '<path d="M18 24 Q18 12 30 12 Q42 12 42 24 Q38 17 30 18 Q22 17 18 24 Z" fill="' + m.hair + '"/>') +
+    '<circle cx="25.5" cy="27" r="1.6" fill="#1D1B36"/><circle cx="34.5" cy="27" r="1.6" fill="#1D1B36"/><path d="M26 32 Q30 35 34 32" fill="none" stroke="#1D1B36" stroke-width="1.6" stroke-linecap="round"/></svg>';
+}
+function renderTeam() {
+  var t = $('#team'); if (!t) return;
+  t.innerHTML = TEAM.map(function (m) { return '<button class="member" data-a="mem" data-v="' + m.id + '" aria-pressed="' + (teamSel === m.id) + '">' + ava(m) + '<b>' + L(m.n) + '</b><small>' + L(m.r) + '</small></button>'; }).join('');
+  var m = TEAM.filter(function (x) { return x.id === teamSel; })[0], b = $('#bubble');
+  if (!m) { b.hidden = true; return; }
+  var s = SECS.filter(function (x) { return x.id === m.go; })[0];
+  b.hidden = false; b.innerHTML = ava(m) + '<div><q>' + esc(L(m.q)) + '</q><br><a class="go" href="#' + m.go + '">' + tr('Šanón ', '') + s.n + tr(': ', '. dosszié: ') + esc(L(s.name)) + ' →</a></div>';
+}
+A.mem = function (el) { var v = el.getAttribute('data-v'); teamSel = teamSel === v ? null : v; renderTeam(); var b = $('#team [data-v="' + v + '"]'); if (b) b.focus({preventScroll:true}); };
+
+/* ===== rýchlovka (8 × pravda / mýtus, 90 s, len XP) ===== */
+var QUICK = [
+  {t:['Na snímke má byť najviac 6 riadkov a najviac 6 slov v riadku (pravidlo 6 × 6).','Egy dián legfeljebb 6 sor és soronként legfeljebb 6 szó legyen (6×6-os szabály).'], ok:true, why:['Pravda – z minulej hodiny. Na snímku patria kľúčové slová.','Igaz – a múlt óráról. A diára kulcsszavak kerülnek.']},
+  {t:['Na jednu snímku môžeš nastaviť naraz viac prechodov.','Egy diára egyszerre több áttűnést is beállíthatsz.'], ok:false, why:['Mýtus. Na snímku sa dá použiť len jeden prechod.','Tévhit. Egy diára csak egy áttűnés alkalmazható.']},
+  {t:['Animáciu môžeš dať aj na obrázok či tvar, nielen na text.','Animációt képre és alakzatra is tehetsz, nem csak szövegre.'], ok:true, why:['Pravda. Animovať sa dá text, obrázok, tvar, tabuľka, graf aj SmartArt.','Igaz. Animálható a szöveg, a kép, az alakzat, a táblázat, a diagram és a SmartArt is.']},
+  {t:['Čím viac animácií na snímke, tým lepšie publikum počúva.','Minél több animáció van a dián, annál jobban figyel a közönség.'], ok:false, why:['Mýtus – aj z minulej hodiny. Lietajúce nadpisy odvádzajú pozornosť.','Tévhit – ez is a múlt óráról. A repkedő címek elvonják a figyelmet.']},
+  {t:['Prechod určuje, ako sa snímka pri prezentovaní objaví.','Az áttűnés határozza meg, hogyan jelenik meg a dia vetítéskor.'], ok:true, why:['Pravda. A zároveň, ako predchádzajúca snímka zmizne.','Igaz. És azt is, hogyan tűnik el az előző dia.']},
+  {t:['Hypertextový odkaz môže viesť len na webovú stránku.','Hiperhivatkozás csak weboldalra mutathat.'], ok:false, why:['Mýtus. Aj na snímku v prezentácii, na súbor alebo na e-mailovú adresu.','Tévhit. A bemutató egy diájára, fájlra vagy e-mail-címre is mutathat.']},
+  {t:['Prechod Morfing vyzerá ako animácia: objekt plynulo prejde na nové miesto.','Az Alakváltás áttűnés animációnak látszik: az objektum egyenletesen átcsúszik az új helyére.'], ok:true, why:['Pravda. Je to prechod, ktorý pôsobí ako pohyb objektu.','Igaz. Áttűnés, de úgy hat, mintha az objektum mozogna.']},
+  {t:['Text veľkosti 12 pt sa na plátne dobre číta aj z poslednej lavice.','A 12 pt-os szöveg a vásznon az utolsó padból is jól olvasható.'], ok:false, why:['Mýtus – z minulej hodiny. Bežný text aspoň 24 pt.','Tévhit – a múlt óráról. Folyó szöveg legalább 24 pt.']}
+];
+var QK = {on:false, t:0, i:0, timer:null, ans:[]};
+R.quick = function () {
+  var el = $('#a-quick'), q = S.quick; if (!el) return;
+  if (QK.on) {
+    var it = QUICK[QK.i];
+    el.innerHTML = '<div class="arena"><div class="gbar"><i id="qkbar" style="width:' + (QK.t / 900 * 100) + '%"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><b>' + tr('Výrok', 'Állítás') + ' ' + (QK.i + 1) + ' / 8</b><span class="small" id="qksec">' + Math.ceil(QK.t / 10) + ' s</span></div><p class="gq">' + esc(L(it.t)) + '</p><div class="gbtns"><button class="btn mint" data-a="qkAns" data-v="1">' + tr('Pravda', 'Igaz') + '</button><button class="btn coral" data-a="qkAns" data-v="0">' + tr('Mýtus', 'Tévhit') + '</button></div></div>';
+    return;
+  }
+  if (q) {
+    el.innerHTML = '<p><b>' + tr('Výsledok', 'Eredmény') + ': ' + q.sc + ' / 8</b>' + (q.timeout ? tr(' (vypršal čas)', ' (lejárt az idő)') : '') + '.</p><div class="qk">' + QUICK.map(function (it, i) {
+      var a = q.ans[i], ok = a != null && a === it.ok;
+      return '<div class="fb ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? '✓' : '✗') + ' ' + esc(L(it.t)) + '</b><br>' + esc(L(it.why)) + '</div>';
+    }).join('') + '</div><div class="row mt"><button class="btn ghost small-b" data-a="qkStart">' + tr('Skúsiť znova', 'Újra') + '</button></div>';
+    return;
+  }
+  el.innerHTML = '<div class="row"><button class="btn" data-a="qkStart">' + tr('Spustiť rýchlovku (90 s)', 'Villámkör indítása (90 mp)') + '</button></div>';
+};
+A.qkStart = function () {
+  QK.on = true; QK.t = 900; QK.i = 0; QK.ans = [];
+  clearInterval(QK.timer);
+  QK.timer = setInterval(function () { QK.t--; var b = $('#qkbar'); if (b) b.style.width = (QK.t / 900 * 100) + '%'; if (QK.t % 10 === 0) { var s = $('#qksec'); if (s) s.textContent = Math.ceil(QK.t / 10) + ' s'; } if (QK.t <= 0) qkEnd(true); }, 100);
+  rr('quick'); var b = $('#a-quick [data-a="qkAns"]'); if (b) b.focus({preventScroll:true});
+};
+A.qkAns = function (el) {
+  if (!QK.on) return; QK.ans[QK.i] = el.getAttribute('data-v') === '1'; QK.i++;
+  if (QK.i >= QUICK.length) { qkEnd(false); return; }
+  rr('quick'); var b = $('#a-quick [data-v="' + el.getAttribute('data-v') + '"]'); if (b) b.focus({preventScroll:true});
+};
+function qkEnd(timeout) {
+  clearInterval(QK.timer); QK.on = false;
+  var sc = QUICK.filter(function (it, i) { return QK.ans[i] === it.ok; }).length, first = !S.quick;
+  S.quick = {sc:sc, ans:QK.ans.slice(), timeout:timeout}; save();
+  if (first) addXP(sc * 5, tr('rýchlovka', 'villámkör')); rr('quick');
+}
+
+/* ===== Š1: simulátor prechodu ===== */
+var TRANS = [
+  {id:'none', n:['Žiadny','Nincs'], d:['snímka sa vymení okamžite','a dia azonnal kicserélődik']},
+  {id:'fade', n:['Zmiznutie','Elhalványulás'], d:['stará snímka postupne zmizne, nová sa objaví','a régi dia elhalványul, az új előtűnik']},
+  {id:'morph', n:['Morfing','Alakváltás'], d:['rovnaký objekt plynulo prejde na nové miesto a veľkosť','ugyanaz az objektum egyenletesen átcsúszik az új helyére és méretére']}
+];
+var simSel = 'fade', simDur = 1, simBusy = false;
+var LG1 = {l:62, t:36, w:26}, LG2 = {l:84, t:7, w:11};
+function lgStyle(p, extra) { return 'left:' + p.l + '%;top:' + p.t + '%;width:' + p.w + '%;aspect-ratio:1;' + (extra || ''); }
+var SIMQ = [
+  {q:['Pri ktorom prechode sa logo plynulo presunulo do rohu?','Melyik áttűnésnél csúszott át a logó a sarokba?'],
+   o:[['Morfing','Alakváltás'],['Zmiznutie','Elhalványulás'],['Žiadny','Nincs'],['Pri všetkých troch','Mindháromnál']],
+   fb:[['Morfing nájde rovnaký objekt na oboch snímkach a plynulo ho presunie. Je to prechod, ktorý vyzerá ako animácia.','Az Alakváltás megkeresi ugyanazt az objektumot a két dián, és egyenletesen átviszi. Áttűnés, amely animációnak látszik.'],
+       ['Pri zmiznutí sa stará snímka stratí a nová objaví – logo neputuje, len sa zmení.','Elhalványulásnál a régi dia eltűnik, az új előtűnik – a logó nem vándorol, csak kicserélődik.'],
+       ['Bez prechodu sa snímka vymení okamžite, logo „skočí“.','Áttűnés nélkül a dia azonnal kicserélődik, a logó „ugrik”.'],
+       ['Plynulý pohyb objektu je len pri jednom z nich.','Az objektum egyenletes mozgása csak az egyiknél van.']]},
+  {q:['Čo nastavuje pole Trvanie pri prechode?','Mit állít be az áttűnésnél az Időtartam mező?'],
+   o:[['Ako dlho trvá prechod – vyššie číslo = pomalší','Meddig tart az áttűnés – nagyobb szám = lassabb'],['Po koľkých sekundách sa snímka sama vymení','Hány másodperc múlva vált magától a dia'],['Koľkokrát sa prechod zopakuje','Hányszor ismétlődik az áttűnés'],['Ako dlho je snímka na obrazovke','Mennyi ideig látszik a dia']],
+   fb:[['Áno, vyskúšal si to: pri 2 s bol prechod pomalší ako pri 0,5 s.','Igen, kipróbáltad: 2 mp-nél lassabb volt, mint 0,5 mp-nél.'],
+       ['Automatický posun po čase je samostatné nastavenie v skupine Časovanie, nie Trvanie.','Az idő utáni automatikus váltás külön beállítás az Időzítés csoportban, nem az Időtartam.'],
+       ['Opakovanie sa pri prechode nenastavuje cez Trvanie.','Az ismétlést nem az Időtartam állítja.'],
+       ['Ako dlho je snímka na obrazovke, určuje prezentujúci alebo automatický posun.','Azt, hogy meddig látszik a dia, az előadó vagy az automatikus váltás dönti el.']]}
+];
+R.sim = function () {
+  var el = $('#a-sim'); if (!el) return;
+  var tried = S.ans.simTried || {}, n = Object.keys(tried).length;
+  var h = '<div class="ribbon" aria-hidden="true"><span>' + tr('Domov', 'Kezdőlap') + '</span><span>' + tr('Vložiť', 'Beszúrás') + '</span><span class="on">' + tr('Prechody', 'Áttűnések') + '</span><span>' + tr('Animácie', 'Animációk') + '</span><span>' + tr('Prezentácia', 'Diavetítés') + '</span></div>' +
+    '<div class="stage mt"><div class="screen" id="simScr">' +
+    '<div class="slide" id="sl1"><div class="st">' + tr('Naše gymnázium', 'A gimnáziumunk') + '</div><div class="sp">' + tr('Interaktívna prezentácia pre budúcich prvákov', 'Interaktív bemutató a leendő elsősöknek') + '</div></div>' +
+    '<div class="slide b2" id="sl2" style="opacity:0"><div class="st">' + tr('O nás', 'Rólunk') + '</div><div class="sp">' + tr('Štyri roky, dva jazyky, jedna škola', 'Négy év, két nyelv, egy iskola') + '</div></div>' +
+    '<div class="lg" id="lgA" style="' + lgStyle(LG1, 'z-index:3') + '">GIK</div><div class="lg" id="lgB" style="' + lgStyle(LG2, 'z-index:3;opacity:0') + '">GIK</div></div>' +
+    '<div class="ctl"><h4>' + tr('Prechod na 2. snímku', 'Áttűnés a 2. diára') + '</h4>' + TRANS.map(function (t) {
+      return '<button class="pick" data-a="simT" data-v="' + t.id + '" aria-pressed="' + (simSel === t.id) + '">' + (tried[t.id] ? '✓ ' : '') + esc(L(t.n)) + '</button>';
+    }).join('') +
+    '<label class="small" style="font-weight:800">' + tr('Trvanie', 'Időtartam') + '<select class="sel" data-ch="simDur">' + [0.5, 1, 2].map(function (d) { return '<option value="' + d + '"' + (d === simDur ? ' selected' : '') + '>' + String(d).replace('.', ',') + ' s</option>'; }).join('') + '</select></label>' +
+    '<button class="btn" data-a="simPlay"' + (simBusy ? ' disabled' : '') + '><svg class="i"><use href="#i-play"/></svg>' + tr('Spustiť', 'Vetítés') + '</button>' +
+    '<p class="small">' + tr('Vyskúšané', 'Kipróbálva') + ': <b>' + n + ' / 3</b></p></div></div>';
+  var cur = TRANS.filter(function (t) { return t.id === simSel; })[0];
+  h += '<p class="small mt"><b>' + esc(L(cur.n)) + ':</b> ' + esc(L(cur.d)) + '.</p>';
+  if (n >= 3) {
+    var a = S.ans.simQ || {};
+    h += SIMQ.map(function (q, i) { return '<div class="qrow"><p class="q">' + (i + 1) + '. ' + esc(L(q.q)) + '</p>' + mcq('sim' + i, q, a[i], 'simAns') + '</div>'; }).join('');
+  } else h += lockMsg('Otázky sa ukážu, keď vyskúšaš všetky tri prechody.', 'A kérdések akkor jelennek meg, ha mindhárom áttűnést kipróbáltad.');
+  el.innerHTML = h;
+};
+A.simT = function (el) { if (simBusy) return; simSel = el.getAttribute('data-v'); rr('sim'); var b = $('#a-sim [data-v="' + simSel + '"]'); if (b) b.focus({preventScroll:true}); };
+CH.simDur = function (el) { simDur = +el.value; };
+A.simPlay = function () {
+  if (simBusy) return; simBusy = true;
+  var sl2 = $('#sl2'), a = $('#lgA'), b = $('#lgB'), ms = simDur * 1000, kind = simSel;
+  var pb = $('#a-sim [data-a="simPlay"]'); if (pb) pb.disabled = true;
+  [sl2, a, b].forEach(function (x) { x.style.transition = 'none'; });
+  sl2.style.opacity = 0; a.setAttribute('style', lgStyle(LG1, 'z-index:3')); b.setAttribute('style', lgStyle(LG2, 'z-index:3;opacity:0'));
+  void sl2.offsetWidth;
+  setTimeout(function () {
+    if (kind === 'none') { sl2.style.opacity = 1; a.style.opacity = 0; b.style.opacity = 1; }
+    else if (kind === 'fade') {
+      sl2.style.transition = 'opacity ' + ms + 'ms ease'; a.style.transition = 'opacity ' + ms + 'ms ease'; b.style.transition = 'opacity ' + ms + 'ms ease';
+      sl2.style.opacity = 1; a.style.opacity = 0; b.style.opacity = 1;
+    } else {
+      sl2.style.transition = 'opacity ' + ms + 'ms ease';
+      a.style.transition = 'left ' + ms + 'ms ease-in-out,top ' + ms + 'ms ease-in-out,width ' + ms + 'ms ease-in-out';
+      sl2.style.opacity = 1; a.style.left = LG2.l + '%'; a.style.top = LG2.t + '%'; a.style.width = LG2.w + '%';
+    }
+    setTimeout(function () {
+      simBusy = false;
+      S.ans.simTried = S.ans.simTried || {};
+      var firstT = !S.ans.simTried[kind]; S.ans.simTried[kind] = 1; save();
+      if (firstT) addXP(5, tr('pokus', 'kísérlet'));
+      setTimeout(function () { rr('sim'); var x = $('#a-sim [data-a="simPlay"]'); if (x) x.focus({preventScroll:true}); }, 700);
+    }, (kind === 'none' ? 0 : ms) + 50);
+  }, 450);
+};
+A.simAns = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  var i = +el.getAttribute('data-k').slice(3); S.ans.simQ = S.ans.simQ || {};
+  if (S.ans.simQ[i] != null) return;
+  S.ans.simQ[i] = +el.getAttribute('data-v'); save();
+  if (Object.keys(S.ans.simQ).length === SIMQ.length) { var g = 0; SIMQ.forEach(function (_, k) { if (S.ans.simQ[k] === 0) g++; }); setPts('sim', g, 2); }
+  rr('sim'); rr('zav1'); checkS1();
+};
+
+/* ===== Š1: triedenie prechod / animácia ===== */
+var SORT = [
+  {id:'a', z:'T', t:['týka sa celej snímky','az egész diára vonatkozik']},
+  {id:'b', z:'T', t:['na snímke môže byť len jeden','egy diára csak egy lehet']},
+  {id:'c', z:'T', t:['Morfing','Alakváltás']},
+  {id:'d', z:'T', t:['určuje aj to, ako zmizne predchádzajúca snímka','azt is meghatározza, hogyan tűnik el az előző dia']},
+  {id:'e', z:'A', t:['týka sa jedného prvku na snímke','a dia egyetlen elemére vonatkozik']},
+  {id:'f', z:'A', t:['na snímke ich môže byť viac','egy dián több is lehet']},
+  {id:'g', z:'A', t:['efekt na úvod, zvýraznenie, ukončenie','belépési, kiemelési, kilépési effektus']},
+  {id:'h', z:'A', t:['dráha pohybu','mozgásvonal']}
+];
+var ZONES = [{id:'T', n:['Prechod','Áttűnés'], s:['karta Prechody','Áttűnések lap'], c:'var(--ppt)'}, {id:'A', n:['Animácia','Animáció'], s:['karta Animácie','Animációk lap'], c:'var(--anim)'}];
+var sortSel = null, sortFb = null;
+R.sort = function () {
+  var el = $('#a-sort'); if (!el) return;
+  var st = S.ans.sort || {placed:{}, first:{}};
+  var pool = shuffle(SORT, 'sort').filter(function (c) { return !st.placed[c.id]; });
+  var h = '<div class="pool" role="group">' + (pool.length ? pool.map(function (c) {
+    return '<button class="chip" data-a="sortC" data-v="' + c.id + '" aria-pressed="' + (sortSel === c.id) + '">' + esc(L(c.t)) + '</button>';
+  }).join('') : '<span class="small">' + tr('Všetko je zatriedené.', 'Minden a helyén van.') + '</span>') + '</div>';
+  h += '<div class="zones">' + ZONES.map(function (z) {
+    return '<button class="zone' + (sortSel ? ' armed' : '') + '" data-a="sortZ" data-v="' + z.id + '" style="--zc:' + z.c + '"><h4>' + esc(L(z.n)) + ' <span class="small">· ' + esc(L(z.s)) + '</span></h4><span class="in">' +
+      SORT.filter(function (c) { return st.placed[c.id] && c.z === z.id; }).map(function (c) { return '<span class="chip placed' + (st.first[c.id] ? '' : ' missed') + '">' + esc(L(c.t)) + '</span>'; }).join('') + '</span></button>';
+  }).join('') + '</div>';
+  if (sortFb) h += '<div class="fb ' + (sortFb.ok ? 'ok' : 'no') + '" role="status">' + sortFb.t + '</div>';
+  if (S.pts.sort) h += '<div class="fb ok" role="status"><b>' + tr('Hotovo', 'Kész') + ': ' + S.pts.sort[0] + ' / 8 ' + tr('na prvý pokus.', 'elsőre.') + '</b></div>';
+  el.innerHTML = h;
+};
+A.sortC = function (el) { var v = el.getAttribute('data-v'); sortSel = sortSel === v ? null : v; sortFb = null; rr('sort'); var b = $('#a-sort [data-v="' + v + '"]'); if (b) b.focus({preventScroll:true}); };
+A.sortZ = function (el) {
+  if (!sortSel) { sortFb = {ok:false, t:tr('Najprv ťukni na kartičku.', 'Előbb koppints egy kártyára.')}; rr('sort'); return; }
+  S.ans.sort = S.ans.sort || {placed:{}, first:{}};
+  var st = S.ans.sort, c = SORT.filter(function (x) { return x.id === sortSel; })[0], z = el.getAttribute('data-v'), ok = c.z === z;
+  if (st.first[c.id] == null) st.first[c.id] = ok ? 1 : 0;
+  if (ok) { st.placed[c.id] = 1; sortFb = {ok:true, t:'<b>✓</b> ' + esc(L(c.t))}; sortSel = null; }
+  else sortFb = {ok:false, t:'<b>✗</b> „' + esc(L(c.t)) + '” ' + tr('sem nepatrí. Skús druhú skupinu.', 'nem ide. Próbáld a másik csoportot.')};
+  save();
+  if (SORT.every(function (x) { return st.placed[x.id]; }) && !S.pts.sort) { var g = 0; SORT.forEach(function (x) { g += st.first[x.id] || 0; }); setPts('sort', g, 8); }
+  rr('sort'); rr('zav1'); checkS1();
+  var nx = $('#a-sort .chip:not(.placed)'); if (nx) nx.focus({preventScroll:true});
+};
+
+/* ===== Š1: záver + teória ===== */
+var ZAV1 = {q:['Ktoré zhrnutie je správne?','Melyik összefoglalás igaz?'],
+  o:[['Prechod = výmena snímok, jeden na snímku. Animácia = prvky na snímke, môže ich byť viac.','Áttűnés = a diák váltása, diánként egy. Animáció = a dia elemei, egy dián több is lehet.'],
+     ['Prechod a animácia sú to isté, len na inej karte.','Az áttűnés és az animáció ugyanaz, csak más lapon van.'],
+     ['Animácia je výmena snímok, prechod je pohyb textu.','Az animáció a diák váltása, az áttűnés a szöveg mozgása.'],
+     ['Prechod sa dá dať len na prvú snímku.','Áttűnést csak az első diára lehet tenni.']],
+  fb:[['Presne tak. Preto prechod nastavuješ na karte Prechody a animáciu na karte Animácie.','Pontosan. Ezért az áttűnést az Áttűnések lapon, az animációt az Animációk lapon állítod be.'],
+      ['Nie sú: prechod sa týka celej snímky, animácia jedného prvku.','Nem ugyanaz: az áttűnés az egész diára, az animáció egy elemre vonatkozik.'],
+      ['Je to naopak.','Éppen fordítva.'],
+      ['Prechod môže mať každá snímka; tlačidlom Použiť na všetky ho dáš na všetky naraz.','Minden diának lehet áttűnése; a Mindegyikre gombbal egyszerre az összesre teszed.']]};
+R.zav1 = function () {
+  var el = $('#a-zav1'); if (!el) return;
+  if (!(S.pts.sim && S.pts.sort)) { el.innerHTML = lockMsg('Záver sa odomkne po oboch pokusoch (simulátor a triedenie).', 'A következtetés mindkét kísérlet (szimulátor és csoportosítás) után nyílik meg.'); return; }
+  el.innerHTML = '<div class="qrow"><p class="q">' + esc(L(ZAV1.q)) + '</p>' + mcq('zav1', ZAV1, S.ans.zav1, 'zav1') + '</div>';
+};
+A.zav1 = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true' || S.ans.zav1 != null) return;
+  S.ans.zav1 = +el.getAttribute('data-v'); save(); setPts('zav1', S.ans.zav1 === 0 ? 1 : 0, 1);
+  rr('zav1'); rr('teo1'); checkS1();
+};
+TEO[1] = [
+  '<p><b>Prechod</b> je vizuálny efekt pri výmene snímok počas prezentácie. Týka sa <b>celej snímky</b> a na snímku sa dá použiť <b>len jeden</b>. Nastavuje sa na snímke, ktorá sa <b>objavuje</b>: prechod na 3. snímke určuje, ako zmizne 2. a objaví sa 3.</p>' +
+  '<ul><li>Karta <span class="ui">Prechody</span> → vyberieš prechod, <span class="ui">Možnosti efektu</span> = smer, <span class="ui">Trvanie</span> = rýchlosť (vyššie číslo = pomalší).</li><li><span class="ui">Použiť na všetky</span> dá rovnaký prechod na všetky snímky. Prechod zrušíš voľbou <span class="ui">Žiadny</span>.</li></ul>' +
+  '<p><b>Animácia</b> je efekt na <b>jednom prvku</b> snímky (text, obrázok, tvar, graf). Na snímke ich môže byť <b>viac</b>. Štyri druhy: <b>efekt na úvod</b> (objaví), <b>zvýraznenie</b> (upozorní na viditeľný prvok), <b>efekt ukončenia</b> (zmizne) a <b>dráha pohybu</b> (presunie).</p>' +
+  '<p><b>Morfing</b> je prechod, ktorý vyzerá ako animácia: rovnaký objekt plynulo prejde na nové miesto či veľkosť. Najjednoduchšie: snímku duplikuj a na kópii objekt presuň alebo zmeň.</p>',
+  '<p>Az <b>áttűnés</b> <span class="sk">(prechod)</span> vizuális effektus a diák váltásakor vetítés közben. Az <b>egész diára</b> vonatkozik, és egy diára <b>csak egy</b> alkalmazható. Annál a diánál állítod be, amelyik <b>megjelenik</b>: a 3. dia áttűnése határozza meg, hogyan tűnik el a 2. és jelenik meg a 3.</p>' +
+  '<ul><li><span class="ui">Áttűnések</span> lap <span class="sk">(Prechody)</span> → kiválasztod az áttűnést, <span class="ui">Effektus beállításai</span> <span class="sk">(Možnosti efektu)</span> = irány, <span class="ui">Időtartam</span> <span class="sk">(Trvanie)</span> = sebesség (nagyobb szám = lassabb).</li><li>A <span class="ui">Mindegyikre</span> <span class="sk">(Použiť na všetky)</span> ugyanazt az áttűnést teszi az összes diára. A <span class="ui">Nincs</span> <span class="sk">(Žiadny)</span> törli az áttűnést.</li></ul>' +
+  '<p>Az <b>animáció</b> <span class="sk">(animácia)</span> a dia <b>egyetlen elemére</b> (szöveg, kép, alakzat, diagram) tett effektus. Egy dián <b>több</b> is lehet. Négy fajtája: <b>belépési effektus</b> <span class="sk">(efekt na úvod)</span> – megjeleníti, <b>kiemelési effektus</b> <span class="sk">(zvýraznenie)</span> – a már látható elemre irányítja a figyelmet, <b>kilépési effektus</b> <span class="sk">(efekt ukončenia)</span> – eltünteti, <b>mozgásvonal</b> <span class="sk">(dráha pohybu)</span> – áthelyezi.</p>' +
+  '<p>Az <b>Alakváltás</b> <span class="sk">(Morfing)</span> animációnak látszó áttűnés: ugyanaz az objektum egyenletesen átcsúszik az új helyére vagy méretére. A legegyszerűbb: duplikáld a diát, és a másolaton mozgasd vagy méretezd át az objektumot.</p>',
+  function () { return !!S.pts.zav1; }];
+function checkS1() { if (S.pts.sim && S.pts.sort && S.pts.zav1) markDone('s1'); }
+
+/* ===== Š2: časovanie animácií (simulátor tably animácií) ===== */
+var TMI = [
+  {id:'t', n:['Nadpis','Cím'], def:{s:'click', d:1, dl:0}},
+  {id:'p', n:['Obrázok','Kép'], def:{s:'click', d:1, dl:0}},
+  {id:'x', n:['Text','Szöveg'], def:{s:'click', d:0.5, dl:0}}
+];
+var STARTS = [['click', ['Pri kliknutí','Kattintásra']], ['with', ['S predchádzajúcou','Együtt az előzővel']], ['after', ['Po predchádzajúcej','Az előző után']]];
+function tmState() {
+  S.ans.tm = S.ans.tm || {};
+  TMI.forEach(function (it) { if (!S.ans.tm[it.id]) S.ans.tm[it.id] = Object.assign({}, it.def); });
+  return S.ans.tm;
+}
+function schedule(tm) {
+  var click = 0, prevS = 0, prevE = 0, out = [];
+  TMI.forEach(function (it, i) {
+    var c = tm[it.id], st;
+    if (c.s === 'click') { click++; st = c.dl; }
+    else if (c.s === 'with') st = (i ? prevS : 0) + c.dl;
+    else st = (i ? prevE : 0) + c.dl;
+    out.push({id:it.id, g:click, s:st, e:st + c.d});
+    prevS = st; prevE = st + c.d;
+  });
+  return out;
+}
+function num(x) { return String(x).replace('.', ','); }
+var tmFb = null, tmPlay = {on:false, g:0, timers:[]};
+R.timing = function () {
+  var el = $('#a-timing'); if (!el) return;
+  var tm = tmState(), sch = schedule(tm), clicks = Math.max.apply(null, sch.map(function (x) { return x.g; })), maxE = Math.max(3, Math.max.apply(null, sch.map(function (x) { return x.e; })));
+  var done = !!S.pts.timing;
+  var h = '<div class="note"><b>' + tr('Dórino zadanie', 'Dóra kérése') + ':</b> ' + tr('po <b>jednom kliknutí</b> sa objaví nadpis a <b>súčasne s ním</b> obrázok. Text sa objaví <b>sám, 1 sekundu po tom, ako skončí animácia obrázka</b>.', '<b>egy kattintásra</b> jelenjen meg a cím, és <b>vele egy időben</b> a kép. A szöveg <b>magától jelenjen meg, 1 másodperccel azután, hogy a kép animációja véget ért</b>.') + '</div>';
+  h += '<div class="tl">' + TMI.map(function (it) {
+    var c = tm[it.id];
+    return '<div class="tlrow"><b>' + esc(L(it.n)) + '</b>' +
+      '<label class="wide">' + tr('Spustenie', 'Indítás') + '<select class="sel" data-ch="tmS" data-k="' + it.id + '"' + (done ? ' disabled' : '') + '>' + STARTS.map(function (s) { return '<option value="' + s[0] + '"' + (c.s === s[0] ? ' selected' : '') + '>' + esc(L(s[1])) + '</option>'; }).join('') + '</select></label>' +
+      '<label>' + tr('Trvanie', 'Időtartam') + '<select class="sel" data-ch="tmD" data-k="' + it.id + '"' + (done ? ' disabled' : '') + '>' + [0.5, 1, 2].map(function (d) { return '<option value="' + d + '"' + (c.d === d ? ' selected' : '') + '>' + num(d) + ' s</option>'; }).join('') + '</select></label>' +
+      '<label>' + tr('Oneskorenie', 'Késleltetés') + '<select class="sel" data-ch="tmL" data-k="' + it.id + '"' + (done ? ' disabled' : '') + '>' + [0, 0.5, 1, 2].map(function (d) { return '<option value="' + d + '"' + (c.dl === d ? ' selected' : '') + '>' + num(d) + ' s</option>'; }).join('') + '</select></label></div>';
+  }).join('') + '</div>';
+  h += '<div class="pane mt"><h4>' + tr('Tabla animácií', 'Animáció munkaablak') + ' <span class="small">· ' + tr('kliknutí', 'kattintás') + ': <b>' + clicks + '</b></span></h4>' + sch.map(function (x, i) {
+    var it = TMI[i];
+    return '<div class="bar"><span><span class="clk">' + (x.g || '0') + '</span>' + esc(L(it.n)) + '</span><span class="track">' +
+      (x.s > 0 ? '<i class="d" style="left:0;width:' + (x.s / maxE * 100) + '%"></i>' : '') + '<i style="left:' + (x.s / maxE * 100) + '%;width:' + ((x.e - x.s) / maxE * 100) + '%"></i></span></div>';
+  }).join('') + '<p class="small">' + tr('Číslo vľavo = kliknutie, ktorým sa animácia spustí (0 = hneď po zobrazení snímky). Pruh = čas od kliknutia, šrafovaná časť = čakanie.', 'A bal oldali szám = melyik kattintás indítja (0 = a dia megjelenésekor magától). A sáv = idő a kattintástól, a csíkos rész = várakozás.') + '</p></div>';
+  h += '<div class="row mt"><div class="playview" id="tmView"><div class="o" id="po-t" style="left:6%;top:8%;font:700 clamp(15px,3vw,24px) var(--fh)">' + tr('Menu', 'Menü') + '</div>' +
+    '<div class="o" id="po-p" style="left:62%;top:30%;width:30%;aspect-ratio:1;border-radius:12px;background:#C43E1C;border:3px solid #1D1B36"></div>' +
+    '<div class="o" id="po-x" style="left:6%;top:36%;max-width:52%;font-weight:700;font-size:clamp(11px,1.8vw,14px)">' + tr('Program dňa otvorených dverí', 'A nyílt nap programja') + '</div></div>' +
+    '<div style="display:grid;gap:8px"><button class="btn sky" data-a="tmPlay"><svg class="i"><use href="#i-play"/></svg>' + tr('Prehrať snímku', 'Dia lejátszása') + '</button>' +
+    (tmPlay.on && tmPlay.wait ? '<button class="btn" data-a="tmClick">' + tr('Kliknutie', 'Kattintás') + ' ' + tmPlay.g + '</button>' : '') +
+    (!done ? '<button class="btn mint" data-a="tmCheck">' + tr('Skontrolovať', 'Ellenőrzés') + '</button>' : '') + '</div></div>';
+  if (tmFb) h += '<div class="fb ' + (tmFb.ok ? 'ok' : 'no') + '" role="status">' + tmFb.t + '</div>';
+  if (done) h += '<div class="fb ok" role="status"><b>' + tr('Nastavené správne', 'Jól beállítva') + ' – ' + S.pts.timing[0] + ' / 3 b.</b> ' + tr('Nadpis Pri kliknutí, obrázok S predchádzajúcou, text Po predchádzajúcej s oneskorením 1 s.', 'Cím Kattintásra, kép Együtt az előzővel, szöveg Az előző után 1 mp késleltetéssel.') + '</div>';
+  el.innerHTML = h;
+};
+function tmSet(el, f) { if (S.pts.timing) return; var tm = tmState(), k = el.getAttribute('data-k'); tm[k][f] = f === 's' ? el.value : +el.value; tmFb = null; stopPlay(); save(); rr('timing'); var s = $('#a-timing [data-ch="' + el.getAttribute('data-ch') + '"][data-k="' + k + '"]'); if (s) s.focus({preventScroll:true}); }
+CH.tmS = function (el) { tmSet(el, 's'); }; CH.tmD = function (el) { tmSet(el, 'd'); }; CH.tmL = function (el) { tmSet(el, 'dl'); };
+function stopPlay() { tmPlay.timers.forEach(clearTimeout); tmPlay = {on:false, g:0, timers:[]}; }
+function runGroup(g) {
+  var sch = schedule(tmState()), maxG = Math.max.apply(null, sch.map(function (x) { return x.g; }));
+  sch.filter(function (x) { return x.g === g; }).forEach(function (x) {
+    var d = tmState()[x.id].d;
+    tmPlay.timers.push(setTimeout(function () { var o = $('#po-' + x.id); if (o) { o.style.transition = 'opacity ' + d + 's'; o.classList.add('on'); } }, x.s * 1000));
+  });
+  if (g < maxG) { tmPlay.g = g + 1; tmPlay.wait = true; } else { tmPlay.wait = false; tmPlay.timers.push(setTimeout(function () { tmPlay.on = false; }, 4000)); }
+  var b = $('#a-timing [data-a="tmClick"]'), box = $('#a-timing [data-a="tmPlay"]');
+  if (box) { var host = box.parentNode, old = host.querySelector('[data-a="tmClick"]'); if (old) old.remove(); if (tmPlay.wait) { var nb = document.createElement('button'); nb.className = 'btn'; nb.setAttribute('data-a', 'tmClick'); nb.textContent = tr('Kliknutie', 'Kattintás') + ' ' + tmPlay.g; host.insertBefore(nb, box.nextSibling); nb.focus({preventScroll:true}); } }
+}
+A.tmPlay = function () {
+  stopPlay(); $$('#tmView .o').forEach(function (o) { o.style.transition = 'none'; o.classList.remove('on'); });
+  tmPlay.on = true; tmPlay.g = 0; runGroup(0);
+  S.ans.tmPlayed = (S.ans.tmPlayed || 0) + 1; if (S.ans.tmPlayed === 1) addXP(5, tr('prehrávanie', 'lejátszás')); save();
+};
+A.tmClick = function () { if (!tmPlay.on || !tmPlay.wait) return; runGroup(tmPlay.g); };
+A.tmCheck = function () {
+  if (S.pts.timing) return;
+  var tm = tmState(), sch = schedule(tm), byId = {}; sch.forEach(function (x) { byId[x.id] = x; });
+  var clicks = Math.max.apply(null, sch.map(function (x) { return x.g; })), probs = [];
+  if (clicks !== 1 || byId.t.g !== 1) probs.push(tr('Všetko sa má spustiť jedným kliknutím (teraz kliknutí: ' + clicks + ').', 'Mindennek egy kattintásra kell indulnia (most kattintás: ' + clicks + ').'));
+  if (!(byId.p.g === byId.t.g && Math.abs(byId.p.s - byId.t.s) < 0.01)) probs.push(tr('Obrázok sa má objaviť súčasne s nadpisom.', 'A képnek a címmel egy időben kell megjelennie.'));
+  if (!(byId.x.g === byId.p.g && Math.abs(byId.x.s - (byId.p.e + 1)) < 0.01)) probs.push(tr('Text sa má spustiť sám 1 s po skončení obrázka (teraz začína v čase ' + num(byId.x.s) + ' s, obrázok končí v ' + num(byId.p.e) + ' s).', 'A szövegnek magától, 1 mp-cel a kép vége után kell indulnia (most ' + num(byId.x.s) + ' mp-nél indul, a kép ' + num(byId.p.e) + ' mp-nél ér véget).'));
+  S.ans.tmTries = (S.ans.tmTries || 0) + 1;
+  if (!probs.length) { setPts('timing', S.ans.tmTries === 1 ? 3 : S.ans.tmTries === 2 ? 2 : 1, 3); tmFb = null; }
+  else tmFb = {ok:false, t:'<b>' + tr('Ešte nie.', 'Még nem.') + '</b> ' + probs.join(' ')};
+  save(); rr('timing'); rr('zav2'); checkS2();
+  var b = $('#a-timing [data-a="tmCheck"]') || $('#a-timing [data-a="tmPlay"]'); if (b) b.focus({preventScroll:true});
+};
+
+/* ===== Š2: druhy animácií ===== */
+var TYPES = [['in', ['efekt na úvod','belépési effektus']], ['em', ['zvýraznenie','kiemelési effektus']], ['out', ['efekt ukončenia','kilépési effektus']], ['path', ['dráha pohybu','mozgásvonal']]];
+var TYPEQ = [
+  {a:'in', t:['Logo sa na začiatku snímky objaví.','A logó a dia elején megjelenik.']},
+  {a:'em', t:['Už viditeľné číslo „100 %” na chvíľu zablikne, aby si ho všimli.','A már látható „100%” szám egy pillanatra felvillan, hogy észrevegyék.']},
+  {a:'path', t:['Autobus sa presunie po čiare z mapy mesta k budove školy.','A busz egy vonal mentén a város térképéről az iskola épületéhez megy.']},
+  {a:'out', t:['Nápoveda zo snímky zmizne, keď ju vysvetlíš.','A segítség eltűnik a diáról, amikor elmagyaráztad.']}
+];
+R.types = function () {
+  var el = $('#a-types'); if (!el) return;
+  var st = S.ans.types || {first:{}, cur:{}};
+  var h = TYPEQ.map(function (q, i) {
+    var v = st.cur[i], cls = v == null ? '' : v === q.a ? ' ok' : ' no';
+    return '<div class="pair"><span style="font-weight:700">' + (i + 1) + '. ' + esc(L(q.t)) + '</span><select class="sel' + cls + '" data-ch="typ" data-k="' + i + '" aria-label="' + tr('Druh efektu', 'Effektus fajtája') + '"><option value="">' + tr('– vyber –', '– válassz –') + '</option>' +
+      TYPES.map(function (t) { return '<option value="' + t[0] + '"' + (v === t[0] ? ' selected' : '') + '>' + esc(L(t[1])) + '</option>'; }).join('') + '</select></div>';
+  }).join('');
+  if (S.pts.types) h += '<div class="fb ' + (S.pts.types[0] === 4 ? 'ok' : 'warn') + '" role="status"><b>' + S.pts.types[0] + ' / 4 ' + tr('na prvý pokus.', 'elsőre.') + '</b> ' + tr('Chybné voľby môžeš opraviť, body sa už nemenia.', 'A hibás választást kijavíthatod, a pont már nem változik.') + '</div>';
+  el.innerHTML = h;
+};
+CH.typ = function (el) {
+  var i = +el.getAttribute('data-k'), v = el.value; if (!v) return;
+  S.ans.types = S.ans.types || {first:{}, cur:{}};
+  var st = S.ans.types; st.cur[i] = v; if (st.first[i] == null) st.first[i] = v === TYPEQ[i].a ? 1 : 0;
+  save();
+  if (Object.keys(st.first).length === TYPEQ.length && !S.pts.types) { var g = 0; TYPEQ.forEach(function (_, k) { g += st.first[k]; }); setPts('types', g, 4); }
+  rr('types'); rr('zav2'); checkS2();
+  var s = $('#a-types [data-k="' + i + '"]'); if (s) s.focus({preventScroll:true});
+};
+
+/* ===== Š2: záver + teória ===== */
+var ZAV2 = {q:['Aký je rozdiel medzi S predchádzajúcou a Po predchádzajúcej?','Mi a különbség az Együtt az előzővel és Az előző után között?'],
+  o:[['S predchádzajúcou začne súčasne s ňou, Po predchádzajúcej až keď predchádzajúca skončí','Az Együtt az előzővel vele egy időben indul, Az előző után csak akkor, amikor az előző véget ért'],
+     ['Nijaký, obe sa spustia kliknutím','Nincs különbség, mindkettő kattintásra indul'],
+     ['S predchádzajúcou potrebuje kliknutie, Po predchádzajúcej nie','Az Együtt az előzővel kattintást kér, Az előző után nem'],
+     ['Po predchádzajúcej sa spustí až na ďalšej snímke','Az előző után csak a következő dián indul']],
+  fb:[['Áno. Obe sa spustia samy, bez ďalšieho kliknutia – líšia sa len tým, odkiaľ sa ráta čas.','Igen. Mindkettő magától indul, újabb kattintás nélkül – csak abban különböznek, honnan számít az idő.'],
+      ['Kliknutím sa spúšťa len voľba Pri kliknutí.','Kattintásra csak a Kattintásra beállítás indul.'],
+      ['Ani jedna nepotrebuje kliknutie – videl si to v simulátore.','Egyik sem kér kattintást – láttad a szimulátorban.'],
+      ['Animácie sa týkajú jednej snímky; Po predchádzajúcej sa spustí na tej istej snímke.','Az animációk egy diára vonatkoznak; Az előző után ugyanazon a dián indul.']]};
+R.zav2 = function () {
+  var el = $('#a-zav2'); if (!el) return;
+  if (!(S.pts.timing && S.pts.types)) { el.innerHTML = lockMsg('Záver sa odomkne po oboch pokusoch (tabla animácií a druhy animácií).', 'A következtetés mindkét kísérlet (Animáció munkaablak és az animációk fajtái) után nyílik meg.'); return; }
+  el.innerHTML = '<div class="qrow"><p class="q">' + esc(L(ZAV2.q)) + '</p>' + mcq('zav2', ZAV2, S.ans.zav2, 'zav2') + '</div>';
+};
+A.zav2 = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true' || S.ans.zav2 != null) return;
+  S.ans.zav2 = +el.getAttribute('data-v'); save(); setPts('zav2', S.ans.zav2 === 0 ? 1 : 0, 1);
+  rr('zav2'); rr('teo2'); checkS2();
+};
+TEO[2] = [
+  '<p>Na karte <span class="ui">Animácie</span> vyberieš efekt, <span class="ui">Možnosti efektu</span> určia napríklad smer. Ďalší efekt na ten istý objekt pridáš tlačidlom <span class="ui">Pridať animáciu</span>.</p>' +
+  '<ul><li><b>Spustiť:</b> <span class="ui">Pri kliknutí</span> · <span class="ui">S predchádzajúcou</span> (súčasne s predchádzajúcou) · <span class="ui">Po predchádzajúcej</span> (keď predchádzajúca skončí).</li><li><span class="ui">Trvanie</span> = ako dlho efekt beží, <span class="ui">Oneskorenie</span> = koľko sekúnd sa čaká pred spustením. Pri Po predchádzajúcej sa oneskorenie ráta od <b>konca</b> predchádzajúceho efektu.</li></ul>' +
+  '<p><span class="ui">Tabla animácií</span> ukáže všetky animácie snímky a ich poradie; dajú sa tu presúvať a mazať. Na snímke má každý animovaný objekt číslo, ktoré udáva poradie prehrávania.</p>' +
+  '<p>Pamätaj na minulú hodinu: animácia má <b>vysvetľovať</b>, nie zdobiť. Dobrá animácia ukáže kroky postupu jeden po druhom, ako o nich hovoríš.</p>',
+  '<p>Az <span class="ui">Animációk</span> lapon <span class="sk">(Animácie)</span> választod ki az effektust, az <span class="ui">Effektus beállításai</span> pl. az irányt adja meg. Ugyanarra az objektumra újabb effektust az <span class="ui">Animáció hozzáadása</span> <span class="sk">(Pridať animáciu)</span> gombbal teszel.</p>' +
+  '<ul><li><b>Indítás</b> <span class="sk">(Spustiť)</span>: <span class="ui">Kattintásra</span> <span class="sk">(Pri kliknutí)</span> · <span class="ui">Együtt az előzővel</span> <span class="sk">(S predchádzajúcou)</span> – az előzővel egy időben · <span class="ui">Az előző után</span> <span class="sk">(Po predchádzajúcej)</span> – amikor az előző véget ért.</li><li><span class="ui">Időtartam</span> <span class="sk">(Trvanie)</span> = meddig tart az effektus, <span class="ui">Késleltetés</span> <span class="sk">(Oneskorenie)</span> = hány másodpercet vár indulás előtt. Az előző után beállításnál a késleltetés az előző effektus <b>végétől</b> számít.</li></ul>' +
+  '<p>Az <span class="ui">Animáció munkaablak</span> <span class="sk">(Tabla animácií)</span> a dia összes animációját és sorrendjét mutatja; itt át is rendezheted és törölheted őket. A dián minden animált objektum mellett egy szám jelzi a lejátszás sorrendjét.</p>' +
+  '<p>Emlékezz a múlt órára: az animáció <b>magyarázzon</b>, ne díszítsen. Jó animáció a folyamat lépéseit egyenként mutatja meg, ahogy beszélsz róluk.</p>',
+  function () { return !!S.pts.zav2; }];
+function checkS2() { if (S.pts.timing && S.pts.types && S.pts.zav2) markDone('s2'); }
+
+/* ===== Š3: hypertextové odkazy ===== */
+var LSLIDES = [['Menu','Menü'], ['O nás','Rólunk'], ['Galéria','Galéria'], ['Kontakt','Kapcsolat']];
+var LTYPES = [['web', ['Existujúci súbor alebo webová stránka','Létező fájl vagy weblap']], ['place', ['Miesto v tomto dokumente','Dokumentum adott pontja']], ['newdoc', ['Vytvoriť nový dokument','Új dokumentum létrehozása']], ['mail', ['E-mailová adresa','E-mail-cím']]];
+var LBTN = [
+  {id:'rolunk', on:1, t:['O nás','Rólunk'], type:'place', slide:2, task:['na snímku 2 „O nás“','a 2. diára („Rólunk”)']},
+  {id:'galeria', on:1, t:['Galéria','Galéria'], type:'place', slide:3, task:['na snímku 3 „Galéria“','a 3. diára („Galéria”)']},
+  {id:'web', on:1, t:['Web školy','Az iskola weboldala'], type:'web', task:['na webovú stránku školy (adresu napíš, napr. https://www.priklad.sk)','az iskola weboldalára (írj be címet, pl. https://www.pelda.hu)']},
+  {id:'back', on:2, t:['Späť do menu','Vissza a menübe'], type:'place', slide:1, task:['zo snímky 2 späť na snímku 1 „Menu“','a 2. diáról vissza az 1. diára („Menü”)']}
+];
+var URLRE = /^(https?:\/\/)?(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i;
+var lk = {btn:null, type:null, slide:null, url:'', fb:null}, lkShow = 1;
+function lkState() { S.ans.lk = S.ans.lk || {set:{}, first:{}}; return S.ans.lk; }
+R.links = function () {
+  var el = $('#a-links'); if (!el) return;
+  var st = lkState();
+  var h = '<ul style="margin:0 0 10px;padding-left:1.2em;max-width:75ch">' + LBTN.map(function (b) { return '<li>' + (st.set[b.id] ? '✓ ' : '') + '<b>' + esc(L(b.t)) + '</b> → ' + esc(L(b.task)) + '</li>'; }).join('') + '</ul>';
+  h += '<p class="small">' + tr('Tlačidlá na snímke 1 (Menu) a na snímke 2 (O nás):', 'Gombok az 1. dián (Menü) és a 2. dián (Rólunk):') + '</p><div class="menu">' + LBTN.map(function (b) {
+    var s = st.set[b.id];
+    return '<button class="mbtn' + (s ? ' ok' : '') + '" data-a="lkBtn" data-v="' + b.id + '" aria-pressed="' + (lk.btn === b.id) + '"><span>' + esc(L(b.t)) + '</span><small>' + tr('snímka ', '') + b.on + tr('', '. dia') + (s ? ' · ✓' : '') + '</small></button>';
+  }).join('') + '</div>';
+  if (lk.btn && !st.set[lk.btn]) {
+    var b = LBTN.filter(function (x) { return x.id === lk.btn; })[0];
+    h += '<div class="dlg" role="group" aria-label="' + tr('Vložiť prepojenie', 'Hivatkozás beszúrása') + '"><div class="dlg-h"><span>' + tr('Vložiť prepojenie', 'Hivatkozás beszúrása') + '</span><span class="small">' + tr('Vložiť → Prepojenie', 'Beszúrás → Hivatkozás') + '</span></div><div class="dlg-b"><div class="dlg-side">' +
+      LTYPES.map(function (t) { return '<button data-a="lkType" data-v="' + t[0] + '" aria-pressed="' + (lk.type === t[0]) + '">' + esc(L(t[1])) + '</button>'; }).join('') + '</div><div class="dlg-main">' +
+      '<label>' + tr('Zobrazovaný text', 'Megjelenítendő szöveg') + '<input value="' + esc(L(b.t)) + '" readonly></label>';
+    if (lk.type === 'place') h += '<span style="font-weight:800;font-size:.85rem">' + tr('Vyberte miesto v tomto dokumente:', 'Válasszon helyet a dokumentumban:') + '</span><div class="slist">' + LSLIDES.map(function (s, i) { return '<button data-a="lkSlide" data-v="' + (i + 1) + '" aria-pressed="' + (lk.slide === i + 1) + '">' + (i + 1) + '. ' + esc(L(s)) + '</button>'; }).join('') + '</div>';
+    else if (lk.type === 'web') h += '<label>' + tr('Adresa', 'Cím') + '<input id="lkUrl" data-in="lkUrl" inputmode="url" autocomplete="off" placeholder="https://" value="' + esc(lk.url) + '"></label>';
+    else if (lk.type === 'mail') h += '<label>' + tr('E-mailová adresa', 'E-mail-cím') + '<input id="lkUrl" data-in="lkUrl" autocomplete="off" value="' + esc(lk.url) + '"></label>';
+    else if (lk.type === 'newdoc') h += '<p class="small">' + tr('Vytvorí odkaz na nový dokument (napr. inú prezentáciu).', 'Új dokumentumra (pl. másik bemutatóra) mutató hivatkozást hoz létre.') + '</p>';
+    else h += '<p class="small">' + tr('Vľavo vyber, kam má odkaz viesť.', 'Bal oldalt válaszd ki, hová mutasson a hivatkozás.') + '</p>';
+    h += '<div class="row"><button class="btn small-b" data-a="lkOk">OK</button><button class="btn ghost small-b" data-a="lkCancel">' + tr('Zrušiť', 'Mégse') + '</button></div></div></div></div>';
+  }
+  if (lk.fb) h += '<div class="fb ' + (lk.fb.ok ? 'ok' : 'no') + '" role="status">' + lk.fb.t + '</div>';
+  if (S.pts.links) {
+    h += '<div class="fb ok" role="status"><b>' + tr('Odkazy nastavené', 'A hivatkozások beállítva') + ' – ' + S.pts.links[0] + ' / 4 ' + tr('na prvý pokus.', 'elsőre.') + '</b> ' + tr('Teraz ich vyskúšaj v prezentácii – ako Máté pred dňom otvorených dverí.', 'Most próbáld ki őket vetítés közben – ahogy Máté a nyílt nap előtt.') + '</div>' + showHTML();
+  }
+  el.innerHTML = h;
+};
+function showHTML() {
+  var st = lkState(), s = lkShow, body;
+  if (s === 1) body = '<h4>' + tr('Naše gymnázium – menu', 'A gimnáziumunk – menü') + '</h4><div class="mg">' +
+    '<button data-a="lkGo" data-v="rolunk">' + tr('O nás', 'Rólunk') + '</button><button data-a="lkGo" data-v="galeria">Galéria</button><button data-a="lkGo" data-v="web">' + tr('Web školy', 'Az iskola weboldala') + '</button><button data-a="lkGo" data-v="none">' + tr('Kontakt', 'Kapcsolat') + '</button></div>';
+  else if (s === 2) body = '<h4>' + tr('O nás', 'Rólunk') + '</h4><p style="margin:0">' + tr('Štyri roky, dva jazyky, jedna škola.', 'Négy év, két nyelv, egy iskola.') + '</p><button class="lk" data-a="lkGo" data-v="back">' + tr('Späť do menu', 'Vissza a menübe') + '</button>';
+  else if (s === 3) body = '<h4>Galéria</h4><p style="margin:0">' + tr('Fotky zo života školy.', 'Képek az iskola életéből.') + '</p><p style="margin:0;color:#BF2830;font-weight:800">' + tr('Máté: Tu chýba tlačidlo Späť do menu! Návštevník tu uviazne.', 'Máté: Itt hiányzik a Vissza a menübe gomb! A látogató itt elakad.') + '</p>';
+  else body = '<h4>' + tr('Kontakt', 'Kapcsolat') + '</h4>';
+  return '<div class="act-h mt"><h3 style="font-size:1.05rem">' + tr('Prezentácia (simulácia)', 'Diavetítés (szimuláció)') + '</h3><span class="kind">' + tr('snímka', 'dia') + ' ' + s + ' / 4</span></div><div class="show"><div class="sl">' + body + '</div></div>' +
+    '<div class="row mt"><button class="btn ghost small-b" data-a="lkNext"' + (s >= 4 ? ' disabled' : '') + '>' + tr('Ďalšia snímka', 'Következő dia') + ' →</button><button class="btn ghost small-b" data-a="lkRestart">' + tr('Od začiatku', 'Az elejétől') + '</button>' +
+    (st.tested ? '<span class="small" style="color:var(--ok);font-weight:800">' + tr('Preklikané – menu funguje tam aj späť.', 'Végigkattintva – a menü oda és vissza is működik.') + '</span>' : '<span class="small">' + tr('Choď z menu na O nás a späť.', 'Menj a menüből a Rólunk diára, és vissza.') + '</span>') + '</div>';
+}
+A.lkBtn = function (el) { var v = el.getAttribute('data-v'); if (lkState().set[v]) { lk.fb = {ok:true, t:tr('Tento odkaz už je nastavený.', 'Ez a hivatkozás már be van állítva.')}; rr('links'); return; } lk = {btn:v, type:null, slide:null, url:'', fb:null}; rr('links'); var f = $('#a-links .dlg-side button'); if (f) f.focus({preventScroll:true}); };
+A.lkType = function (el) { lk.type = el.getAttribute('data-v'); lk.slide = null; rr('links'); var f = $('#lkUrl') || $('#a-links .slist button') || $('#a-links [data-a="lkOk"]'); if (f) f.focus({preventScroll:true}); };
+A.lkSlide = function (el) { lk.slide = +el.getAttribute('data-v'); rr('links'); var f = $('#a-links .slist [data-v="' + lk.slide + '"]'); if (f) f.focus({preventScroll:true}); };
+IN.lkUrl = function (el) { lk.url = el.value; };
+A.lkCancel = function () { lk = {btn:null, type:null, slide:null, url:'', fb:null}; rr('links'); };
+A.lkOk = function () {
+  var st = lkState(), b = LBTN.filter(function (x) { return x.id === lk.btn; })[0]; if (!b) return;
+  var why = null;
+  if (!lk.type) why = tr('Vyber vľavo druh odkazu.', 'Bal oldalt válaszd ki a hivatkozás típusát.');
+  else if (lk.type !== b.type) why = b.type === 'place' ? tr('Cieľ je snímka v tejto prezentácii – to je „Miesto v tomto dokumente“.', 'A cél ennek a bemutatónak egy diája – ez a „Dokumentum adott pontja”.') : tr('Webová stránka je „Existujúci súbor alebo webová stránka“.', 'A weboldal a „Létező fájl vagy weblap”.');
+  else if (b.type === 'place' && lk.slide !== b.slide) why = lk.slide ? tr('Odkaz by viedol na nesprávnu snímku.', 'A hivatkozás rossz diára vinne.') : tr('Vyber snímku.', 'Válassz diát.');
+  else if (b.type === 'web' && !URLRE.test(String(lk.url).trim())) why = tr('Napíš webovú adresu, napr. https://www.priklad.sk', 'Írj be webcímet, pl. https://www.pelda.hu');
+  if (st.first[b.id] == null) st.first[b.id] = why ? 0 : 1;
+  if (why) { lk.fb = {ok:false, t:'<b>' + tr('Ešte nie.', 'Még nem.') + '</b> ' + why}; save(); rr('links'); return; }
+  st.set[b.id] = {type:b.type, slide:b.slide || null, url:b.type === 'web' ? String(lk.url).trim() : null};
+  lk = {btn:null, type:null, slide:null, url:'', fb:{ok:true, t:'<b>✓ ' + esc(L(b.t)) + '</b> → ' + esc(L(b.task))}};
+  save();
+  if (LBTN.every(function (x) { return st.set[x.id]; }) && !S.pts.links) { var g = 0; LBTN.forEach(function (x) { g += st.first[x.id] || 0; }); setPts('links', g, 4); lkShow = 1; }
+  rr('links'); rr('zav3'); checkS3();
+  var n = $('#a-links .mbtn:not(.ok)') || $('#a-links .show button'); if (n) n.focus({preventScroll:true});
+};
+A.lkGo = function (el) {
+  var v = el.getAttribute('data-v'), st = lkState();
+  if (v === 'web') { toast(tr('Otvoril by sa prehliadač s webom školy (v simulácii nie).', 'Megnyílna a böngésző az iskola weboldalával (a szimulációban nem).')); return; }
+  if (v === 'none') { toast(tr('Na tomto tlačidle nie je odkaz – nič sa nestane.', 'Ezen a gombon nincs hivatkozás – nem történik semmi.')); return; }
+  var b = LBTN.filter(function (x) { return x.id === v; })[0]; if (!b || !st.set[v]) return;
+  if (v === 'rolunk') st.went2 = 1;
+  if (v === 'back' && st.went2 && !st.tested) { st.tested = 1; addXP(10, tr('odkazy otestované', 'hivatkozások tesztelve')); }
+  lkShow = b.slide; save(); rr('links'); rr('zav3'); checkS3();
+  var f = $('#a-links .show button'); if (f) f.focus({preventScroll:true});
+};
+A.lkNext = function () { if (lkShow < 4) lkShow++; rr('links'); var f = $('#a-links [data-a="lkNext"]'); if (f) f.focus({preventScroll:true}); };
+A.lkRestart = function () { lkShow = 1; rr('links'); var f = $('#a-links .show button'); if (f) f.focus({preventScroll:true}); };
+
+/* ===== Š3: záver (2 otázky) + teória ===== */
+var ZAV3 = [
+  {q:['Dóra dala do prezentácie odkaz na video, ktoré má na svojom počítači (C:\\…). Prezentácia pobeží na inom notebooku vo vestibule. Čo sa stane?','Dóra a bemutatóban egy videóra hivatkozik, amely a saját gépén van (C:\\…). A bemutató az aulában egy másik laptopon fut majd. Mi történik?'],
+   o:[['Odkaz nebude fungovať, ak video neprenesie spolu s prezentáciou','A hivatkozás nem fog működni, ha a videót nem viszi át a bemutatóval együtt'],['Video sa samo uloží do prezentácie','A videó magától bekerül a bemutatóba'],['Odkaz bude fungovať, ak je notebook pripojený na internet','A hivatkozás működik, ha a laptop csatlakozik az internethez'],['PowerPoint odkaz sám zmaže','A PowerPoint magától törli a hivatkozást']],
+   fb:[['Áno. Pri odkaze na súbor v počítači treba pri presune prezentácie preniesť aj prepojené súbory.','Igen. Ha a gépen lévő fájlra hivatkozol, a bemutató áthelyezésekor a hivatkozott fájlokat is át kell vinni.'],
+       ['Odkaz video nevkladá, len ukazuje, kde leží.','A hivatkozás nem illeszti be a videót, csak megmutatja, hol van.'],
+       ['Súbor je na Dórinom disku, nie na internete – internet nepomôže.','A fájl Dóra lemezén van, nem az interneten – az internet nem segít.'],
+       ['PowerPoint odkaz nezmaže; len nenájde súbor.','A PowerPoint nem törli a hivatkozást, csak nem találja a fájlt.']]},
+  {q:['Načo je v okne odkazu pole Zobrazovaný text?','Mire jó a hivatkozás ablakában a Megjelenítendő szöveg mező?'],
+   o:[['Tento text vidno na snímke ako odkaz','Ez a szöveg látszik a dián hivatkozásként'],['Tento text sa ukáže, keď na odkaz ukážeš myšou','Ez a szöveg jelenik meg, ha az egérrel a hivatkozásra mutatsz'],['Je to adresa, kam odkaz vedie','Ez a cím, ahová a hivatkozás mutat'],['Je to názov súboru prezentácie','Ez a bemutató fájlneve']],
+   fb:[['Áno. Namiesto dlhej adresy môže byť na snímke napríklad „Web školy“.','Igen. A hosszú cím helyett a dián pl. „Az iskola weboldala” látszik.'],
+       ['To je Obrazovkový komentár (tip pri ukázaní myšou).','Ez az Elemleírás (a rámutatáskor megjelenő szöveg).'],
+       ['Adresa je v poli Adresa.','A cím a Cím mezőben van.'],
+       ['Názov súboru s odkazom nesúvisí.','A fájlnévnek nincs köze a hivatkozáshoz.']]}
+];
+R.zav3 = function () {
+  var el = $('#a-zav3'); if (!el) return;
+  if (!(S.pts.links && lkState().tested)) { el.innerHTML = lockMsg('Záver sa odomkne, keď nastavíš všetky odkazy a vyskúšaš ich v prezentácii (menu → O nás → späť).', 'A következtetés akkor nyílik meg, ha minden hivatkozást beállítottál és vetítésben kipróbáltad (menü → Rólunk → vissza).'); return; }
+  var a = S.ans.zav3 || {};
+  el.innerHTML = ZAV3.map(function (q, i) { return '<div class="qrow"><p class="q">' + (i + 1) + '. ' + esc(L(q.q)) + '</p>' + mcq('z3' + i, q, a[i], 'zav3') + '</div>'; }).join('');
+};
+A.zav3 = function (el) {
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  var i = +el.getAttribute('data-k').slice(2); S.ans.zav3 = S.ans.zav3 || {};
+  if (S.ans.zav3[i] != null) return;
+  S.ans.zav3[i] = +el.getAttribute('data-v'); save();
+  if (Object.keys(S.ans.zav3).length === ZAV3.length) { var g = 0; ZAV3.forEach(function (_, k) { if (S.ans.zav3[k] === 0) g++; }); setPts('zav3', g, 2); }
+  rr('zav3'); rr('teo3'); checkS3();
+};
+TEO[3] = [
+  '<p><b>Hypertextový odkaz</b> po kliknutí preskočí inam. Označ text, tvar alebo obrázok → <span class="ui">Vložiť</span> → <span class="ui">Prepojenie</span>. Kam môže viesť:</p>' +
+  '<ul><li><span class="ui">Existujúci súbor alebo webová stránka</span> – web (napíšeš adresu) alebo súbor v počítači,</li><li><span class="ui">Miesto v tomto dokumente</span> – konkrétna snímka tejto prezentácie (interaktívne menu),</li><li><span class="ui">Vytvoriť nový dokument</span> – iná prezentácia, <span class="ui">E-mailová adresa</span> – otvorí poštový program.</li></ul>' +
+  '<p><span class="ui">Zobrazovaný text</span> je to, čo vidno na snímke; <span class="ui">Obrazovkový komentár</span> sa ukáže pri ukázaní myšou. V normálnom zobrazení odkaz vyskúšaš pravým tlačidlom → <span class="ui">Otvoriť hypertextové prepojenie</span>; počas prezentácie naň stačí kliknúť.</p>' +
+  '<p>Pozor: pri odkaze na súbor v počítači musíš pri presune prezentácie preniesť aj ten súbor. V interaktívnom menu daj na každú snímku tlačidlo <b>Späť do menu</b> – a pred prezentovaním všetko preklikaj.</p>',
+  '<p>A <b>hiperhivatkozás</b> <span class="sk">(hypertextový odkaz)</span> kattintásra máshová ugrik. Jelöld ki a szöveget, alakzatot vagy képet → <span class="ui">Beszúrás</span> <span class="sk">(Vložiť)</span> → <span class="ui">Hivatkozás</span> <span class="sk">(Prepojenie)</span>. Hová mutathat:</p>' +
+  '<ul><li><span class="ui">Létező fájl vagy weblap</span> <span class="sk">(Existujúci súbor alebo webová stránka)</span> – weboldal (beírod a címét) vagy fájl a gépen,</li><li><span class="ui">Dokumentum adott pontja</span> <span class="sk">(Miesto v tomto dokumente)</span> – a bemutató egy adott diája (interaktív menü),</li><li><span class="ui">Új dokumentum létrehozása</span> – másik bemutató, <span class="ui">E-mail-cím</span> <span class="sk">(E-mailová adresa)</span> – megnyitja a levelezőprogramot.</li></ul>' +
+  '<p>A <span class="ui">Megjelenítendő szöveg</span> <span class="sk">(Zobrazovaný text)</span> látszik a dián; az <span class="ui">Elemleírás</span> <span class="sk">(Obrazovkový komentár)</span> rámutatáskor jelenik meg. Normál nézetben jobb gomb → <span class="ui">Hivatkozás megnyitása</span> paranccsal próbálod ki; vetítés közben elég rákattintani.</p>' +
+  '<p>Figyelem: ha a gépen lévő fájlra hivatkozol, a bemutató áthelyezésekor azt a fájlt is át kell vinned. Interaktív menünél minden diára tegyél <b>Vissza a menübe</b> gombot – és előadás előtt mindent kattints végig.</p>',
+  function () { return !!S.pts.zav3; }];
+function checkS3() { if (S.pts.links && S.pts.zav3) markDone('s3'); }
+
+/* ===== Š4: test (8 otázok) ===== */
+var TESTQ = [
+  {t:1, q:['Na ktorej karte nastavíš, ako sa objaví ďalšia snímka?','Melyik lapon állítod be, hogyan jelenjen meg a következő dia?'],
+   o:[['Prechody','Áttűnések'],['Animácie','Animációk'],['Vložiť','Beszúrás'],['Domov','Kezdőlap']],
+   fb:[['Prechod sa týka celej snímky a jej objavenia.','Az áttűnés az egész diára és a megjelenésére vonatkozik.'],['Animácie sú pre jednotlivé prvky na snímke.','Az Animációk a dia egyes elemeire vonatkoznak.'],['Na karte Vložiť je napríklad Prepojenie.','A Beszúrás lapon van pl. a Hivatkozás.'],['Domov má písmo, odseky a pod., nie prechody.','A Kezdőlapon betű, bekezdés stb. van, áttűnés nincs.']]},
+  {t:1, q:['Koľko prechodov môže mať jedna snímka?','Hány áttűnése lehet egy diának?'],
+   o:[['jeden','egy'],['dva','kettő'],['toľko, koľko má objektov','ahány objektum van rajta'],['neobmedzene','korlátlan']],
+   fb:[['Na snímku sa dá použiť len jeden efekt prechodu.','Egy diára csak egy áttűnési effektus alkalmazható.'],['Nie, len jeden.','Nem, csak egy.'],['To platí skôr pre animácie – tie sú na prvkoch.','Ez inkább az animációkra igaz – azok az elemeken vannak.'],['Nie, len jeden.','Nem, csak egy.']]},
+  {t:1, q:['Medzi 2. a 3. snímkou nechceš žiadny prechod. Kde ho zrušíš?','A 2. és a 3. dia között nem kell áttűnés. Hol törlöd?'],
+   o:[['na 3. snímke (Žiadny)','a 3. dián (Nincs)'],['na 2. snímke','a 2. dián'],['na oboch snímkach','mindkét dián'],['na 1. snímke','az 1. dián']],
+   fb:[['Prechod sa nastavuje na snímke, ktorá sa objavuje – teda na 3.','Az áttűnést annál a diánál állítod, amelyik megjelenik – vagyis a 3.-nál.'],['Prechod 2. snímky platí medzi 1. a 2.','A 2. dia áttűnése az 1. és a 2. között hat.'],['Stačí jedna – tá, ktorá sa objavuje.','Elég egy – amelyik megjelenik.'],['1. snímka s tým nesúvisí.','Az 1. diának ehhez nincs köze.']]},
+  {t:2, q:['Obrázok má Spustenie Po predchádzajúcej a Oneskorenie 2 s. Kedy sa začne?','A kép Indítása Az előző után, Késleltetése 2 mp. Mikor indul?'],
+   o:[['2 s po skončení predchádzajúcej animácie','2 mp-cel az előző animáció vége után'],['2 s po začiatku predchádzajúcej animácie','2 mp-cel az előző animáció kezdete után'],['po 2 kliknutiach','2 kattintás után'],['hneď na začiatku snímky','rögtön a dia elején']],
+   fb:[['Pri Po predchádzajúcej sa oneskorenie ráta od konca predchádzajúceho efektu.','Az előző után esetén a késleltetés az előző effektus végétől számít.'],['Tak by to bolo pri S predchádzajúcou.','Így az Együtt az előzővel beállításnál lenne.'],['Oneskorenie sa udáva v sekundách, nie v kliknutiach.','A késleltetés másodperc, nem kattintás.'],['Oneskorenie 2 s by ho posunulo.','A 2 mp késleltetés eltolná.']]},
+  {t:2, q:['Ktorý druh animácie upozorní na prvok, ktorý už na snímke vidno?','Melyik animációfajta hívja fel a figyelmet a dián már látható elemre?'],
+   o:[['zvýraznenie','kiemelési effektus'],['efekt na úvod','belépési effektus'],['efekt ukončenia','kilépési effektus'],['prechod','áttűnés']],
+   fb:[['Zvýraznenie upriami pozornosť na už viditeľný objekt.','A kiemelési effektus a már látható objektumra irányítja a figyelmet.'],['Efekt na úvod prvok zobrazí.','A belépési effektus megjeleníti az elemet.'],['Efekt ukončenia prvok skryje.','A kilépési effektus eltünteti az elemet.'],['Prechod sa týka celej snímky.','Az áttűnés az egész diára vonatkozik.']]},
+  {t:2, q:['Kde vidíš všetky animácie snímky a ich poradie?','Hol látod a dia összes animációját és a sorrendjüket?'],
+   o:[['na table animácií','az Animáció munkaablakban'],['na karte Prechody','az Áttűnések lapon'],['v okne Vložiť prepojenie','a Hivatkozás beszúrása ablakban'],['na karte Domov','a Kezdőlapon']],
+   fb:[['Tabla animácií ich ukáže, dajú sa tu presúvať aj mazať.','Az Animáció munkaablak mutatja őket, itt át is rendezheted és törölheted őket.'],['Prechody sú pre snímky, nie pre animácie.','Az Áttűnések a diákra vonatkoznak, nem az animációkra.'],['To je okno pre odkazy.','Ez a hivatkozások ablaka.'],['Domov animácie nezobrazuje.','A Kezdőlap nem mutatja az animációkat.']]},
+  {t:3, q:['Ako vytvoríš odkaz z menu na 5. snímku tej istej prezentácie?','Hogyan készítesz hivatkozást a menüből ugyanennek a bemutatónak az 5. diájára?'],
+   o:[['Vložiť → Prepojenie → Miesto v tomto dokumente','Beszúrás → Hivatkozás → Dokumentum adott pontja'],['Prechody → Možnosti efektu','Áttűnések → Effektus beállításai'],['Vložiť → Prepojenie → E-mailová adresa','Beszúrás → Hivatkozás → E-mail-cím'],['Animácie → Pridať animáciu','Animációk → Animáció hozzáadása']],
+   fb:[['Miesto v tomto dokumente = snímka tejto prezentácie.','A Dokumentum adott pontja = a bemutató egy diája.'],['Možnosti efektu menia smer prechodu.','Az Effektus beállításai az áttűnés irányát állítják.'],['To by otvorilo poštový program.','Ez a levelezőprogramot nyitná meg.'],['Animácia odkaz nevytvorí.','Az animáció nem hoz létre hivatkozást.']]},
+  {t:3, q:['Kedy animácia prezentácii naozaj pomôže?','Mikor segít valóban az animáció a bemutatónak?'],
+   o:[['Kroky postupu sa objavujú po jednom, ako o nich hovoríš','A folyamat lépései egyenként jelennek meg, ahogy beszélsz róluk'],['Každý nadpis vletí, aby to bolo zaujímavejšie','Minden cím berepül, hogy érdekesebb legyen'],['Každá odrážka má iný efekt','Minden felsorolásnak más effektusa van'],['Všetky prvky sa točia, kým hovoríš','Minden elem forog, amíg beszélsz']],
+   fb:[['Animácia má vysvetľovať, nie zdobiť – to sme si povedali aj minule.','Az animáció magyarázzon, ne díszítsen – ezt a múlt órán is mondtuk.'],['Lietajúce nadpisy odvádzajú pozornosť od toho, čo hovoríš.','A repkedő címek elvonják a figyelmet arról, amit mondasz.'],['Veľa rôznych efektov pôsobí chaoticky.','A sok különböző effektus kaotikus.'],['Pohyb bez dôvodu ruší publikum.','Az ok nélküli mozgás zavarja a közönséget.']]}
+];
+function testInit() {
+  var seed = 'test' + (S.test && S.test.round || 0);
+  S.test = S.test || {};
+  S.test.round = (S.test.round || 0) + 1;
+  S.test.order = shuffle(TESTQ.map(function (_, i) { return i; }), seed);
+  S.test.i = 0; S.test.a = []; S.test.done = false; save();
+}
+R.test = function () {
+  var el = $('#a-test'); if (!el) return;
+  var T = S.test, n = TEST_N, h = '';
+  if (!T || !T.order) {
+    el.innerHTML = '<p>' + tr('Osem otázok, po jednej, s vysvetlením. Do známky sa počíta prvý pokus, potom si test môžeš zopakovať.', 'Nyolc kérdés, egyenként, magyarázattal. A jegybe az első próbálkozás számít, utána gyakorlásként megismételheted.') + '</p><div class="row mt"><button class="btn" data-a="tStart">' + tr('Začať test (8 otázok)', 'Teszt indítása (8 kérdés)') + '</button></div>';
+    return;
+  }
+  var dots = '<div class="tprog" aria-hidden="true">' + T.order.map(function (x, k) {
+    var a = T.a[k]; return '<i class="' + (a == null ? (k === T.i && !T.done ? 'cur' : '') : a === 0 ? 'ok' : 'no') + '"></i>';
+  }).join('') + '</div>';
+  if (T.done) {
+    var s = T.a.filter(function (a) { return a === 0; }).length, f = T.first.filter(Boolean).length, p = Math.round(f / n * 100);
+    var topics = [1, 2, 3].map(function (tp) {
+      var idx = T.order.map(function (qi, k) { return [qi, k]; }).filter(function (x) { return TESTQ[x[0]].t === tp; });
+      var ok = idx.filter(function (x) { return T.first[x[1]]; }).length;
+      return '<span class="tchip" style="--c:' + SECS[tp - 1].c + '"><em>' + tp + '</em>' + esc(L(SECS[tp - 1].name)) + ': ' + ok + ' / ' + idx.length + '</span>';
+    }).join(' ');
+    h = '<div class="tcard">' + dots + '<div class="row"><span class="grade">' + p + ' %</span><div><h3>' + tr('Prvý pokus', 'Első próbálkozás') + ': ' + f + ' / ' + n + ' – ' + gradeWord(gradeOf(p)) + '</h3>' +
+      '<p class="small">' + tr('Do známky sa počíta prvý pokus. Tento pokus', 'A jegybe az első próbálkozás számít. Ez a próbálkozás') + ': ' + s + ' / ' + n + '.</p></div></div><div class="row mt">' + topics + '</div>' +
+      '<div class="row mt"><button class="btn ghost small-b" data-a="tStart">' + tr('Precvičiť znova', 'Gyakorlás újra') + '</button></div></div>';
+    el.innerHTML = h; return;
+  }
+  var qi = T.order[T.i], q = TESTQ[qi], a = T.a[T.i];
+  h = '<div class="tcard">' + dots + '<div class="ttop">' + tr('Otázka', 'Kérdés') + ' ' + (T.i + 1) + ' / ' + n + '</div><p class="tq">' + esc(L(q.q)) + '</p>' + mcq('tq' + qi + '_' + T.round, q, a, 'tAns');
+  if (a != null) h += '<div class="row mt"><button class="btn" data-a="tNext">' + (T.i + 1 < n ? tr('Ďalšia otázka', 'Következő kérdés') : tr('Vyhodnotiť', 'Kiértékelés')) + '</button></div>';
+  el.innerHTML = h + '</div>';
+};
+A.tStart = function () { testInit(); rr('test'); var o = $('#a-test .opt'); if (o) o.focus({preventScroll:true}); };
+A.tAns = function (el) {
+  var T = S.test; if (!T || T.done || T.a[T.i] != null || el.getAttribute('aria-disabled') === 'true') return;
+  T.a[T.i] = +el.getAttribute('data-v'); save(); rr('test');
+  var b = $('#a-test [data-a="tNext"]'); if (b) b.focus({preventScroll:true});
+};
+A.tNext = function () {
+  var T = S.test; if (T.a[T.i] == null) return;
+  if (T.i + 1 < T.order.length) { T.i++; save(); rr('test'); var o = $('#a-test .opt'); if (o) o.focus({preventScroll:true}); return; }
+  T.done = true;
+  if (!T.first) {
+    T.first = T.order.map(function (x, k) { return T.a[k] === 0; });
+    addXP(T.first.filter(Boolean).length * 10, 'test');
+    renderPath(); save(); rr('test'); markDone('s4'); sendResult(); rr('game'); return;
+  }
+  save(); rr('test'); rr('final'); rr('game');
+};
+
+/* ===== výsledok (inf-vysledok v2) ===== */
+function slug(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40) || 'ziak'; }
+function secPts(id) {
+  if (id === 's4') return [S.test && S.test.first ? S.test.first.filter(Boolean).length : 0, TEST_N];
+  var g = 0, m = 0; (SAN_PTS[id] || []).forEach(function (k) { m += TASK_KEYS[k]; if (S.pts[k]) g += S.pts[k][0]; }); return [g, m];
+}
+function resultObj() {
+  var g = gradeOf(totalPct()), tp = secPts('s4');
+  var tasksG = 0, tasksM = 0; Object.keys(TASK_KEYS).forEach(function (k) { tasksM += TASK_KEYS[k]; if (S.pts[k]) tasksG += S.pts[k][0]; });
+  var san = SECS.map(function (s) {
+    var p = s.req ? secPts(s.id) : [0, 0];
+    return {c:s.n, nazov:s.name[0], povinny:s.req, hotovy:!!S.done[s.id], body:p[0], max:p[1], percento:p[1] ? Math.round(p[0] / p[1] * 100) : (S.done[s.id] ? 100 : 0)};
+  });
+  var bon = SECS.filter(function (s) { return !s.req; });
+  var o = {format:'inf-vysledok', verzia:2, hodina:{id:LESSON, nazov:LESSON_TITLE, rocnik:'2. ročník'}, ziak:{meno:S.name.trim(), trieda:S.cls.trim()}, odovzdane:new Date().toISOString(),
+    sanony:san, povinne:{hotove:reqDone(), spolu:SECS.filter(function (s) { return s.req; }).length}, bonus:{hotove:bon.filter(function (s) { return S.done[s.id]; }).length, spolu:bon.length},
+    ulohy:{body:tasksG, max:tasksM, percento:taskPct()}, test:{spravne:tp[0], otazok:TEST_N, percento:testPct()},
+    cas:{aktivny_s:S.time.total, ciel_min:TIME_GOAL_MIN, percento:timePct(), sedenia:S.sedenia.map(function (x) { return {s:x.s}; })},
+    vahy:{test:40, ulohy:40, cas:20}, spolu_percento:totalPct(), znamka:g[0], znamka_slovom:g[1], xp:S.xp,
+    doplnky:{jazyk:LANG, rychlovka:S.quick ? S.quick.sc : null, odkazy_otestovane:!!(S.ans.lk && S.ans.lk.tested), mini_hra_rekord:S.game.best}};
+  o.kontrola = fnv(JSON.stringify(o) + '|GIKOA-RS-INF'); return o;
+}
+var SENDING = false;
+function sendResult() {
+  if (!(S.test && S.test.first)) return;
+  SENDING = true; rr('final');
+  var o = resultObj();
+  var p = SYNC && LOGGED ? SYNC.vysledok(o) : Promise.resolve({ok:false, err:'vypnute'});
+  p.then(function (r) { SENDING = false; S.sent = r && r.ok ? {stav:'ok', cas:Date.now()} : {stav:'err', err:r && r.err}; saveLocal(); rr('final'); });
+}
+R.final = function () {
+  var el = $('#a-final'); if (!el) return;
+  if (!(S.test && S.test.first)) { el.innerHTML = lockMsg('Výsledok uvidíš po teste.', 'Az eredményt a teszt után látod.'); return; }
+  var g = gradeOf(totalPct()), bon = SECS.filter(function (s) { return !s.req; });
+  var rows = SECS.filter(function (s) { return s.req; }).map(function (s) { var p = secPts(s.id); return '<tr><td>' + tr('Šanón ', '') + s.n + tr(': ', '. dosszié: ') + esc(L(s.name)) + (S.done[s.id] ? '' : tr(' (nedokončený)', ' (befejezetlen)')) + '</td><td>' + (p[1] ? Math.round(p[0] / p[1] * 100) : 0) + ' % <span class="small">(' + p[0] + ' / ' + p[1] + ' ' + tr('b', 'p') + ')</span></td></tr>'; }).join('');
+  var st = SENDING ? {stav:'wait'} : (S.sent || {});
+  var sendMsg = st.stav === 'ok' ? '<span class="small" style="color:var(--ok);font-weight:800">' + tr('Odoslané učiteľovi do tabuľky.', 'Elküldve a tanár táblázatába.') + '</span>' : st.stav === 'wait' ? '<span class="small">' + tr('Odosielam…', 'Küldés…') + '</span>' : st.stav === 'err' ? '<span class="small" style="color:var(--bad);font-weight:800">' + tr('Neodoslané', 'Nem sikerült elküldeni') + ' (' + (st.err === 'pin' ? tr('PIN nesedí', 'a PIN nem egyezik') : st.err === 'vypnute' ? tr('bez pripojenia k tabuľke', 'nincs kapcsolat a táblázattal') : tr('chýba internet', 'nincs internet')) + '). ' + tr('Skús znova alebo odovzdaj zálohu.', 'Próbáld újra, vagy add le a mentést.') + '</span>' : '';
+  el.innerHTML = '<p><b>' + esc(S.name) + '</b> · ' + esc(S.cls) + '</p><table class="sum">' + rows +
+    '<tr><td>' + tr('Bonus (nepočíta sa do známky)', 'Bónusz (nem számít a jegybe)') + '</td><td>' + bon.filter(function (s) { return S.done[s.id]; }).length + ' / ' + bon.length + '</td></tr>' +
+    '<tr><td>' + tr('Test (prvý pokus)', 'Teszt (első próbálkozás)') + ' · 40 %</td><td>' + testPct() + ' %</td></tr>' +
+    '<tr><td>' + tr('Úlohy šanónov 1 – 3 (body na prvý pokus)', 'Az 1–3. dosszié feladatai (első próbálkozás)') + ' · 40 %</td><td>' + taskPct() + ' %</td></tr>' +
+    '<tr><td>' + tr('Aktívny čas', 'Aktív idő') + ' · 20 % <span class="small">(100 % = ' + TIME_GOAL_MIN + ' min, ' + tr('sčítané zo všetkých sedení', 'minden alkalom összesen') + ')</span></td><td><span id="sumTime">' + fmt(S.time.total) + '</span> min · ' + timePct() + ' %</td></tr>' +
+    '<tr><th>' + tr('Spolu', 'Összesen') + '</th><td>' + totalPct() + ' % · <span class="grade" style="font-size:1rem;padding:0 8px">' + g[0] + '</span> ' + gradeWord(g) + '</td></tr></table>' +
+    '<div class="row mt"><button class="btn" data-a="send"' + (st.stav === 'wait' ? ' disabled' : '') + '>' + (st.stav === 'ok' ? tr('Odoslať znova (aktuálny stav)', 'Újraküldés (aktuális állapot)') : tr('Odoslať výsledok učiteľovi', 'Eredmény elküldése a tanárnak')) + '</button>' + sendMsg + '</div>' +
+    '<div class="row mt"><button class="btn ghost" data-a="dl"><svg class="i"><use href="#i-down"/></svg>' + tr('Stiahnuť zálohu (.json)', 'Mentés letöltése (.json)') + '</button>' + (S.dl ? '<span class="small">' + tr('Záloha stiahnutá.', 'A mentés letöltve.') + '</span>' : '<span class="small">' + tr('Pre istotu, keby nešiel internet.', 'Biztos, ami biztos, ha nem menne az internet.') + '</span>') + '</div>' +
+    (IN_FRAME ? '<p class="small mt">' + tr('V tomto okne sa súbor nemusí dať stiahnuť. Na hodine používaj súbor od učiteľa.', 'Ebben az ablakban lehet, hogy nem tölthető le a fájl. Az órán a tanártól kapott fájlt használd.') + '</p>' : '') +
+    '<div class="cert" id="cert"><p class="small">Informatika · II.C · Gymnázium Ivana Kraska</p><h3>' + tr('Certifikát', 'Oklevél') + '</h3><p>' + tr('Animácie, prechody, hypertextové odkazy', 'Animációk, áttűnések, hiperhivatkozások') + '</p><div class="nm">' + esc(S.name || tr('Tvoje meno', 'A neved')) + '</div>' +
+    '<p>' + (S.cls ? esc(S.cls) + ' · ' : '') + esc(L(rankOf(S.xp)[1])) + ' · ' + S.xp + ' XP · ' + reqDone() + '/4 ' + tr('šanóny', 'dosszié') + '</p><p class="small">Miroslav Lajgút - Informatika - II.C</p></div>' +
+    '<div class="row mt">' + (IN_FRAME ? '<span class="small">' + tr('Certifikát si odfoť alebo urob snímku obrazovky.', 'Az oklevelet fotózd le, vagy készíts képernyőképet.') + '</span>' : '<button class="btn ghost small-b" data-a="print">' + tr('Vytlačiť certifikát', 'Oklevél nyomtatása') + '</button>') + '</div>' +
+    '<div class="panel mt"><h3>' + tr('Domáca úloha', 'Házi feladat') + '</h3><p style="margin:0">' + tr('Do svojej prezentácie z minulej hodiny pridaj <b>jeden pokojný prechod na všetky snímky</b>, <b>jednu animáciu, ktorá niečo vysvetľuje</b> (kroky po jednom), a na poslednú snímku <b>odkaz na zdroj</b>. Hodinu otvoríš aj doma: zadaj to isté meno, triedu a PIN. Kto chce viac, skúsi <a href="#s6">bonus: interaktívne menu</a>.', 'A múlt órai prezentációdba tegyél <b>egy nyugodt áttűnést az összes diára</b>, <b>egy animációt, amely magyaráz valamit</b> (lépések egyenként), az utolsó diára pedig <b>hivatkozást a forrásra</b>. Az órát otthon is megnyithatod: ugyanazt a nevet, osztályt és PIN-t add meg. Aki többet szeretne, próbálja ki a <a href="#s6">bónuszt: interaktív menü</a>.') + '</p></div>';
+};
+A.send = function () { sendResult(); };
+A.dl = function () {
+  if (!(S.test && S.test.first)) return;
+  S.dl = true; save();
+  var o = resultObj(), blob = new Blob([JSON.stringify(o, null, 2)], {type:'application/json'});
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = LESSON + '_' + slug(S.cls) + '_' + slug(S.name) + '.json';
+  document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast(tr('Záloha stiahnutá.', 'A mentés letöltve.')); rr('final');
+};
+A.print = function () { if (!IN_FRAME) window.print(); };
+
+/* ===== Š5: mini hra „Kde to nájdem?“ ===== */
+var GOPTS = [['trans', ['Prechody','Áttűnések'], 't-trans'], ['anim', ['Animácie','Animációk'], 't-anim'], ['link', ['Vložiť › Prepojenie','Beszúrás › Hivatkozás'], 't-link'], ['pane', ['Tabla animácií','Animáció munkaablak'], 't-pane'], ['dur', ['Trvanie','Időtartam'], 'i-clock'], ['delay', ['Oneskorenie','Késleltetés'], 'i-clock']];
+var GITEMS = [
+  [['Zmiznutie na 2. snímke','Elhalványulás a 2. diára'],'trans'], [['Morfing medzi dvoma snímkami','Alakváltás két dia között'],'trans'], [['Rovnaký prechod na všetky snímky','Ugyanaz az áttűnés minden diára'],'trans'],
+  [['Nadpis má vletieť','A cím berepüljön'],'anim'], [['Obrázok zmizne zo snímky','A kép eltűnjön a diáról'],'anim'], [['Dráha pohybu pre autobus','Mozgásvonal a busznak'],'anim'],
+  [['Skok na 5. snímku','Ugrás az 5. diára'],'link'], [['Tlačidlo na web školy','Gomb az iskola weboldalára'],'link'], [['E-mailová adresa na snímke Kontakt','E-mail-cím a Kapcsolat dián'],'link'],
+  [['Zmeniť poradie animácií','Az animációk sorrendjének módosítása'],'pane'], [['Prehľad všetkých animácií snímky','A dia összes animációjának áttekintése'],'pane'],
+  [['Efekt má bežať pomalšie','Lassabban fusson az effektus'],'dur'], [['Prechod má byť rýchlejší','Gyorsabb legyen az áttűnés'],'dur'],
+  [['Počkať 1 s po predchádzajúcom efekte','Várjon 1 mp-et az előző effektus után'],'delay'], [['Spustiť sa až o 2 s','Csak 2 mp múlva induljon'],'delay']
+];
+var G = {on:false, t:0, list:[], i:0, sc:0, timer:null, fb:''};
+R.game = function () {
+  var el = $('#a-game'); if (!el) return;
+  if (!(S.test && S.test.first)) { el.innerHTML = lockMsg('Mini hra sa odomkne po teste (šanón 4).', 'A minijáték a teszt után nyílik meg (4. dosszié).'); return; }
+  if (G.on) {
+    el.innerHTML = '<div class="arena"><div class="gbar"><i id="gbar" style="width:' + (G.t / 450 * 100) + '%"></i></div><div class="row" style="justify-content:space-between;margin-top:6px"><b>' + tr('Body', 'Pont') + ': ' + G.sc + '</b><span class="small" id="gsec">' + Math.ceil(G.t / 10) + ' s</span></div>' +
+      '<p class="gq">' + esc(L(G.list[G.i][0])) + '</p><div class="gtools">' + GOPTS.map(function (k) { return '<button class="tool" data-a="gAns" data-v="' + k[0] + '"><svg class="i" style="width:28px;height:28px" aria-hidden="true"><use href="#' + k[2] + '"/></svg>' + esc(L(k[1])) + '</button>'; }).join('') + '</div><p class="small mt" style="min-height:1.4em">' + esc(G.fb) + '</p></div>';
+    return;
+  }
+  el.innerHTML = '<div class="arena"><p class="gq">' + tr('Kde to nájdem?', 'Hol találom?') + '</p><p>' + tr('Máš 45 sekúnd. Za správnu odpoveď +1, za chybnú −1.', '45 másodperced van. Jó válasz +1, rossz −1.') + '</p>' +
+    (S.game.best != null ? '<p><b>' + tr('Tvoj rekord', 'A rekordod') + ': ' + S.game.best + '</b> · ' + tr('odohrané hry', 'lejátszott játékok') + ': ' + S.game.played + '</p>' : '') +
+    '<div class="row" style="justify-content:center"><button class="btn" data-a="gStart">' + (S.game.played ? tr('Hrať znova', 'Újra') : 'Start') + '</button></div></div>';
+};
+A.gStart = function () {
+  G.on = true; G.t = 450; G.sc = 0; G.i = 0; G.fb = '';
+  G.list = shuffle(GITEMS, 'g' + Date.now()).concat(shuffle(GITEMS, 'h' + Date.now()));
+  clearInterval(G.timer);
+  G.timer = setInterval(function () {
+    G.t--; var b = $('#gbar'); if (b) b.style.width = (G.t / 450 * 100) + '%';
+    if (G.t % 10 === 0) { var s = $('#gsec'); if (s) s.textContent = Math.ceil(G.t / 10) + ' s'; }
+    if (G.t <= 0) gEnd();
+  }, 100);
+  rr('game'); var w = $('#a-game .tool'); if (w) w.focus({preventScroll:true});
+};
+A.gAns = function (el) {
+  if (!G.on) return; var it = G.list[G.i], v = el.getAttribute('data-v'), ok = v === it[1];
+  var nm = L(GOPTS.filter(function (k) { return k[0] === it[1]; })[0][1]);
+  if (ok) { G.sc++; G.fb = '✓ ' + L(it[0]) + ' → ' + nm; } else { G.sc = Math.max(0, G.sc - 1); G.fb = '✗ ' + L(it[0]) + ': ' + tr('správne je ', 'helyesen: ') + nm + '.'; }
+  G.i = (G.i + 1) % G.list.length;
+  rr('game'); var b = $('#a-game [data-v="' + v + '"]'); if (b) b.focus({preventScroll:true});
+};
+function gEnd() {
+  clearInterval(G.timer); G.on = false;
+  var first = !S.game.played; S.game.played++; S.game.best = Math.max(S.game.best || 0, G.sc); save();
+  if (first) { addXP(G.sc * 3, tr('mini hra', 'minijáték')); markDone('s5'); } else toast(tr('Hra skončila: ', 'Vége: ') + G.sc + tr(' bodov.', ' pont.'));
+  rr('game');
+}
+
+/* ===== bonus: menu v skutočnom PowerPointe ===== */
+var BSTEPS = [
+  [['Nová prezentácia so 4 snímkami: Menu, O nás, Galéria, Kontakt.','Új bemutató 4 diával: Menü, Rólunk, Galéria, Kapcsolat.'], ['Na snímky daj len nadpis a 2 – 3 kľúčové slová (6 × 6).','A diákra csak cím és 2–3 kulcsszó kerüljön (6×6).']],
+  [['Na snímku Menu nakresli 3 tlačidlá (tvary) s názvami tém.','A Menü diára rajzolj 3 gombot (alakzatot) a témák nevével.'], ['Vložiť → Tvary. Text napíšeš priamo do tvaru.','Beszúrás → Alakzatok. A szöveget közvetlenül az alakzatba írod.']],
+  [['Každému tlačidlu nastav odkaz na správnu snímku.','Minden gombhoz állíts be hivatkozást a megfelelő diára.'], ['Označ tvar → Vložiť → Prepojenie → Miesto v tomto dokumente.','Jelöld ki az alakzatot → Beszúrás → Hivatkozás → Dokumentum adott pontja.']],
+  [['Na každú snímku s obsahom daj tlačidlo Späť do menu.','Minden tartalomdiára tegyél Vissza a menübe gombot.'], ['Odkaz vedie na snímku 1. Tlačidlo skopíruj, odkaz sa skopíruje s ním.','A hivatkozás az 1. diára mutat. A gombot másold, a hivatkozás vele együtt másolódik.']],
+  [['Snímku O nás duplikuj, na kópii presuň logo a daj jej prechod Morfing.','A Rólunk diát duplikáld, a másolaton mozgasd el a logót, és adj neki Alakváltás áttűnést.'], ['Karta Prechody → Morfing. Pozri si Ukážku.','Áttűnések lap → Alakváltás. Nézd meg az Előnézetet.']],
+  [['Na Galériu daj animáciu: nadpis Pri kliknutí, obrázok Po predchádzajúcej.','A Galériára tegyél animációt: cím Kattintásra, kép Az előző után.'], ['Skontroluj poradie na table animácií.','Ellenőrizd a sorrendet az Animáció munkaablakban.']],
+  [['Preklikaj prezentáciu (F5) – funguje každé tlačidlo tam aj späť?','Kattintsd végig a vetítést (F5) – minden gomb működik oda és vissza?'], ['Ako Máté: nefunkčný odkaz je horší ako žiadny.','Mint Máté: a nem működő hivatkozás rosszabb, mint ha nem is lenne.']],
+  [['Ulož ako menu_priezvisko.pptx.','Mentsd menu_vezeteknev.pptx néven.'], ['Pre pokročilých: kvízová snímka – Animácie → Spúšťač → Pri kliknutí → objekt.','Haladóknak: kvízdia – Animációk → Eseményindító → Kattintásra → objektum.']]
+];
+R.bonus = function () {
+  var el = $('#a-bonus'); if (!el) return;
+  var a = S.ans.bonus || {}, n = BSTEPS.filter(function (_, i) { return a[i]; }).length;
+  el.innerHTML = '<div class="prog" aria-hidden="true"><i style="width:' + Math.round(n / BSTEPS.length * 100) + '%"></i></div><p class="small">' + tr('Hotové kroky', 'Kész lépések') + ': <b>' + n + ' / ' + BSTEPS.length + '</b></p><div class="steps">' +
+    BSTEPS.map(function (s, i) { return '<button class="step" data-a="bStep" data-v="' + i + '" aria-pressed="' + (!!a[i]) + '"><span class="o">' + (a[i] ? '✓' : i + 1) + '</span><span>' + esc(L(s[0])) + '<small>' + esc(L(s[1])) + '</small></span></button>'; }).join('') + '</div>';
+};
+A.bStep = function (el) {
+  var i = +el.getAttribute('data-v'); S.ans.bonus = S.ans.bonus || {}; S.ans.bonusXP = S.ans.bonusXP || {};
+  S.ans.bonus[i] = !S.ans.bonus[i];
+  if (S.ans.bonus[i] && !S.ans.bonusXP[i]) { S.ans.bonusXP[i] = 1; addXP(5, 'bonus'); }
+  save();
+  if (BSTEPS.every(function (_, k) { return S.ans.bonus[k]; })) markDone('s6');
+  rr('bonus'); var b = $('#a-bonus [data-v="' + i + '"]'); if (b) b.focus({preventScroll:true});
+};
+
+/* ===== teacher panel (po slovensky) ===== */
+var resRows = [], resetArm = false;
+function teacherHTML() {
+  return '<div class="tp" role="dialog" aria-modal="true" aria-labelledby="tph"><div class="row" style="justify-content:space-between"><h2 id="tph">Pre učiteľa</h2><button class="btn ghost small-b" data-a="tClose">Zavrieť</button></div><p>Učiteľská časť nie je súčasťou zverejnenej verzie.</p></div>';
+}
+function openTeacher() { var p = $('#tpanel'); p.innerHTML = teacherHTML(); p.hidden = false; var c = p.querySelector('[data-a="tClose"]'); if (c) c.focus(); }
+function closeTeacher() { $('#tpanel').hidden = true; if (false) history.replaceState(null, '', location.pathname + location.search); renderHeader(); }
+A.teacher = openTeacher; A.tClose = closeTeacher;
+A.board = function () { document.documentElement.classList.toggle('board'); openTeacher(); };
+A.reset1 = function () { resetArm = true; openTeacher(); };
+A.reset0 = function () { resetArm = false; openTeacher(); };
+A.reset2 = function () { resetArm = false; try { localStorage.removeItem(KEY); } catch (e) {} location.hash = ''; location.reload(); };
+function resCols(r) {
+  var pov = (r.sanony || []).filter(function (s) { return s.povinny; });
+  return [r.ziak.meno, r.ziak.trieda].concat(pov.map(function (s) { return s.percento + ' %' + (s.hotovy ? '' : ' ◐'); }))
+    .concat([r.ulohy.percento + ' %', r.test.percento + ' %', r.bonus.hotove + ' / ' + r.bonus.spolu, fmt(r.cas.aktivny_s), (r.cas.sedenia || []).length || 1, r.spolu_percento + ' %', r.znamka, r._chk]);
+}
+var RES_HEAD = ['Meno', 'Trieda', 'Š1', 'Š2', 'Š3', 'Š4', 'Úlohy', 'Test', 'Bonus', 'Akt. čas', 'Sedenia', 'Spolu', 'Známka', 'Kontrola'];
+function resTable() {
+  if (!resRows.length) return '<p class="small">Zatiaľ nič nenačítané.</p>';
+  return '<table class="tt"><tr>' + RES_HEAD.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr>' +
+    resRows.map(function (r) { return '<tr>' + resCols(r).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>';
+}
+function loadResults(files) {
+  var arr = Array.prototype.slice.call(files), left = arr.length;
+  arr.forEach(function (f) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var o = JSON.parse(rd.result);
+        if (o.format !== 'inf-vysledok' || !o.ziak) throw new Error('format');
+        var k = Object.assign({}, o); delete k.kontrola; delete k._chk;
+        o._chk = !o.hodina || o.hodina.id !== LESSON ? 'iná hodina' : fnv(JSON.stringify(k) + '|GIKOA-RS-INF') === o.kontrola ? 'OK' : 'upravený';
+        resRows = resRows.filter(function (r) { return !(normKey(r.ziak.meno) === normKey(o.ziak.meno) && normKey(r.ziak.trieda) === normKey(o.ziak.trieda)); }); resRows.push(o);
+      } catch (e) { toast('Súbor ' + f.name + ' sa nedá načítať.'); }
+      if (--left === 0) { resRows.sort(function (a, b) { return String(a.ziak.meno).localeCompare(String(b.ziak.meno), 'sk'); }); openTeacher(); }
+    };
+    rd.readAsText(f);
+  });
+}
+A.csv = function () {
+  if (!resRows.length) return;
+  var lines = [RES_HEAD.join(';')].concat(resRows.map(function (r) { return resCols(r).map(function (x) { return '"' + String(x).replace(/"/g, '""') + '"'; }).join(';'); }));
+  var blob = new Blob(['﻿' + lines.join('\r\n')], {type:'text/csv;charset=utf-8'}), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'vysledky_' + LESSON + '.csv'; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+A.theme = function () {
+  var dark = S.theme ? S.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  S.theme = dark ? 'light' : 'dark'; try { localStorage.setItem(THEMEKEY, S.theme); } catch (e) {} save(); applyTheme();
+};
+A.lang = function (el) {
+  var v = el.getAttribute('data-v'); if (v === LANG) return;
+  LANG = v; try { localStorage.setItem(LANGKEY, LANG); } catch (e) {}
+  renderShell(); renderAll(); if (!LOGGED) renderLogin();
+  if (CK) ckRender(); else if (!$('#tpanel').hidden) openTeacher();
+  var b = $(LANG === 'hu' ? '#lgHu' : '#lgSk'); if (b) b.focus({preventScroll:true});
+};
+
+/* ===== spoločná kontrola (projektor) ===== */
+var CK = null;
+function ckItems() {
+  var it = TESTQ.map(function (q, i) { return {h:tr('Test – otázka ', 'Teszt – ') + (i + 1) + tr('', '. kérdés'), q:L(q.q), a:L(q.o[0]), w:L(q.fb[0])}; });
+  return it.concat([
+    {h:tr('Pracovný list – úloha 1', 'Munkalap – 1. feladat'), q:tr('Prechod, či animácia? Na ktorej karte?', 'Áttűnés vagy animáció? Melyik lapon?'), a:tr('1 prechod (Prechody) · 2 animácia (Animácie) · 3 prechod – Použiť na všetky · 4 animácia – dráha pohybu · 5 prechod – Morfing · 6 animácia – zvýraznenie', '1 áttűnés (Áttűnések) · 2 animáció (Animációk) · 3 áttűnés – Mindegyikre · 4 animáció – mozgásvonal · 5 áttűnés – Alakváltás · 6 animáció – kiemelési effektus'), w:tr('Prechod = celá snímka, jeden na snímku. Animácia = prvok, môže ich byť viac.', 'Áttűnés = egész dia, diánként egy. Animáció = elem, több is lehet.')},
+    {h:tr('Pracovný list – úloha 2', 'Munkalap – 2. feladat'), q:tr('Dórino nastavenie a výsledný čas', 'Dóra beállítása és a teljes idő'), a:tr('Nadpis: Pri kliknutí, 0 s · Obrázok: S predchádzajúcou, 0 s · Text: Po predchádzajúcej, 1 s. Text je celý viditeľný po 2,5 s (1 s obrázok + 1 s oneskorenie + 0,5 s text).', 'Cím: Kattintásra, 0 mp · Kép: Együtt az előzővel, 0 mp · Szöveg: Az előző után, 1 mp. A szöveg 2,5 mp után látszik teljesen (1 mp kép + 1 mp késleltetés + 0,5 mp szöveg).'), w:tr('Oneskorenie pri Po predchádzajúcej sa ráta od konca predchádzajúceho efektu.', 'Az előző után késleltetése az előző effektus végétől számít.')},
+    {h:tr('Pracovný list – úloha 3', 'Munkalap – 3. feladat'), q:tr('Mapa menu: druh odkazu a cieľ', 'A menü térképe: hivatkozás típusa és célja'), a:tr('O nás → Miesto v tomto dokumente, snímka 2 · Galéria → Miesto v tomto dokumente, snímka 3 · Web školy → Existujúci súbor alebo webová stránka, adresa · Kontakt (e-mail) → E-mailová adresa · Späť do menu → snímka 1 (na každej snímke).', 'Rólunk → Dokumentum adott pontja, 2. dia · Galéria → Dokumentum adott pontja, 3. dia · Az iskola weboldala → Létező fájl vagy weblap, cím · Kapcsolat (e-mail) → E-mail-cím · Vissza a menübe → 1. dia (minden dián).'), w:tr('Odkaz na súbor v počítači nebude fungovať, ak súbor neprenesieš spolu s prezentáciou.', 'A gépen lévő fájlra mutató hivatkozás nem működik, ha a fájlt nem viszed át a bemutatóval.')}
+  ]);
+}
+function ckHTML() {
+  var items = ckItems(), it = items[CK.i];
+  return '<div class="tp" role="dialog" aria-modal="true" aria-labelledby="ckh" style="max-width:900px"><div class="row" style="justify-content:space-between"><h2 id="ckh">' + tr('Spoločná kontrola', 'Közös ellenőrzés') + '</h2><span class="small">' + (CK.i + 1) + ' / ' + items.length + '</span><button class="btn ghost small-b" data-a="ckClose">Späť do panela</button></div>' +
+    '<p class="ttop mt">' + esc(it.h) + '</p><p class="tq" style="font-size:1.6rem">' + esc(it.q) + '</p>' +
+    (CK.show ? '<div class="fb ok" style="font-size:1.2rem"><b>' + esc(it.a) + '</b><br>' + esc(it.w) + '</div>' : '<div class="row"><button class="btn" data-a="ckShow">' + tr('Ukázať odpoveď', 'Válasz mutatása') + '</button></div>') +
+    '<div class="row mt"><button class="btn ghost" data-a="ckPrev"' + (CK.i ? '' : ' disabled') + '>←</button><button class="btn" data-a="ckNext"' + (CK.i + 1 < items.length ? '' : ' disabled') + '>→</button></div></div>';
+}
+function ckRender() { var p = $('#tpanel'); p.innerHTML = ckHTML(); p.hidden = false; }
+A.ck = function () { CK = {i:0, show:false}; ckRender(); };
+A.ckShow = function () { CK.show = true; ckRender(); };
+A.ckNext = function () { CK.i++; CK.show = false; ckRender(); };
+A.ckPrev = function () { CK.i--; CK.show = false; ckRender(); };
+A.ckClose = function () { CK = null; openTeacher(); };
+
+/* ===== login + PIN sync ===== */
+var syncLast = ['', ''];
+function syncText(kind, text) {
+  if (LANG !== 'hu' || !text) return text;
+  var m = /(\d{1,2}:\d{2})/.exec(text), t = m ? m[1] : '';
+  if (/^Uložené o/.test(text)) return 'Mentve ' + t;
+  if (/^Ukladám/.test(text)) return 'Mentés…';
+  if (/^Hľadám/.test(text)) return 'Keresem a mentett órádat…';
+  if (/^Pokračuješ/.test(text)) return 'Ott folytatod, ahol abbahagytad.';
+  if (/^Uložené v počítači/.test(text)) return 'Mentve a gépen';
+  if (/^Bez internetu|^Neuložené/.test(text)) return 'Offline – később mentem.';
+  if (/^Na inom zariadení/.test(text)) return 'Egy másik gépen újabb változat van.';
+  if (/^PIN nesedí/.test(text)) return 'A PIN nem egyezik. Szólj a tanárnak.';
+  if (/^Načítaná/.test(text)) return 'Az újabb változat betöltve.';
+  if (/^Ukladám len/.test(text)) return 'Csak ezen a gépen mentek';
+  return text;
+}
+function setSync(kind, text) { syncLast = [kind, text]; var el = $('#sync'); if (!el) return; var tx = syncText(kind, text); el.hidden = !tx; el.className = 'sync ' + (kind || ''); el.textContent = tx || ''; el.title = tx || ''; }
+var lgErr = '', lgBusy = false, conflict = false;
+var lgDraft = {meno:'', trieda:'', pin:''};
+function loginHTML() {
+  return '<div class="box"><div class="row" style="justify-content:space-between;align-items:flex-start"><h2 id="lgh" style="margin:0">' + tr('Animácie, prechody, odkazy', 'Animációk, áttűnések, hivatkozások') + '</h2>' +
+    '<div class="langsw" role="group" aria-label="Nyelv / Jazyk"><button type="button" data-a="lang" data-v="hu" aria-pressed="' + (LANG === 'hu') + '">HU</button><button type="button" data-a="lang" data-v="sk" aria-pressed="' + (LANG === 'sk') + '">SK</button></div></div>' +
+    '<p class="small" style="margin:.3em 0 0">' + tr('Prihlás sa, aby si mohol hodinu dokončiť aj doma alebo na inom počítači.', 'Jelentkezz be, hogy otthon vagy másik gépen is befejezhesd az órát.') + '</p>' +
+    '<label>' + tr('Meno a priezvisko', 'Név (vezeték- és keresztnév)') + '<input id="lgName" autocomplete="off" value="' + esc(lgDraft.meno) + '"></label>' +
+    '<label>' + tr('Trieda', 'Osztály') + '<select id="lgCls"><option value="">' + tr('– vyber –', '– válassz –') + '</option>' + CLASSES.map(function (k) { return '<option' + (lgDraft.trieda === k ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></label>' +
+    '<label>' + tr('PIN (4 číslice, vymysli si ho)', 'PIN (4 számjegy, te találod ki)') + '<input id="lgPin" inputmode="numeric" maxlength="4" autocomplete="off" pattern="[0-9]*" value="' + esc(lgDraft.pin) + '"></label>' +
+    '<p class="small" style="margin:.6em 0 0">' + tr('PIN si zapamätaj, budeš ho potrebovať doma alebo na inom počítači.', 'Jegyezd meg a PIN-t, otthon vagy másik gépen szükséged lesz rá.') + '</p>' +
+    '<p class="small" style="margin:.2em 0 0">' + tr('Učiteľ uvidí tvoje meno, triedu a postup v tabuľke školy.', 'A tanár látja a neved, az osztályod és a haladásodat az iskola táblázatában.') + '</p>' +
+    '<p class="err" role="alert">' + esc(lgErr) + '</p>' +
+    '<div class="row"><button class="btn" data-a="login"' + (lgBusy ? ' disabled' : '') + '>' + (lgBusy ? tr('Hľadám tvoju hodinu…', 'Keresem az órádat…') : tr('Začať', 'Kezdés')) + '</button>' +
+    (!STUDENT ? '<button class="btn ghost small-b" data-a="loginSkip">Učiteľ: bez prihlásenia</button>' : '') + '</div></div>';
+}
+function renderLogin() { var el = $('#login'); el.hidden = LOGGED; if (!LOGGED) el.innerHTML = loginHTML(); }
+function readDraft() { var n = $('#lgName'), c = $('#lgCls'), p = $('#lgPin'); if (n) lgDraft = {meno:n.value, trieda:c.value, pin:p.value}; }
+document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('#login')) readDraft(); });
+document.addEventListener('change', function (e) { if (e.target.closest && e.target.closest('#login')) readDraft(); });
+A.login = function () {
+  readDraft();
+  var m = lgDraft.meno.trim(), t = lgDraft.trieda, pin = lgDraft.pin.trim();
+  if (m.split(/\s+/).length < 2 || normKey(m).length < 3) { lgErr = tr('Napíš celé meno a priezvisko.', 'Írd be a teljes neved (vezeték- és keresztnév).'); renderLogin(); $('#lgName').focus(); return; }
+  if (!t) { lgErr = tr('Vyber triedu.', 'Válaszd ki az osztályt.'); renderLogin(); $('#lgCls').focus(); return; }
+  if (!/^\d{4}$/.test(pin)) { lgErr = tr('PIN musí mať presne 4 číslice.', 'A PIN pontosan 4 számjegyből álljon.'); renderLogin(); $('#lgPin').focus(); return; }
+  lgErr = ''; lgBusy = true; renderLogin();
+  KEY = KEYBASE + '|' + normKey(t) + '|' + normKey(m); load();
+  S.name = m; S.cls = t;
+  SYNC.start(m, t, pin).then(function (r) {
+    lgBusy = false;
+    if (r.stav === 'chyba') {
+      lgErr = r.err === 'pin' ? tr('Tento PIN nesedí. Ak si ho zabudol, povedz učiteľovi.', 'Ez a PIN nem egyezik. Ha elfelejtetted, szólj a tanárnak.') : tr('Prihlásenie sa nepodarilo', 'A bejelentkezés nem sikerült') + ' (' + r.err + ').';
+      KEY = KEYBASE; renderLogin(); return;
+    }
+    S.name = m; S.cls = t;
+    S.sedenia.push({zac:new Date().toISOString(), s:0});
+    LOGGED = true; saveLocal(); if (r.stav === 'novy') SYNC.zmena();
+    if (r.stav === 'vypnute') setSync('local', 'Ukladám len v tomto počítači');
+    renderLogin(); renderAll(); toast(r.stav === 'nacitane' ? tr('Pokračuješ tam, kde si skončil.', 'Ott folytatod, ahol abbahagytad.') : tr('Vitaj, ', 'Szia, ') + m + '!');
+  });
+};
+A.loginSkip = function () { LOGGED = true; S.name = 'Učiteľ'; S.cls = '–'; KEY = KEYBASE + '|ucitel'; renderLogin(); renderAll(); };
+document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !LOGGED && e.target.closest && e.target.closest('#login')) { e.preventDefault(); A.login(); } });
+function conflictBar() {
+  var el = $('#conflict');
+  if (!conflict) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'conflict'; el.className = 'fb warn'; el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:55;max-width:640px;margin:auto'; document.body.appendChild(el); }
+  el.innerHTML = '<b>' + tr('Na inom počítači máš novšiu verziu hodiny.', 'Egy másik gépen újabb változata van az órádnak.') + '</b><div class="row mt"><button class="btn small-b" data-a="cfLoad">' + tr('Načítať novšiu verziu', 'Újabb változat betöltése') + '</button><button class="btn ghost small-b" data-a="cfKeep">' + tr('Ponechať túto', 'Ezt megtartom') + '</button></div>';
+}
+A.cfLoad = function () { conflict = false; conflictBar(); SYNC.vyries('nacitat'); };
+A.cfKeep = function () { conflict = false; conflictBar(); SYNC.vyries('ponechat'); };
+function syncInfo() {
+  var cur = SECS.filter(function (s) { return s.id === curSec; })[0];
+  var g = 0; Object.keys(TASK_KEYS).forEach(function (k) { if (S.pts[k]) g += S.pts[k][0]; });
+  return {stav:S.sent && S.sent.stav === 'ok' ? 'hotové – výsledok odoslaný' : (S.test && S.test.first ? 'test hotový' : 'rozpracované'), sanon:cur ? 'Š' + cur.n + ' ' + cur.name[0] : '', hotove:reqDone() + '/4', body:g + (S.test && S.test.first ? ' + test ' + S.test.first.filter(Boolean).length : ''), aktivny_s:S.time.total, sedenia:S.sedenia.length};
+}
+SYNC = PinSync({url:PIN_URL, hodina:LESSON, nazov:LESSON_TITLE,
+  getData:function () { return S; },
+  setData:function (o) { var th = S.theme; if (o && o.v === 1) { S = Object.assign(fresh(), o); S.theme = th; } saveLocal(); if (LOGGED) renderAll(); },
+  info:syncInfo,
+  onStatus:function (k, t) { setSync(k, t); },
+  onConflict:function () { conflict = true; conflictBar(); }
+});
+
+/* ===== delegation ===== */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-a]'); if (!el) { if (e.target.id === 'tpanel') closeTeacher(); return; }
+  var fn = A[el.getAttribute('data-a')]; if (fn) { if (el.tagName === 'A') e.preventDefault(); fn(el, e); }
+});
+document.addEventListener('change', function (e) {
+  var el = e.target;
+  if (el.getAttribute('data-ch') && CH[el.getAttribute('data-ch')]) CH[el.getAttribute('data-ch')](el);
+  if (el.getAttribute('data-file') === 'res' && el.files && el.files.length) loadResults(el.files);
+});
+document.addEventListener('input', function (e) { var k = e.target.getAttribute && e.target.getAttribute('data-in'); if (k && IN[k]) IN[k](e.target); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('#tpanel').hidden) closeTeacher(); });
+
+var brandClicks = [];
+$('#brand').addEventListener('click', function () {
+  var now = Date.now(); brandClicks = brandClicks.filter(function (t) { return now - t < 2000; }); brandClicks.push(now);
+  if (false) { brandClicks = []; openTeacher(); }
+});
+function onHash() { if (false) openTeacher(); renderHeader(); }
+window.addEventListener('hashchange', onHash);
+function renderHeader() { $('#teachBtn').hidden = STUDENT && true; }
+
+/* ===== init ===== */
+function renderAll() {
+  applyTheme(); renderHeader(); renderXP(); renderPath(); renderStamps(false); renderTimers(); renderTeam();
+  if (syncLast[1]) setSync(syncLast[0], syncLast[1]);
+  ['quick','tip1','sim','sort','zav1','teo1','tip2','timing','types','zav2','teo2','tip3','links','zav3','teo3','test','final','game','bonus'].forEach(rr);
+}
+try { S.theme = localStorage.getItem(THEMEKEY) || ''; } catch (e) {}
+renderShell(); renderAll(); renderLogin();
+if (false) openTeacher();
+setInterval(tick, 1000);
+window.addEventListener('beforeunload', saveLocal);
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveLocal(); });
+setInterval(function () { var s = $('#sumTime'); if (s) s.textContent = fmt(S.time.total); }, 5000);
+
+})();
+
+</script>
+<div class="ml-author" style="font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:14px 16px 18px;opacity:.75;color:inherit">© 2026 Miroslav Lajgút · Informatika · Gymnázium Ivana Kraska – Ivan Krasko Gimnázium a Obchodná akadémia – Kereskedelmi Akadémia, Rimavská Sobota<br>Všetky práva vyhradené · Použitie len so súhlasom autora · <a href="../" style="color:inherit">Všetky hodiny</a></div>
+</body>
+</html>
