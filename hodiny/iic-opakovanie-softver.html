@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Miroslav Lajgút">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Szoftver – ismétlés · Softvér – opakovanie celku</title>
+<meta name="claude:search" content="Interaktívne dvojjazyčné (HU/SK) opakovanie celku Softvér pre II.C: súbory a priečinky, operačný systém, Windows, systémové nástroje, Linux, Android a iOS. Prehľad učiva, kartičky pojmov, trenažér 72 otázok so spätnou väzbou a skúška nanečisto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --desk:#EEF0F8;--paper:#FFFFFF;--paper2:#F6F7FC;--ink:#1D1B36;--muted:#55526F;--line:#1D1B36;--hair:#D3D6E6;--soft:#E4E7F5;--shadow:#1D1B36;
+  --ppt:#C43E1C;--anim:#7E47DB;--link:#1F6FD1;
+  --sun:#FFC93C;--mint:#2EC4B6;--coral:#FF8A80;--sky:#62D2F3;--lilac:#CDAEF7;--peach:#FFB98F;--lime:#C3E670;--rose:#F8AED3;
+  --on-bright:#1D1B36;
+  --ok:#11743C;--okbg:#DCF2E4;--bad:#BF2830;--badbg:#FBE3E3;--warn:#8A5700;--warnbg:#FFF0C9;--stamp:#C3233F;
+  --fh:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --fb:"Nunito","Segoe UI",system-ui,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --ppt:#FF9A7A;--anim:#BC9BFF;--link:#8AB8FF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#13122A;--paper:#1E1C3F;--paper2:#191838;--ink:#F0EEFF;--muted:#B6B2DE;--line:#8D86D6;--hair:#35325F;--soft:#2A2756;--shadow:#06050F;
+  --ppt:#FF9A7A;--anim:#BC9BFF;--link:#8AB8FF;
+  --ok:#62DE9B;--okbg:#163A29;--bad:#FF8E8E;--badbg:#47192A;--warn:#FFCB6B;--warnbg:#3D2E12;--stamp:#FF7590;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{font-size:17px;scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 128px)}
+html.board{font-size:20px}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--fb);font-size:1rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.15;margin:0;text-wrap:balance;font-weight:600}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.18em}
+.mono{font-family:var(--fm);font-size:.92em}
+.sk{font-weight:600;color:var(--muted);font-size:.92em}
+kbd{font-family:var(--fh);font-weight:600;font-size:.92em;background:var(--paper);color:var(--ink);border:2px solid var(--line);border-bottom-width:4px;border-radius:7px;padding:0 .45em;white-space:nowrap}
+.ui{font-weight:800;background:var(--soft);border-radius:6px;padding:0 .3em;white-space:nowrap}
+.wrap{width:100%;max-width:1120px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:var(--paper);border-bottom:3px solid var(--line)}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-block:9px 6px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0;border:0;background:none;padding:0;text-align:left;color:var(--ink)}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font-family:var(--fh);font-weight:700;font-size:1.06rem;line-height:1.1}
+.brand small{display:block;font-size:.76rem;font-weight:800;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.xp{display:flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;padding:4px 10px 4px 6px;background:var(--paper2);font-weight:800;font-size:.86rem;font-variant-numeric:tabular-nums}
+.xp-rank{font-family:var(--fh);font-weight:600;background:var(--sun);color:var(--on-bright);border-radius:8px;padding:1px 8px;white-space:nowrap}
+.xp-num b{font-family:var(--fh);font-size:1.05rem}
+.xp-bar{width:64px;height:8px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--hair)}
+.xp-bar i{display:block;height:100%;width:0;background:var(--mint);transition:width .5s}
+.iconbtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--paper);border-radius:10px;padding:5px 10px;font-weight:800;font-size:.85rem;min-height:36px;color:var(--ink)}
+.iconbtn.sq{width:38px;justify-content:center;padding:0}
+.langsw{display:inline-flex;border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.langsw button{border:0;background:var(--paper);padding:5px 9px;font-weight:800;font-size:.82rem;min-height:32px;color:var(--ink)}
+.langsw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.path{display:flex;gap:6px;overflow-x:auto;padding-block:2px 9px;scrollbar-width:thin}
+.path a{flex:none;display:flex;align-items:center;gap:7px;text-decoration:none;font-weight:800;font-size:.82rem;padding:3px 10px 3px 3px;border:2px solid var(--line);border-radius:10px;background:var(--paper)}
+.path a .n,.plan a .n{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--c);color:var(--on-bright);font-family:var(--fh);font-weight:600;font-size:.82rem}
+.path a.done{background:color-mix(in srgb,var(--ok) 12%,var(--paper));border-color:var(--ok)}
+.path a.done .n{background:var(--ok);color:var(--paper)}
+.path a.locked{opacity:.55}
+@media (max-width:640px){.brand .bt{display:none}.xp-bar{display:none}.top-row{gap:6px}}
+/* hero */
+main{padding-block:26px 40px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:center}
+.kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.hero h1{font-weight:700;font-size:clamp(2rem,5.4vw,3.3rem);letter-spacing:-.02em}
+.hero .h1b{display:block;font-size:.46em;font-weight:600;letter-spacing:0;margin-top:6px}
+.hero .h1b .a{color:var(--ppt)}.hero .h1b .b{color:var(--anim)}.hero .h1b .c{color:var(--link)}
+.story{font-size:1.08rem;max-width:62ch;margin-top:14px}
+.hero-art{width:100%;max-width:420px;height:auto;justify-self:center;overflow:visible}
+.ha-float{animation:float 5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ha-float.f2{animation-delay:-1.6s}.ha-float.f3{animation-delay:-3.2s}
+@keyframes float{50%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.team-h{font-family:var(--fh);font-weight:600;font-size:1.05rem;margin:22px 0 10px}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.member{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:14px;background:var(--paper);padding:10px 6px 9px;text-align:center;color:var(--ink)}
+.member .ava{width:58px;height:58px}
+.member b{font-family:var(--fh);font-weight:600;font-size:1.02rem}
+.member small{font-size:.76rem;font-weight:800;color:var(--muted);line-height:1.2}
+.member[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 28%,var(--paper));box-shadow:3px 3px 0 var(--shadow)}
+.bubble{margin-top:12px;border:2px solid var(--line);border-radius:16px;background:var(--paper);padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.bubble .ava{width:46px;height:46px;flex:none}
+.bubble q{font-family:var(--fh);font-weight:500;font-size:1.1rem;quotes:"„" "”"}
+.bubble .go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:800;font-size:.86rem;color:var(--muted);text-decoration:none;border-bottom:2px dotted var(--hair)}
+.goals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:26px}
+.panel{border:2px solid var(--line);border-radius:18px;background:var(--paper);padding:16px 18px}
+.panel h3{font-size:1.15rem;margin-bottom:8px}
+.goals ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.plan{display:flex;flex-wrap:wrap;gap:6px}
+.plan a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:2px solid var(--line);border-radius:10px;padding:3px 9px 3px 3px;font-weight:800;font-size:.84rem;background:var(--paper)}
+.plan a em{font-style:normal;color:var(--muted);font-weight:700}
+.plan-note{font-size:.86rem;color:var(--muted);margin-top:8px}
+/* folders */
+.lvl{position:relative;margin-top:62px;background:var(--paper);border:3px solid var(--line);border-radius:0 22px 22px 22px;box-shadow:7px 7px 0 var(--shadow);padding:22px 24px 26px}
+.lvl-tab{position:absolute;left:-3px;bottom:100%;display:flex;align-items:center;gap:9px;background:var(--c);color:var(--on-bright);border:3px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:5px 16px 4px 6px;font-family:var(--fh);font-weight:600;font-size:1rem;max-width:calc(100% - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvl-tab .n{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--paper);color:var(--ink);border:2px solid var(--line);font-weight:700;flex:none}
+.stamp{position:absolute;right:20px;top:-26px;transform:rotate(-7deg);border:3px solid var(--stamp);color:var(--stamp);background:color-mix(in srgb,var(--paper) 88%,transparent);font-family:var(--fh);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:1rem;padding:2px 12px;border-radius:9px;pointer-events:none}
+.stamp.new{animation:stamp .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stamp{0%{transform:rotate(-7deg) scale(2.4);opacity:0}60%{opacity:1}100%{transform:rotate(-7deg) scale(1)}}
+.lvl-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 18px;flex-wrap:wrap}
+.lvl-ttl{min-width:0;flex:1 1 420px}
+.lvl-head h2{font-size:clamp(1.45rem,3.4vw,2rem)}
+.lead{color:var(--muted);max-width:70ch;margin-top:8px;font-size:1.02rem}
+.tchip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:var(--paper2);border-radius:10px;padding:4px 10px;font-weight:800;font-size:.85rem;font-variant-numeric:tabular-nums}
+.tchip em{font-style:normal;background:var(--c);color:var(--on-bright);border-radius:6px;padding:0 6px;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+.lockmsg{margin-top:14px;padding:12px 14px;border:2px dashed var(--hair);border-radius:14px;font-weight:700;color:var(--muted)}
+/* activities */
+.act{border-top:2px dashed var(--hair);padding-top:20px;margin-top:22px}
+.act-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px}
+.act-h h3{font-size:1.22rem}
+.kind{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:2px 9px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.how{color:var(--muted);font-size:.94rem;margin:0 0 12px;max-width:75ch}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mt{margin-top:14px}
+.small{font-size:.88rem;color:var(--muted)}
+.wl{border:2px dashed var(--warn);background:var(--warnbg);border-radius:14px;padding:10px 14px;margin:18px 0 0;font-weight:700}
+.wl b{font-family:var(--fh);font-weight:600;margin-right:6px}
+.note{border-left:6px solid var(--sky);background:color-mix(in srgb,var(--sky) 14%,var(--paper));border-radius:0 12px 12px 0;padding:10px 14px;margin:12px 0;max-width:80ch}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--fh);font-weight:600;font-size:1rem;border:3px solid var(--line);border-radius:12px;padding:7px 16px;background:var(--sun);color:var(--on-bright);box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.btn.ghost{background:var(--paper);color:var(--ink)}
+.btn.mint{background:var(--mint)}.btn.sky{background:var(--sky)}.btn.coral{background:var(--coral)}
+.btn.small-b{font-size:.9rem;padding:4px 11px;border-width:2px;box-shadow:2px 2px 0 var(--shadow)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* options */
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 13px;font-weight:700;color:var(--ink)}
+.opt:hover:not([aria-disabled="true"]){background:var(--paper2)}
+.opt .mk{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;border:2px solid var(--line);font-family:var(--fh);font-weight:600;font-size:.85rem;background:var(--paper2)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.ok .mk{background:var(--ok);border-color:var(--ok);color:var(--paper)}
+.opt.no{background:var(--badbg);border-color:var(--bad)}
+.opt.no .mk{background:var(--bad);border-color:var(--bad);color:var(--paper)}
+.opt[aria-disabled="true"]{cursor:default}
+.opt[aria-disabled="true"]:not(.ok):not(.no){opacity:.6}
+.fb{margin-top:12px;padding:10px 14px;border-radius:12px;border:2px solid var(--hair);background:var(--paper2);font-weight:600;max-width:80ch}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}
+.fb.no{border-color:var(--bad);background:var(--badbg)}
+.fb.warn{border-color:var(--warn);background:var(--warnbg)}
+.fb b{font-family:var(--fh);font-weight:600}
+/* sorting */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:46px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font-weight:800;color:var(--ink);font-size:.95rem;text-align:left}
+.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 35%,var(--paper));box-shadow:3px 3px 0 var(--shadow);transform:translate(-1px,-1px)}
+.chip.placed{border-color:var(--ok);cursor:default;font-size:.86rem;padding:3px 10px}
+.chip.missed{border-color:var(--warn)}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.zone{display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:left;border:3px dashed var(--zc,var(--line));border-radius:16px;padding:12px;min-height:120px;background:color-mix(in srgb,var(--zc,var(--soft)) 7%,var(--paper));color:var(--ink)}
+.zone.armed{border-style:solid;box-shadow:0 0 0 4px color-mix(in srgb,var(--zc,var(--sun)) 25%,transparent)}
+.zone h4{font-size:1.05rem}
+.zone .in{display:flex;flex-wrap:wrap;gap:6px}
+/* quiz rows */
+.qrow{border:2px solid var(--hair);border-radius:14px;padding:12px 14px;margin-top:10px;background:var(--paper2)}
+.qrow .q{font-weight:800;margin-bottom:8px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;margin-top:8px}
+.pair select,.sel{border:2px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--paper);font-weight:700;min-width:0;width:100%;color:var(--ink)}
+.pair select.ok,.sel.ok{border-color:var(--ok);background:var(--okbg)}.pair select.no,.sel.no{border-color:var(--bad);background:var(--badbg)}
+/* test */
+.tcard{border:3px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--paper2);max-width:760px}
+.tprog{display:flex;gap:5px;margin-bottom:12px}
+.tprog i{flex:1;height:8px;border-radius:99px;background:var(--soft)}
+.tprog i.ok{background:var(--ok)}.tprog i.no{background:var(--bad)}.tprog i.cur{background:var(--sun)}
+.ttop{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tq{font-family:var(--fh);font-size:1.25rem;font-weight:500;margin:6px 0 12px}
+.grade{display:inline-block;font-family:var(--fh);font-weight:700;font-size:1.4rem;border:3px solid var(--line);border-radius:12px;padding:2px 14px;background:var(--sun);color:var(--on-bright)}
+/* envelope */
+.env{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:680px}
+.sealed{display:flex;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:14px;padding:10px 14px;background:var(--paper2);font-weight:800;max-width:680px}
+/* slide simulator */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,240px);gap:16px;align-items:start}
+.screen{position:relative;aspect-ratio:16/9;border:3px solid var(--line);border-radius:12px;overflow:hidden;background:#111;max-width:560px;width:100%}
+.slide{position:absolute;inset:0;background:#fff;color:#1D1B36;font-family:var(--fb)}
+.slide .st{position:absolute;left:6%;top:9%;font:700 clamp(14px,3.2vw,26px) var(--fh);color:#1D1B36}
+.slide .sp{position:absolute;left:6%;top:30%;font-size:clamp(11px,1.9vw,15px);font-weight:700;color:#55526F;max-width:52%}
+.screen .lg{position:absolute;display:grid;place-items:center;border-radius:50%;background:#C43E1C;color:#fff;font:700 clamp(10px,2vw,16px) var(--fh);border:3px solid #1D1B36}
+.slide.b2{background:#FFF7E6}
+.ctl{display:grid;gap:8px}
+.ctl h4{font-size:.95rem;margin-top:4px}
+.pick{border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:5px 10px;font-weight:800;font-size:.88rem;color:var(--ink);text-align:left}
+.pick[aria-pressed="true"]{background:color-mix(in srgb,var(--sun) 40%,var(--paper));box-shadow:2px 2px 0 var(--shadow)}
+.ribbon{display:flex;flex-wrap:wrap;gap:4px;border:2px solid var(--line);border-radius:10px 10px 0 0;background:var(--paper2);padding:4px 6px;max-width:560px}
+.ribbon span{font-size:.78rem;font-weight:800;padding:2px 8px;border-radius:6px;color:var(--muted)}
+.ribbon span.on{background:var(--ppt);color:#fff}
+/* timeline */
+.tl{display:grid;gap:10px;max-width:760px}
+.tlrow{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr);gap:8px;align-items:center;border:2px solid var(--hair);border-radius:12px;padding:8px 10px;background:var(--paper2)}
+.tlrow b{font-family:var(--fh);font-weight:600}
+.tlrow label{display:grid;gap:2px;font-size:.74rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pane{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;max-width:760px}
+.pane h4{font-size:.95rem;margin-bottom:6px}
+.bar{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-weight:700;font-size:.88rem}
+.track{position:relative;height:18px;background:var(--soft);border-radius:6px;overflow:hidden}
+.track i{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--anim)}
+.track i.d{background:repeating-linear-gradient(45deg,var(--hair) 0 4px,transparent 4px 8px)}
+.clk{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;background:var(--sun);color:var(--on-bright);font-family:var(--fh);font-weight:700;font-size:.8rem;margin-right:6px;padding:0 4px}
+.playview{position:relative;aspect-ratio:16/9;flex:1 1 280px;max-width:420px;border:3px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;color:#1D1B36}
+.playview .o{position:absolute;opacity:0;transition:opacity .35s}
+.playview .o.on{opacity:1}
+/* link builder */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px}
+.mbtn{border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 12px;font-weight:800;text-align:left;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.mbtn small{font-weight:700;color:var(--muted);font-size:.78rem}
+.mbtn.set{border-color:var(--link);background:color-mix(in srgb,var(--link) 10%,var(--paper))}
+.mbtn.ok{border-color:var(--ok);background:var(--okbg)}
+.mbtn[aria-pressed="true"]{box-shadow:3px 3px 0 var(--shadow)}
+.dlg{border:3px solid var(--line);border-radius:14px;background:var(--paper);max-width:620px;margin-top:12px;overflow:hidden}
+.dlg-h{background:var(--paper2);border-bottom:2px solid var(--line);padding:6px 12px;font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.dlg-b{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:0}
+.dlg-side{display:grid;align-content:start;gap:4px;padding:8px;border-right:2px solid var(--hair);background:var(--paper2)}
+.dlg-side button{border:2px solid transparent;border-radius:8px;background:none;padding:6px 8px;font-weight:800;font-size:.86rem;text-align:left;color:var(--ink)}
+.dlg-side button[aria-pressed="true"]{border-color:var(--line);background:var(--paper)}
+.dlg-main{padding:10px 12px;display:grid;gap:8px;align-content:start}
+.dlg-main label{display:grid;gap:3px;font-weight:800;font-size:.85rem}
+.dlg-main input{border:2px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--paper);min-width:0}
+.slist{display:grid;gap:4px}
+.slist button{border:2px solid var(--hair);border-radius:8px;background:var(--paper);padding:4px 8px;text-align:left;font-weight:700;color:var(--ink)}
+.slist button[aria-pressed="true"]{border-color:var(--link);background:color-mix(in srgb,var(--link) 14%,var(--paper))}
+.show{border:3px solid var(--line);border-radius:12px;background:#111;padding:10px;max-width:560px}
+.show .sl{background:#fff;color:#1D1B36;border-radius:6px;aspect-ratio:16/9;padding:4% 5%;display:flex;flex-direction:column;gap:6px}
+.show .sl h4{font-size:clamp(14px,2.6vw,22px)}
+.show .sl .lk{color:#1F6FD1;text-decoration:underline;font-weight:800;background:none;border:0;padding:0;text-align:left;font-size:clamp(12px,2vw,16px)}
+.show .sl .mg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.show .sl .mg button{border:2px solid #1D1B36;border-radius:8px;background:#FFF0C9;font-weight:800;padding:6px;color:#1D1B36}
+/* final */
+.sum{width:100%;max-width:620px;border-collapse:collapse;margin-top:12px}
+.sum td,.sum th{border-bottom:2px solid var(--hair);padding:6px 8px;text-align:left}
+.sum td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.cert{margin-top:16px;border:4px double var(--line);border-radius:18px;padding:22px;text-align:center;background:var(--paper2);max-width:620px}
+.cert h3{font-size:1.6rem}.cert .nm{font-family:var(--fh);font-size:1.8rem;font-weight:700;margin:6px 0}
+/* game */
+.arena{border:3px solid var(--line);border-radius:18px;padding:16px;background:var(--paper2);max-width:680px;text-align:center}
+.gq{font-family:var(--fh);font-size:1.3rem;margin:10px 0 14px;min-height:2.6em}
+.gbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gbtns .btn{font-size:1.15rem;padding:14px}
+.gbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.gbar i{display:block;height:100%;background:var(--coral);width:100%}
+.gtools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tool{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:10px 4px;font-weight:800;font-size:.86rem;color:var(--ink);text-align:center}
+.tool small{font-weight:700;color:var(--muted);font-size:.74rem}
+/* steps */
+.steps{display:grid;gap:8px;max-width:680px}
+.step{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper);font-weight:700;text-align:left;color:var(--ink);width:100%}
+.step .o{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px dashed var(--line);font-family:var(--fh);font-weight:700;flex:none}
+.step[aria-pressed="true"]{border-color:var(--ok);background:var(--okbg)}
+.step[aria-pressed="true"] .o{border-style:solid;background:var(--ok);color:#fff}
+.step small{display:block;font-weight:600;color:var(--muted)}
+.prog{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;border:2px solid var(--line);max-width:680px}
+.prog i{display:block;height:100%;background:var(--ok);transition:width .3s}
+/* teacher */
+.tpanel{position:fixed;inset:0;z-index:90;background:color-mix(in srgb,var(--shadow) 55%,transparent);display:flex;justify-content:flex-end}
+.tpanel .tp{width:min(780px,100%);height:100%;overflow:auto;background:var(--paper);border-left:3px solid var(--line);padding:20px max(20px,env(safe-area-inset-right,0px)) 40px 20px}
+.tp h2{font-size:1.5rem}.tp h3{font-size:1.12rem;margin:20px 0 6px}
+.tp ul,.tp ol{margin:0;padding-left:1.2em}
+.tp p{margin-bottom:6px}
+.tt{width:100%;border-collapse:collapse;font-size:.9rem}
+.tt th,.tt td{border:1px solid var(--hair);padding:5px 7px;text-align:left;vertical-align:top}
+.tt th{background:var(--paper2)}
+.tscroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;font-weight:800;opacity:0;visibility:hidden;transition:.25s;z-index:95;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+footer{text-align:center;color:var(--muted);font-weight:700;font-size:.86rem;padding:20px 16px 40px}
+.login{position:fixed;inset:0;z-index:70;background:color-mix(in srgb,var(--desk) 92%,transparent);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top)) 16px;overflow:auto}
+.login .box{background:var(--paper);border:3px solid var(--line);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);padding:22px;max-width:460px;width:100%}
+.login label{display:grid;gap:4px;font-weight:800;margin-top:10px}
+.login input,.login select{font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--paper2);color:var(--ink);min-height:44px}
+.login .err{color:var(--bad);font-weight:800;min-height:1.4em;margin:8px 0 0}
+.sync{font-size:.78rem;font-weight:800;border:2px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--paper);white-space:nowrap;max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+.sync.ok{background:var(--okbg)}.sync.off,.sync.local{background:var(--warnbg)}
+.teo{border:2px solid var(--line);border-radius:14px;background:var(--paper2);padding:12px 16px;max-width:78ch}
+.teo p{margin:.3em 0}
+.teo ul{margin:.3em 0;padding-left:1.2em}
+.quick{margin:18px 0}
+.qk{display:grid;gap:8px;max-width:760px}
+@media (max-width:760px){
+  .hero,.goals,.stage,.dlg-b{grid-template-columns:minmax(0,1fr)}
+  .dlg-side{border-right:0;border-bottom:2px solid var(--hair);grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-art{max-width:300px}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zones,.opts.two,.env,.menu,.pair{grid-template-columns:minmax(0,1fr)}
+  .tlrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tlrow b{grid-column:1/-1}
+  .tlrow label.wide{grid-column:1/-1}
+  .gtools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lvl{padding:18px 14px 22px;box-shadow:4px 4px 0 var(--shadow)}
+  .gbtns{grid-template-columns:minmax(0,1fr)}
+  .bar{grid-template-columns:minmax(0,1fr)}
+  .sync{max-width:30vw}
+}
+
+/* opakovanie */
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.tcrd{display:flex;flex-direction:column;gap:8px;border:2px solid var(--line);border-radius:16px;background:var(--paper);padding:12px 14px}
+.tcrd h3{display:flex;gap:9px;align-items:center;font-size:1.05rem}
+.num{display:grid;place-items:center;min-width:30px;height:30px;border-radius:9px;background:var(--c);color:var(--on-bright);border:2px solid var(--line);font-family:var(--fh);font-weight:700;font-size:.9rem;flex:none}
+.mbar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;border:1px solid var(--hair)}
+.mbar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.tcrd .row{margin-top:auto;gap:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tab{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:12px;background:var(--paper);padding:4px 12px 4px 4px;font-weight:800;font-size:.9rem;color:var(--ink);text-align:left}
+.tab .num{min-width:26px;height:26px;font-size:.8rem;border-width:0}
+.tab[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 38%,var(--paper));box-shadow:3px 3px 0 var(--shadow)}
+.sum-l{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-width:80ch}
+.sum-l li{border-left:6px solid var(--c);background:var(--paper2);border-radius:0 12px 12px 0;padding:8px 14px}
+.arow{border:2px solid var(--hair);border-radius:14px;padding:10px 14px;margin-top:10px;background:var(--paper2);display:grid;gap:8px}
+.arow.ok{border-color:var(--ok)}.arow.no{border-color:var(--bad)}
+.arow .t{font-weight:800}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cat{border:2px solid var(--line);border-radius:10px;background:var(--paper);padding:5px 12px;font-weight:800;font-size:.9rem;color:var(--ink);min-height:38px}
+.cat.ok{background:var(--okbg);border-color:var(--ok)}.cat.no{background:var(--badbg);border-color:var(--bad)}
+.cat[aria-disabled="true"]{cursor:default}.cat[aria-disabled="true"]:not(.ok):not(.no){opacity:.55}
+.why{font-size:.94rem}
+.desk{width:100%;max-width:640px;height:auto;display:block;border:3px solid var(--line);border-radius:12px}
+.flip{display:grid;place-items:center;align-content:center;gap:8px;width:100%;max-width:560px;min-height:210px;border:3px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--c) 26%,var(--paper));box-shadow:5px 5px 0 var(--shadow);padding:20px;text-align:center;color:var(--ink)}
+.flip b{font-family:var(--fh);font-size:1.6rem;font-weight:600}
+.flip.back{background:var(--paper)}
+.tcard .opt.sel{background:color-mix(in srgb,var(--sun) 35%,var(--paper));box-shadow:2px 2px 0 var(--shadow)}
+.opt.miss.miss[aria-disabled]{border-color:var(--ok);border-style:dashed;opacity:1}
+.tin{font-size:1.05rem;font-weight:700;padding:9px 13px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);width:100%;max-width:340px}
+.tin.ok{border-color:var(--ok);background:var(--okbg)}.tin.no{border-color:var(--bad);background:var(--badbg)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center;margin-top:8px;font-weight:800}
+.prow small{display:block;color:var(--ok);font-weight:800}
+.timer{font-family:var(--fm);font-weight:700;font-size:1.05rem;border:2px solid var(--line);border-radius:10px;padding:2px 10px;background:var(--paper)}
+.timer.low{background:var(--badbg);border-color:var(--bad)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.jump button{width:34px;height:34px;border:2px solid var(--line);border-radius:9px;background:var(--paper);font-weight:800;font-size:.85rem;padding:0;color:var(--ink)}
+.jump button.f{background:var(--sky);color:var(--on-bright)}.jump button[aria-current="true"]{outline:3px solid var(--sun);outline-offset:1px}
+.rev{display:grid;gap:10px;margin-top:14px;max-width:760px}
+.rev details{border:2px solid var(--hair);border-radius:12px;background:var(--paper);padding:8px 14px}
+.rev summary{font-weight:800;cursor:pointer}
+.linkb{border:0;background:none;padding:0;font-weight:800;text-decoration:underline;color:var(--ink);text-align:left}
+@media (max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.tgrid,.prow{grid-template-columns:minmax(0,1fr)}.prow{gap:4px;padding-bottom:6px;border-bottom:1px solid var(--hair)}}
+@media print{
+  body *{visibility:hidden}
+  #cert,#cert *{visibility:visible}
+  #cert{position:absolute;left:0;top:0;width:100%;border-color:#000}
+  .top{display:none}
+}
+.opt,.opt span,.qbox,#a-run,#a-ex,#a-karty{overflow-wrap:anywhere;min-width:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-teach" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></symbol>
+ </defs>
+</svg>
+
+<div class="login" id="login" role="dialog" aria-modal="true" aria-labelledby="lgh"></div>
+<header class="top">
+ <div class="wrap">
+  <div class="top-row">
+   <button class="brand" id="brand" type="button" aria-label="Logo">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="3" width="42" height="42" rx="11" fill="var(--sky)" stroke="var(--line)" stroke-width="3"/><rect x="9" y="11" width="30" height="21" rx="3" fill="#fff" stroke="#1D1B36" stroke-width="2.5"/><path d="M17 38h14M24 32v6M16 22l5 5 10-10" fill="none" stroke="#1D1B36" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="bt"><b id="brandT"></b><small id="brandS"></small></span>
+   </button>
+   <div class="xp" aria-live="polite"><span class="xp-rank" id="rank"></span><span class="xp-num"><b id="xp">0</b> XP</span><span class="xp-bar"><i id="xpbar"></i></span></div>
+   <span class="sync" id="sync" hidden></span>
+   <div class="langsw" role="group" aria-label="Nyelv / Jazyk"><button type="button" data-a="lang" data-v="hu" id="lgHu">HU</button><button type="button" data-a="lang" data-v="sk" id="lgSk">SK</button></div>
+   <button class="iconbtn" id="teachBtn" type="button" data-a="teacher"><svg class="i"><use href="#i-teach"/></svg>Pre učiteľa</button>
+   <button class="iconbtn sq" id="themeBtn" type="button" data-a="theme" aria-label="Svetlé / tmavé"><svg class="i"><use href="#i-moon"/></svg></button>
+  </div>
+  <nav class="path" id="path" aria-label="Šanóny"></nav>
+ </div>
+</header>
+
+<main class="wrap" id="main"></main>
+<footer>Miroslav Lajgút - Informatika - II.C</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="tpanel" id="tpanel" hidden></div>
+<script>window.KB_STUDENT=true;</script>
+<script>
+(function(){
+"use strict";
+var LESSON = 'opakovanie-softver', LESSON_TITLE = 'Opakovanie celku Softvér';
+var PIN_URL = 'https://script.google.com/macros/s/AKfycbwR1zheRkP8iKRunRlikHY_4cskwVmK_TGFEo22PRevhd7FE8mR3qTclhnyDlaj9QD3MQ/exec';
+var CLS = 'II.C', KEYBASE = 'inf-2c-softver-v1', KEY = KEYBASE + '|bez', THEMEKEY = 'inf-theme', LANGKEY = 'inf-lang-2c';
+var EX_PER = 3, EX_MIN = 20, RUN_N = 10;
+var SYNC = null, LOGGED = false, LOCAL = false, STUDENT = !!window.KB_STUDENT;
+var IN_FRAME = (function(){ try { return window.self !== window.top; } catch (e) { return true; } })();
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var LANG = 'hu';
+try { LANG = localStorage.getItem(LANGKEY) === 'sk' ? 'sk' : 'hu'; } catch (e) {}
+function tr(sk, hu) { return LANG === 'hu' ? hu : sk; }
+function L(x) { return Array.isArray(x) ? (LANG === 'hu' ? x[1] : x[0]) : x; }
+var RANKS = [[0,['Nováčik','Kezdő']],[150,['Používateľ','Felhasználó']],[350,['Technik','Technikus']],[600,['Správca','Rendszergazda']],[850,['Majster softvéru','Szoftvermester']]];
+function fresh() { return {v:1, xp:0, stat:{}, act:{}, cards:{}, run:null, ex:null, exN:0, exBest:null, exLast:null, time:{total:0}, sedenia:[], name:'', cls:CLS, theme:''}; }
+var S = fresh();
+function normKey(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+function load() {
+  var th = S.theme; S = fresh(); S.theme = th;
+  try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && o.v === 1) S = Object.assign(fresh(), o, {theme:th}); } catch (e) {}
+}
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { saveLocal(); if (SYNC && LOGGED && !LOCAL) SYNC.zmena(); }
+function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('on'); }, 2400); }
+function addXP(n) { if (!n) return; S.xp += n; renderXP(); }
+function renderXP() {
+  var i = 0; RANKS.forEach(function (x, k) { if (S.xp >= x[0]) i = k; });
+  var r = RANKS[i], nx = RANKS[i + 1];
+  $('#xp').textContent = S.xp; $('#rank').textContent = L(r[1]);
+  $('#xpbar').style.width = (nx ? Math.round((S.xp - r[0]) / (nx[0] - r[0]) * 100) : 100) + '%';
+}
+function fmt(sec) { sec = Math.max(0, Math.round(sec)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
+function gradeOf(p) {
+  if (p >= 90) return [1, 'výborný', 'jeles']; if (p >= 75) return [2, 'chválitebný', 'jó'];
+  if (p >= 50) return [3, 'dobrý', 'közepes']; if (p >= 25) return [4, 'dostatočný', 'elégséges'];
+  return [5, 'nedostatočný', 'elégtelen'];
+}
+function gradeWord(p) { var g = gradeOf(p); return LANG === 'hu' ? g[2] : g[1]; }
+function seeded(seed) { var x = 7; for (var i = 0; i < seed.length; i++) x = (x * 31 + seed.charCodeAt(i)) >>> 0; return function () { x = (x * 1664525 + 1013904223) >>> 0; return x / 4294967296; }; }
+function shuffle(arr, seed) { var a = arr.slice(), r = seed == null ? Math.random : seeded(String(seed)); if (seed != null) { r(); r(); } for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var lastAct = Date.now(), tickN = 0;
+['click','keydown','scroll','pointerdown','input'].forEach(function (ev) { window.addEventListener(ev, function () { lastAct = Date.now(); }, {passive:true, capture:true}); });
+function applyTheme() {
+  if (S.theme) document.documentElement.setAttribute('data-theme', S.theme); else document.documentElement.removeAttribute('data-theme');
+  var dark = S.theme ? S.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  $('#themeBtn').innerHTML = '<svg class="i"><use href="#' + (dark ? 'i-sun' : 'i-moon') + '"/></svg>';
+}
+var A = {}, CH = {}, IN = {}, R = {};
+
+/* =====================================================================
+   Pokračovanie hodiny cez meno + triedu + PIN – vzorový kód pre hodinu
+   Protokol „inf-pokracovanie“ verzia 1 (server: Code.gs v Google tabuľke)
+   Autor: Miroslav Lajgút - Informatika - Sekunda
+
+   Použitie v hodine (stručne):
+     const SYNC = PinSync({
+       url: PIN_URL,                       // adresa webovej aplikácie (…/exec)
+       hodina: LESSON_ID, nazov: LESSON_TITLE,
+       getData: () => S,                   // celý stav hodiny (objekt)
+       setData: o => { S = o; save(); renderAll(); },
+       info: () => ({ stav, sanon, hotove, body, aktivny_s, sedenia }),
+       onStatus: (druh, text) => { ...zobraziť v hlavičke... },
+       onConflict: ulozene => { ...ponúknuť „Načítať novšiu“ / „Ponechať túto“... }
+     });
+     SYNC.start(meno, trieda, pin).then(r => ...)   // pri štarte hodiny
+     SYNC.zmena()                                    // po každej zmene stavu (napr. v save())
+     SYNC.vysledok(obj)                              // po teste: jednotný výsledok inf-vysledok
+   ===================================================================== */
+function PinSync(cfg) {
+  'use strict';
+  var INTERVAL = 2 * 60 * 1000;      // na server najviac raz za 2 min (+ pri skrytí/zatvorení stránky)
+  var RETRY = 60 * 1000;             // po výpadku internetu skúsiť znova o 1 min
+  var on = /^https:\/\/script\.google(usercontent)?\.com\//.test(cfg.url || '');
+  var who = null, rev = 0, dirty = false, busy = false, again = false, blocked = false, timer = null, retry = null;
+  var dev = '';
+  try {
+    dev = localStorage.getItem('inf:zariadenie') || '';
+    if (!dev) { dev = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); localStorage.setItem('inf:zariadenie', dev); }
+  } catch (e) { dev = 'x' + Math.random().toString(36).slice(2, 6); }
+
+  function status(druh, text) { if (cfg.onStatus) cfg.onStatus(druh, text); }
+  function body(o) {
+    return JSON.stringify(Object.assign({ hodina: cfg.hodina, nazov: cfg.nazov, zariadenie: dev }, who, o));
+  }
+  function call(o) {
+    // bez hlavičky Content-Type => jednoduchá požiadavka bez CORS preflightu (Apps Script ju prijme)
+    return fetch(cfg.url, { method: 'POST', body: body(o) }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    });
+  }
+  function hhmm(ms) {
+    var d = new Date(ms);
+    return d.toLocaleDateString('sk-SK', { day: 'numeric', month: 'numeric' }) + ' o ' +
+      d.toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  /* štart: nájde uloženú hodinu alebo založí novú.
+     Výsledok: {stav:'nacitane'|'novy'|'lokalne'|'vypnute'} alebo {stav:'chyba', err:'pin'|...} */
+  function start(meno, trieda, pin) {
+    who = { meno: String(meno || '').trim(), trieda: String(trieda || '').trim(), pin: String(pin || '') };
+    if (!on) return Promise.resolve({ stav: 'vypnute' });
+    status('wait', 'Hľadám tvoju uloženú hodinu…');
+    return call({ a: 'load' }).then(function (r) {
+      if (!r.ok) {
+        who = null;
+        status('', '');
+        return { stav: 'chyba', err: r.err };
+      }
+      if (r.novy) { rev = 0; blocked = false; push(); return { stav: 'novy' }; }
+      var o = null;
+      try { o = JSON.parse(r.data); } catch (e) {}
+      rev = r.rev || 0; blocked = false;
+      if (o) cfg.setData(o);
+      status('ok', 'Pokračuješ tam, kde si skončil (uložené ' + hhmm(r.ulozene) + ').');
+      return { stav: 'nacitane', ulozene: r.ulozene };
+    }).catch(function () {
+      // bez internetu: pracuje sa v tomto počítači, uloží sa neskôr
+      status('off', 'Bez internetu – ukladám len v tomto počítači, skúsim znova.');
+      dirty = true; retry = setTimeout(push, RETRY);
+      return { stav: 'lokalne' };
+    });
+  }
+
+  /* zavolať po každej zmene stavu */
+  function zmena() {
+    if (!on || !who || blocked) return;
+    dirty = true;
+    if (!busy) status('pend', 'Uložené v počítači, na server do 2 min.');
+    if (!timer) timer = setTimeout(function () { timer = null; if (dirty) push(); }, INTERVAL);
+  }
+
+  function push(force) {
+    if (!on || !who || (blocked && !force)) return Promise.resolve(false);
+    if (busy) { again = true; return Promise.resolve(false); }
+    clearTimeout(timer); timer = null; clearTimeout(retry);
+    busy = true; dirty = false; status('wait', 'Ukladám…');
+    return call({ a: 'save', rev: rev, force: !!force, data: JSON.stringify(cfg.getData()), info: cfg.info() })
+      .then(function (r) {
+        busy = false;
+        if (r.ok) {
+          rev = r.rev; blocked = false;
+          status('ok', 'Uložené o ' + new Date().toLocaleTimeString('sk-SK', { hour: '2-digit', minute: '2-digit' }));
+        } else if (r.err === 'conflict') {
+          blocked = true; status('local', 'Na inom zariadení je novšia verzia.');
+          if (cfg.onConflict) cfg.onConflict(r.ulozene);
+        } else if (r.err === 'pin') {
+          blocked = true; status('local', 'PIN nesedí s uloženou hodinou. Povedz to učiteľovi.');
+        } else throw new Error(r.err || 'server');
+        if (again) { again = false; zmena(); }
+        return r.ok;
+      })
+      .catch(function () {
+        busy = false; dirty = true; again = false;
+        status('off', 'Neuložené na server – chýba internet, skúsim znova.');
+        retry = setTimeout(push, RETRY);
+        return false;
+      });
+  }
+
+  /* konflikt: 'nacitat' = vziať verziu zo servera, 'ponechat' = prepísať server touto */
+  function vyries(volba) {
+    if (volba === 'ponechat') return push(true);
+    return call({ a: 'load' }).then(function (r) {
+      if (r.ok && !r.novy) {
+        var o = null; try { o = JSON.parse(r.data); } catch (e) {}
+        rev = r.rev; blocked = false;
+        if (o) cfg.setData(o);
+        status('ok', 'Načítaná novšia verzia.');
+      }
+      return r.ok;
+    });
+  }
+
+  /* pri skrytí alebo zatvorení stránky: odošle neuložené zmeny */
+  function beacon() {
+    if (!on || !who || blocked || !dirty || !navigator.sendBeacon) return;
+    clearTimeout(timer); timer = null;
+    try {
+      var ok = navigator.sendBeacon(cfg.url, new Blob([body({ a: 'save', rev: rev, data: JSON.stringify(cfg.getData()), info: cfg.info() })], { type: 'text/plain' }));
+      if (ok) dirty = false;
+    } catch (e) {}
+  }
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') beacon(); });
+    addEventListener('pagehide', beacon);
+    addEventListener('online', function () { if (dirty) push(); });
+  }
+
+  /* výsledok po teste do listu Výsledky (JSON súbor na stiahnutie ostáva ako záloha) */
+  function vysledok(obj) {
+    if (!on || !who) return Promise.resolve({ ok: false, err: 'vypnute' });
+    return push().then(function () { return call({ a: 'vysledok', vysledok: obj }); })
+      .catch(function () { return { ok: false, err: 'siet' }; });
+  }
+
+  return { start: start, zmena: zmena, push: push, vyries: vyries, beacon: beacon, vysledok: vysledok,
+    get zapnute() { return on; }, get prihlaseny() { return !!who; } };
+}
+
+/* ===== otázky: texty [sk, hu]; one/multi: správne podľa poradia/príznaku; id sú stabilné (použijú sa aj v ostrom teste) ===== */
+var TOP = {
+  t8:{n:'8', c:'var(--sun)', name:['Súbory a priečinky','Állományok és mappák']},
+  t9:{n:'9', c:'var(--peach)', name:['Operačný systém','Operációs rendszer']},
+  t10:{n:'10', c:'var(--sky)', name:['Prostredie Windows','A Windows környezete']},
+  t11:{n:'11', c:'var(--mint)', name:['Systémové nástroje a nastavenia','Rendszereszközök és beállítások']},
+  t12:{n:'12', c:'var(--lime)', name:['Linux','Linux']},
+  t13:{n:'13', c:'var(--lilac)', name:['Android a iOS','Android és iOS']}
+};
+var TK = Object.keys(TOP);
+var Q = [
+/* ---- 8 ---- */
+{id:'t8-01',t:'t8',k:'one',q:['Čo je prípona súboru?','Mi az állomány kiterjesztése (prípona súboru)?'],o:[['časť mena za poslednou bodkou, ktorá napovedá typ súboru','az állománynév utolsó pont utáni része, amely az állomány típusára utal'],['názov priečinka, v ktorom je súbor uložený','annak a mappának a neve, amelyben az állomány van'],['údaj o veľkosti súboru, ktorý Windows pridá k menu','az állomány mérete, amelyet a Windows a névhez ír'],['meno autora súboru','az állomány szerzőjének neve']],ex:['V mene referat.docx je prípona .docx. Windows podľa nej vyberie program, ktorým súbor otvorí.','A beszamolo.docx névben a kiterjesztés a .docx. A Windows ez alapján választja ki a programot, amellyel megnyitja az állományt.']},
+{id:'t8-02',t:'t8',k:'one',q:['V prílohe e-mailu prišiel súbor szamla.pdf.exe. Čo to v skutočnosti je?','Egy e-mail mellékletében a szamla.pdf.exe állomány érkezett. Mi ez valójában?'],o:[['spustiteľný program, ktorý sa tvári ako PDF','futtatható program (spustiteľný súbor), amely PDF-nek álcázza magát'],['dokument PDF s dvoma stranami','kétoldalas PDF-dokumentum'],['archív s dokumentom PDF','PDF-dokumentumot tartalmazó archívum'],['poškodený dokument PDF','sérült PDF-dokumentum']],ex:['Rozhoduje prípona za poslednou bodkou, teda .exe. Keď Windows prípony skrýva, uvidíš len „szamla.pdf“.','Az utolsó pont utáni kiterjesztés dönt, vagyis az .exe. Ha a Windows elrejti a kiterjesztéseket, csak annyit látsz: „szamla.pdf”.']},
+{id:'t8-03',t:'t8',k:'multi',q:['Ktoré mená súborov Windows nepovolí? Označ všetky.','Mely állományneveket nem engedi meg a Windows? Jelöld be az összeset!'],o:[['vysledky?.xlsx','eredmenyek?.xlsx',1],['a/b.txt','a/b.txt',1],['obrazok*.png','kep*.png',1],['protokol_v2.docx','jegyzokonyv_v2.docx',0],['projekt-2026.pptx','projekt-2026.pptx',0]],ex:['Zakázané znaky sú \\ / : * ? " < > |. Pomlčka a podčiarkovník sú povolené.','Tiltott karakterek: \\ / : * ? " < > |. A kötőjel és az aláhúzás megengedett.']},
+{id:'t8-04',t:'t8',k:'one',q:['Ktorá cesta je absolútna?','Melyik elérési út (cesta k súboru) abszolút?'],o:[['C:\\Users\\Emma\\Documents\\terv.docx','C:\\Users\\Emma\\Documents\\terv.docx'],['..\\terv.docx','..\\terv.docx'],['Documents\\terv.docx','Documents\\terv.docx'],['terv.docx','terv.docx']],ex:['Absolútna cesta začína koreňom jednotky (C:\\), preto platí odkiaľkoľvek. Ostatné závisia od toho, v ktorom priečinku práve si.','Az abszolút út a meghajtó gyökerével (C:\\) kezdődik, ezért bárhonnan érvényes. A többi attól függ, melyik mappában vagy éppen.']},
+{id:'t8-05',t:'t8',k:'one',d:3,q:['Si v priečinku C:\\Iskola\\Biologia. Kam ukazuje cesta ..\\Kemia\\meres.xlsx?','A C:\\Iskola\\Biologia mappában vagy. Hová mutat a ..\\Kemia\\meres.xlsx út?'],o:[['C:\\Iskola\\Kemia\\meres.xlsx','C:\\Iskola\\Kemia\\meres.xlsx'],['C:\\Iskola\\Biologia\\Kemia\\meres.xlsx','C:\\Iskola\\Biologia\\Kemia\\meres.xlsx'],['C:\\Kemia\\meres.xlsx','C:\\Kemia\\meres.xlsx'],['C:\\meres.xlsx','C:\\meres.xlsx']],ex:['Dve bodky znamenajú o úroveň vyššie, teda z Biologia do Iskola. Odtiaľ cesta pokračuje do Kemia.','A két pont egy szinttel feljebb visz, vagyis a Biologia mappából az Iskola mappába. Onnan megy tovább a Kemia mappába.']},
+{id:'t8-06',t:'t8',k:'pair',q:['Priraď k prípone typ súboru.','Párosítsd a kiterjesztést az állomány típusával!'],p:[[['.docx','.docx'],['textový dokument','szöveges dokumentum']],[['.xlsx','.xlsx'],['tabuľka','táblázat']],[['.mp3','.mp3'],['zvuk','hang']],[['.zip','.zip'],['archív','tömörített állomány (archív)']]],ex:['.docx je z Wordu, .xlsx z Excelu, .mp3 je zvuk a .zip archív, ktorý môže obsahovať viac súborov.','A .docx Word-, az .xlsx Excel-állomány, az .mp3 hang, a .zip pedig archívum, amely több állományt is tartalmazhat.']},
+{id:'t8-07',t:'t8',k:'tf',a:false,q:['Keď premenujem foto.jpg na foto.png, obrázok sa prevedie do formátu PNG.','Ha a foto.jpg nevét foto.png-re változtatom, a kép PNG formátumúvá alakul.'],ex:['Zmení sa len meno, obsah ostane JPEG. Na prevod treba program, napríklad editor obrázkov.','Csak a név változik, a tartalom JPEG marad. Az átalakításhoz program kell, például képszerkesztő.']},
+{id:'t8-08',t:'t8',k:'text',q:['Koľko bajtov má 1 KiB (kibibajt)? Napíš číslo.','Hány bájt 1 KiB (kibibájt)? Írd be a számot!'],ok:['1024'],show:['1024','1024'],ex:['Binárna jednotka KiB = 1024 B. Desiatková jednotka kB = 1000 B.','A bináris KiB = 1024 B. A decimális kB = 1000 B.']},
+{id:'t8-09',t:'t8',k:'one',q:['Na USB kľúči je 30 GB voľného miesta, video so 6 GB sa naň aj tak neskopíruje. Aká je najpravdepodobnejšia príčina?','A pendrive-on 30 GB szabad hely van, egy 6 GB-os videó mégsem másolható rá. Mi a legvalószínűbb ok?'],o:[['Kľúč má systém súborov FAT32, ktorý povolí súbor najviac do 4 GiB.','A pendrive FAT32 fájlrendszerű (systém súborov), amely legfeljebb 4 GiB-os állományt enged meg.'],['Video má príliš dlhé meno.','Túl hosszú a videó neve.'],['Na kľúč sa videá nedajú ukladať.','Pendrive-ra nem lehet videót menteni.'],['Video treba najprv premenovať na .zip.','A videót előbb .zip-re kell átnevezni.']],ex:['Obmedzenie platí pre jeden súbor, nie pre celý kľúč. Pomôže systém súborov exFAT alebo NTFS.','A korlát egy állományra vonatkozik, nem az egész pendrive-ra. Az exFAT vagy az NTFS fájlrendszer megoldja.']},
+{id:'t8-10',t:'t8',k:'one',q:['Ktoré meno súboru je najlepšie na zdieľanie s ostatnými?','Melyik állománynév a legjobb, ha megosztod másokkal?'],o:[['2026-10-21_biologia_jegyzokonyv_v2.docx','2026-10-21_biologia_jegyzokonyv_v2.docx'],['Jegyzőkönyv FINAL (naozaj final).docx','Jegyzőkönyv FINAL (tényleg final).docx'],['dokument1.docx','dokumentum1.docx'],['asdf.docx','asdf.docx']],ex:['Dátum, predmet, obsah a verzia povedia, čo v súbore je. Bez medzier a diakritiky funguje meno všade, aj na webe.','A dátum, a tantárgy, a tartalom és a verzió elárulja, mi van az állományban. Szóköz és ékezet nélkül a név mindenhol működik, a weben is.']},
+{id:'t8-11',t:'t8',k:'one',q:['Ako sa volá najvyšší priečinok jednotky, napríklad C:\\ ?','Hogy hívják a meghajtó legfelső mappáját, például a C:\\ mappát?'],o:[['koreňový priečinok','gyökérkönyvtár (koreňový priečinok)'],['domovský priečinok','kezdőkönyvtár (domovský priečinok)'],['dočasný priečinok','ideiglenes mappa (dočasný priečinok)'],['pracovná plocha','asztal (pracovná plocha)']],ex:['Z koreňa vychádzajú všetky ostatné priečinky ako konáre stromu.','A gyökérből ágazik el az összes többi mappa, mint egy fa ágai.']},
+{id:'t8-12',t:'t8',k:'text',q:['Napíš príponu súboru terv.v2.final.pptx.','Írd be a terv.v2.final.pptx állomány kiterjesztését!'],ok:['pptx','.pptx'],show:['.pptx','.pptx'],ex:['Prípona je len to, čo nasleduje za poslednou bodkou. Ostatné bodky sú súčasťou mena.','A kiterjesztés csak az utolsó pont utáni rész. A többi pont a név része.']},
+/* ---- 9 ---- */
+{id:'t9-01',t:'t9',k:'one',q:['Čo je hlavnou úlohou operačného systému?','Mi az operációs rendszer (operačný systém) fő feladata?'],o:[['spravovať hardvér a umožniť beh programov','a hardver kezelése és a programok futtatásának biztosítása'],['písať a upravovať dokumenty','dokumentumok írása és szerkesztése'],['chrániť počítač pred prachom a teplom','a gép védelme a portól és a hőtől'],['pripájať počítač iba na internet','kizárólag az internetkapcsolat létrehozása']],ex:['Operačný systém riadi procesor, pamäť, disky a zariadenia. Dokumenty píšeš v aplikáciách, ktoré v ňom bežia.','Az operációs rendszer vezérli a processzort, a memóriát, a lemezeket és az eszközöket. Dokumentumot a rajta futó alkalmazásokban írsz.']},
+{id:'t9-02',t:'t9',k:'pair',q:['Priraď k úlohe operačného systému, čo pri nej robí.','Párosítsd az operációs rendszer feladatát azzal, amit közben csinál!'],p:[[['správa procesov','folyamatkezelés (správa procesov)'],['rozhoduje, ktorý program dostane procesor','eldönti, melyik program kapja meg a processzort']],[['správa pamäte','memóriakezelés (správa pamäte)'],['prideľuje programom miesto v RAM','helyet oszt ki a programoknak a RAM-ban']],[['správa súborov','állománykezelés (správa súborov)'],['ukladá, premenúva a maže súbory','állományokat ment, átnevez és töröl']],[['správa zariadení','eszközkezelés (správa zariadení)'],['cez ovládače riadi tlačiareň, myš či displej','illesztőprogramokkal vezérli a nyomtatót, az egeret vagy a kijelzőt']]],ex:['Piatou úlohou je komunikácia s používateľom: okná, ikony, prihlasovanie.','Az ötödik feladat a felhasználói felület: ablakok, ikonok, bejelentkezés.']},
+{id:'t9-03',t:'t9',k:'one',q:['Čo je ovládač zariadenia (driver)?','Mi az illesztőprogram (ovládač, driver)?'],o:[['program, cez ktorý operačný systém komunikuje s konkrétnym hardvérom','program, amelyen keresztül az operációs rendszer egy adott hardverrel kommunikál'],['prístroj, ktorým sa počítač zapína a vypína na diaľku','készülék, amellyel távolról be- és kikapcsolható a gép'],['kábel, ktorým sa tlačiareň alebo myš pripája k počítaču','kábel, amellyel a nyomtató vagy az egér a géphez csatlakozik'],['používateľ s právami správcu','rendszergazdai jogú felhasználó']],ex:['Bez správneho ovládača systém nevie, ako so zariadením pracovať, napríklad tlačiareň netlačí.','Megfelelő illesztőprogram nélkül a rendszer nem tudja kezelni az eszközt, például a nyomtató nem nyomtat.']},
+{id:'t9-06',t:'t9',k:'multi',q:['Čo z toho je operačný systém? Označ všetky.','Melyik operációs rendszer? Jelöld be az összeset!'],o:[['Windows 11','Windows 11',1],['macOS','macOS',1],['Ubuntu','Ubuntu',1],['Microsoft Word','Microsoft Word',0],['Google Chrome','Google Chrome',0]],ex:['Ubuntu je distribúcia Linuxu, teda celý operačný systém. Word a Chrome sú aplikácie, ktoré v systéme bežia.','Az Ubuntu Linux-disztribúció, vagyis teljes operációs rendszer. A Word és a Chrome a rendszerben futó alkalmazás.']},
+{id:'t9-10',t:'t9',k:'tf',a:true,q:['Aplikácie používajú hardvér prostredníctvom operačného systému.','Az alkalmazások az operációs rendszeren keresztül használják a hardvert.'],ex:['Keď vo Worde klikneš na Tlačiť, Word požiada systém a ten cez ovládač pošle dáta tlačiarni.','Ha a Wordben a Nyomtatásra kattintasz, a Word a rendszert kéri meg, az pedig az illesztőprogrammal elküldi az adatokat a nyomtatónak.']},
+{id:'t9-12',t:'t9',k:'one',q:['Kam sa operačný systém načíta z disku po zapnutí počítača?','Hová töltődik be az operációs rendszer a lemezről a gép bekapcsolása után?'],o:[['do operačnej pamäte (RAM)','az operatív memóriába (operačná pamäť, RAM)'],['do pamäte monitora','a monitor memóriájába'],['do priečinka Dokumenty','a Dokumentumok mappába'],['na pripojený USB kľúč','a csatlakoztatott pendrive-ra']],ex:['Systém je trvalo uložený na disku. Pri štarte sa jeho potrebné časti načítajú do RAM, odkiaľ ich procesor vykonáva.','A rendszer tartósan a lemezen van. Induláskor a szükséges részei a RAM-ba kerülnek, onnan hajtja végre őket a processzor.']},
+/* ---- 10 ---- */
+{id:'t10-01',t:'t10',k:'one',q:['Ako sa volá pruh s tlačidlom Štart a ikonami aplikácií, zvyčajne dole na obrazovke?','Hogy hívják a Start gombot és az alkalmazásikonokat tartalmazó, általában alul lévő sávot?'],o:[['panel úloh','tálca (panel úloh)'],['stavový riadok','állapotsor (stavový riadok)'],['záhlavie okna','címsor (záhlavie okna)'],['pracovná plocha','asztal (pracovná plocha)']],ex:['Panel úloh patrí celému systému. Stavový riadok je v dolnej časti jedného okna.','A tálca az egész rendszerhez tartozik. Az állapotsor egyetlen ablak alján van.']},
+{id:'t10-02',t:'t10',k:'one',q:['Kde v okne Prieskumníka zistíš počet položiek v priečinku bez počítania?','Hol látod a Fájlkezelő (Prieskumník) ablakában számolás nélkül, hány elem van a mappában?'],o:[['v stavovom riadku','az állapotsorban (stavový riadok)'],['v oblasti oznámení','az értesítési területen (oblasť oznámení)'],['v ponuke Štart','a Start menüben (ponuka Štart)'],['v Koši','a Lomtárban (Kôš)']],ex:['Stavový riadok je dole v okne a hovorí o jeho obsahu: počet položiek, počet a veľkosť vybratých súborov.','Az állapotsor az ablak alján van, és annak tartalmáról szól: elemek száma, a kijelölt állományok száma és mérete.']},
+{id:'t10-03',t:'t10',k:'one',q:['Čo sa stane s programom, keď jeho okno minimalizuješ?','Mi történik a programmal, ha az ablakát kis méretűre állítod (minimalizovať)?'],o:[['Beží ďalej, okno je len skryté na paneli úloh.','Tovább fut, az ablak csak a tálcán rejtőzik.'],['Ukončí sa a neuložená práca sa stratí.','Bezárul, és a nem mentett munka elvész.'],['Presunie sa do Koša.','A Lomtárba kerül.'],['Počítač sa uspí.','A gép alvó állapotba kerül.']],ex:['Okno vrátiš kliknutím na ikonu programu na paneli úloh. Program ukončuje krížik.','Az ablakot a tálcán lévő ikonra kattintva hozod vissza. A programot az X gomb zárja be.']},
+{id:'t10-04',t:'t10',k:'pair',q:['Priraď ku klávesovej skratke, čo urobí.','Párosítsd a billentyűparancsot (klávesová skratka) azzal, amit csinál!'],p:[[['Win + D','Win + D'],['ukáže pracovnú plochu','megmutatja az asztalt']],[['Win + L','Win + L'],['zamkne počítač','zárolja a gépet']],[['Win + E','Win + E'],['otvorí Prieskumníka','megnyitja a Fájlkezelőt']],[['Alt + Tab','Alt + Tab'],['prepne na iné okno','másik ablakra vált']]],ex:['Pomôcka: D ako desktop, L ako lock, E ako Explorer.','Emlékeztető: D mint desktop, L mint lock, E mint Explorer.']},
+{id:'t10-05',t:'t10',k:'one',q:['Čo je odkaz (zástupca) na pracovnej ploche?','Mi az asztalon lévő parancsikon (odkaz, zástupca)?'],o:[['ukazovateľ na program alebo súbor uložený inde','hivatkozás egy máshol tárolt programra vagy állományra'],['úplná kópia programu','a program teljes másolata'],['záloha súboru','az állomány biztonsági másolata'],['priečinok na zmazané súbory','a törölt állományok mappája']],ex:['Spoznáš ho podľa malej šípky v rohu ikony.','Az ikon sarkában lévő kis nyílról ismered fel.']},
+{id:'t10-06',t:'t10',k:'tf',a:false,q:['Keď zmažem odkaz programu z pracovnej plochy, program sa odinštaluje.','Ha törlöm egy program parancsikonját az asztalról, a program is eltávolítódik.'],ex:['Zmaže sa len odkaz. Program sa odinštaluje v Nastaveniach, v časti Aplikácie.','Csak a parancsikon törlődik. A programot a Gépházban, az Alkalmazások részben lehet eltávolítani.']},
+{id:'t10-07',t:'t10',k:'one',q:['Odchádzaš od počítača na desať minút. Programy majú ostať otvorené, ale nikto cudzí sa k nim nesmie dostať. Čo zvolíš?','Tíz percre otthagyod a gépet. A programok maradjanak nyitva, de idegen ne férjen hozzájuk. Mit választasz?'],o:[['Zamknúť','Zárolás (Zamknúť)'],['Odhlásiť sa','Kijelentkezés (Odhlásiť sa)'],['Vypnúť','Leállítás (Vypnúť)'],['Reštartovať','Újraindítás (Reštartovať)']],ex:['Po zamknutí (Win + L) programy bežia ďalej a pokračuješ po zadaní hesla. Odhlásenie programy zatvorí.','Zárolás (Win + L) után a programok tovább futnak, és a jelszó megadása után folytatod. A kijelentkezés bezárja a programokat.']},
+{id:'t10-08',t:'t10',k:'one',q:['Kedy je najvhodnejší režim spánku?','Mikor a legjobb választás az alvó állapot (režim spánku)?'],o:[['Keď o chvíľu pokračuješ v rozrobenej práci.','Ha hamarosan folytatod a megkezdett munkát.'],['Keď treba dokončiť inštaláciu aktualizácií.','Ha be kell fejezni a frissítések telepítését.'],['Keď po tebe pracuje niekto iný so svojím kontom.','Ha utánad más dolgozik a saját fiókjával.'],['Keď chceš počítač rozobrať a vyčistiť.','Ha szét akarod szedni és ki akarod tisztítani a gépet.']],ex:['V spánku ostane práca v pamäti a otvorené okná nájdeš tak, ako boli. Aktualizácie dokončí reštart. Dôležitú prácu si aj tak ulož.','Alvó állapotban a munka a memóriában marad, és az ablakokat úgy találod, ahogy hagytad. A frissítéseket az újraindítás fejezi be. A fontos munkát azért mentsd el.']},
+{id:'t10-09',t:'t10',k:'multi',q:['Čo nájdeš na paneli úloh? Označ všetky.','Mit találsz a tálcán? Jelöld be az összeset!'],o:[['tlačidlo Štart','a Start gombot',1],['ikony spustených aplikácií','a futó alkalmazások ikonjait',1],['hodiny a dátum','az órát és a dátumot',1],['záhlavie okna','az ablak címsorát',0],['počet položiek v priečinku','a mappában lévő elemek számát',0]],ex:['Hodiny, sieť a zvuk sú v oblasti oznámení na konci panela úloh. Záhlavie a stavový riadok patria oknu.','Az óra, a hálózat és a hang a tálca végén, az értesítési területen van. A címsor és az állapotsor az ablakhoz tartozik.']},
+{id:'t10-10',t:'t10',k:'one',q:['Za ktorú časť chytíš okno myšou, keď ho chceš presunúť?','Az ablak melyik részét fogod meg az egérrel, ha át akarod helyezni?'],o:[['za záhlavie','a címsort (záhlavie okna)'],['za stavový riadok','az állapotsort (stavový riadok)'],['za posuvník','a gördítősávot (posúvač)'],['za tlačidlo Zavrieť','a Bezárás gombot (Zavrieť)']],ex:['Záhlavie je horný pruh okna s názvom a tlačidlami Minimalizovať, Maximalizovať a Zavrieť.','A címsor az ablak felső sávja a névvel, valamint a Kis méret, a Teljes méret és a Bezárás gombbal.']},
+{id:'t10-11',t:'t10',k:'one',q:['Ako najrýchlejšie spustíš aplikáciu, ktorú nemáš pripnutú?','Hogyan indítasz el leggyorsabban egy nem rögzített alkalmazást?'],o:[['stlačím kláves Windows a začnem písať jej názov','megnyomom a Windows billentyűt, és elkezdem beírni a nevét'],['prehľadám priečinky na disku C:','végignézem a C: meghajtó mappáit'],['reštartujem počítač','újraindítom a gépet'],['otvorím Kôš','megnyitom a Lomtárat']],ex:['Hľadanie v ponuke Štart nájde aplikácie, nastavenia aj dokumenty.','A Start menü keresője alkalmazásokat, beállításokat és dokumentumokat is megtalál.']},
+{id:'t10-12',t:'t10',k:'text',q:['Klávesom Delete zmažeš súbor z pracovnej plochy. Kam sa presunie? Napíš názov po slovensky alebo po maďarsky.','A Delete billentyűvel törölsz egy állományt az asztalról. Hová kerül? Írd be a nevét magyarul vagy szlovákul!'],ok:['kos','do kosa','lomtar','lomtarba','a lomtarba','v kosi'],show:['Kôš','Lomtár (Kôš)'],ex:['Kým Kôš nevyprázdniš, súbor sa dá obnoviť.','Amíg ki nem üríted a Lomtárat, az állomány visszaállítható.']},
+/* ---- 11 ---- */
+{id:'t11-01',t:'t11',k:'one',q:['Ktorou skratkou otvoríš priamo Správcu úloh?','Melyik billentyűparanccsal nyitod meg közvetlenül a Feladatkezelőt (Správca úloh)?'],o:[['Ctrl + Shift + Esc','Ctrl + Shift + Esc'],['Win + I','Win + I'],['Ctrl + Alt + F4','Ctrl + Alt + F4'],['Ctrl + Shift + S','Ctrl + Shift + S']],ex:['Win + I otvorí Nastavenia. Do Správcu úloh sa dostaneš aj cez Ctrl + Alt + Delete, no až cez ďalšiu ponuku.','A Win + I a Gépházat nyitja meg. A Feladatkezelő a Ctrl + Alt + Delete után is elérhető, de csak egy további menüből.']},
+{id:'t11-13',t:'t11',k:'one',q:['Inštaluješ neznámy program a Windows sa v okne Kontrola používateľských kont pýta, či smie meniť systém. Čo urobíš?','Ismeretlen programot telepítesz, és a Felhasználói fiókok felügyelete (Kontrola používateľských kont) ablak megkérdezi, módosíthatja-e a rendszert. Mit teszel?'],o:[['Pozriem si vydavateľa, a ak ho nepoznám, zvolím Nie.','Megnézem a kiadót, és ha nem ismerem, a Nem gombot választom.'],['Vždy zvolím Áno, aby inštalácia nečakala.','Mindig az Igen gombot választom, hogy ne várjon a telepítés.'],['Vypnem počítač tlačidlom a skúsim to znova.','Kikapcsolom a gépet a gombbal, és újra megpróbálom.'],['Vypnem antivírus, aby sa okno už neukázalo.','Kikapcsolom a vírusvédelmet, hogy többé ne jelenjen meg az ablak.']],ex:['Súhlasom dáš programu právo meniť celý systém. Neznámy vydavateľ je varovanie.','A jóváhagyással jogot adsz a programnak az egész rendszer módosítására. Az ismeretlen kiadó figyelmeztető jel.']},
+{id:'t11-03',t:'t11',k:'one',q:['V Správcovi úloh ukončíš úlohu programu s neuloženou prácou. Čo hrozí?','A Feladatkezelőben befejezed egy program feladatát, amelyben nem mentett munka van. Mi a veszély?'],o:[['Neuložené zmeny sa stratia.','A nem mentett módosítások elvesznek.'],['Program sa odinštaluje.','A program eltávolítódik.'],['Program si prácu vždy uloží sám.','A program mindig magától elmenti a munkát.'],['Zmaže sa celý priečinok Dokumenty.','Törlődik a teljes Dokumentumok mappa.']],ex:['Ukončiť úlohu je núdzové riešenie. Najprv chvíľu počkaj, či sa program nespamätá.','A feladat befejezése vészmegoldás. Előbb várj egy kicsit, hátha a program magához tér.']},
+{id:'t11-04',t:'t11',k:'one',q:['V Správcovi úloh zakážeš aplikáciu medzi spúšťacími aplikáciami. Čo to znamená?','A Feladatkezelőben letiltasz egy alkalmazást az indítási alkalmazások (spúšťacie aplikácie) között. Mit jelent ez?'],o:[['Nespustí sa sama po prihlásení, ale ručne ju spustiť môžeš.','Nem indul el magától bejelentkezéskor, de kézzel elindíthatod.'],['Odinštaluje sa a jej súbory sa zmažú z disku.','Eltávolítódik, és az állományai törlődnek a lemezről.'],['Už sa nedá spustiť, ani keď na ňu klikneš.','Többé nem indítható el, akkor sem, ha rákattintasz.'],['Stratí prístup na internet.','Nem fér hozzá az internethez.']],ex:['Menej aplikácií pri štarte znamená rýchlejší štart počítača.','Kevesebb induló alkalmazással gyorsabban indul a gép.']},
+{id:'t11-05',t:'t11',k:'one',q:['Čo robí Senzor úložiska (Senzor ukladacieho priestoru)?','Mit csinál a Tárolóérzékelő, más néven Tárolási érzékelő (Senzor úložiska)?'],o:[['automaticky maže nepotrebné súbory, napríklad dočasné','automatikusan törli a felesleges, például ideiglenes állományokat'],['meria teplotu disku a pri prehriatí ho vypne','méri a lemez hőmérsékletét, és túlmelegedéskor kikapcsolja'],['zväčší kapacitu disku pomocou internetu','az internet segítségével megnöveli a lemez kapacitását'],['chráni počítač pred vírusmi','védi a gépet a vírusoktól']],ex:['Nájdeš ho v Nastavenia → Systém → Úložisko. Podľa nastavenia čistí aj Kôš.','A Gépház → Rendszer → Tárhely részben találod. Beállítástól függően a Lomtárat is üríti.']},
+{id:'t11-06',t:'t11',k:'pair',q:['Kde v Nastaveniach Windows 11 to nájdeš?','Hol találod ezeket a Windows 11 Gépházában (Nastavenia)?'],p:[[['maďarská klávesnica','magyar billentyűzet'],['Čas a jazyk','Idő és nyelv (Čas a jazyk)']],[['tmavý režim a pozadie','sötét mód és háttérkép'],['Prispôsobenie','Személyre szabás (Prispôsobenie)']],[['rozlíšenie a mierka obrazovky','képernyőfelbontás és méretezés'],['Systém','Rendszer (Systém)']],[['odinštalovanie programu','program eltávolítása'],['Aplikácie','Alkalmazások (Aplikácie)']]],ex:['Keď si nie si istý, v Nastaveniach použi vyhľadávacie pole.','Ha nem vagy biztos benne, használd a Gépház keresőmezőjét.']},
+{id:'t11-07',t:'t11',k:'multi',q:['Disk C: je plný. Čo môžeš zmazať bez rizika? Označ všetky.','Megtelt a C: meghajtó. Mit törölhetsz kockázat nélkül? Jelöld be az összeset!'],o:[['dočasné súbory','az ideiglenes állományokat',1],['priečinok C:\\Program Files','a C:\\Program Files mappát',0],['skontrolovaný obsah Koša','a Lomtár átnézett tartalmát',1],['priečinok C:\\Windows','a C:\\Windows mappát',0],['fotky, ktoré nemáš zálohované','a fotókat, amelyekről nincs másolatod',0]],ex:['Dočasné súbory si programy vytvoria znova. V C:\\Windows je samotný systém, v Program Files nainštalované programy a fotky najprv zálohuj.','Az ideiglenes állományokat a programok újra létrehozzák. A C:\\Windows mappában maga a rendszer van, a Program Files mappában a telepített programok, a fotókról pedig előbb készíts mentést.']},
+{id:'t11-14',t:'t11',k:'tf',a:false,q:['Aktualizácie Windows prinášajú len nový vzhľad, preto ich môžeš pokojne vypnúť.','A Windows-frissítések (aktualizácie) csak új megjelenést hoznak, ezért nyugodtan kikapcsolhatod őket.'],ex:['Aktualizácie opravujú aj bezpečnostné chyby, ktoré by mohli zneužiť útočníci. Nájdeš ich v Nastavenia → Windows Update.','A frissítések biztonsági hibákat is javítanak, amelyeket a támadók kihasználhatnának. A Gépház → Windows Update részben találod őket.']},
+{id:'t11-09',t:'t11',k:'one',q:['Prečo je na bežnú prácu bezpečnejšie štandardné konto než konto správcu?','Miért biztonságosabb a mindennapi munkához a normál jogú fiók (štandardné konto), mint a rendszergazdai (konto správcu)?'],o:[['Škodlivý program nemôže bez povolenia správcu meniť systém.','A kártevő rendszergazdai engedély nélkül nem módosíthatja a rendszert.'],['Počítač je vďaka nemu rýchlejší a má viac pamäte.','Ettől gyorsabb a gép, és több a memóriája.'],['Nepotrebuje heslo.','Nem kell hozzá jelszó.'],['So štandardným kontom sa nedá stiahnuť žiadny vírus.','Normál jogú fiókkal semmilyen vírus nem tölthető le.']],ex:['Pri zmene systému si Windows vypýta súhlas správcu. Vírus sa stiahnuť dá, ale má menšie možnosti.','A rendszer módosításához a Windows rendszergazdai jóváhagyást kér. Vírust le lehet tölteni, de kevesebb lehetősége van.']},
+{id:'t11-10',t:'t11',k:'one',q:['Ventilátor hučí a všetko je pomalé. Podľa ktorého stĺpca v Správcovi úloh nájdeš program, ktorý najviac zaťažuje procesor?','Zúg a ventilátor, és minden lassú. A Feladatkezelő melyik oszlopa mutatja meg, melyik program terheli legjobban a processzort?'],o:[['CPU','CPU'],['Pamäť','Memória (Pamäť)'],['Disk','Lemez (Disk)'],['Sieť','Hálózat (Sieť)']],ex:['CPU je procesor. Kliknutím na hlavičku stĺpca procesy zoradíš podľa zaťaženia.','A CPU a processzor. Az oszlop fejlécére kattintva terhelés szerint rendezed a folyamatokat.']},
+{id:'t11-11',t:'t11',k:'one',q:['V ktorej aplikácii skontroluješ antivírus a bránu firewall?','Melyik alkalmazásban ellenőrzöd a vírusvédelmet és a tűzfalat (firewall)?'],o:[['Zabezpečenie Windows','Windows Biztonság (Zabezpečenie Windows)'],['Správca úloh','Feladatkezelő (Správca úloh)'],['Prieskumník','Fájlkezelő (Prieskumník)'],['Skicár','Paint (Skicár)']],ex:['Firewall stráži sieťovú komunikáciu, antivírus hľadá škodlivé súbory. Oboje vypínať „kvôli rýchlosti“ je zlý nápad.','A tűzfal a hálózati forgalmat őrzi, a vírusvédelem a kártékony állományokat keresi. „A sebesség miatt” kikapcsolni őket rossz ötlet.']},
+{id:'t11-12',t:'t11',k:'text',q:['Doplň písmeno: Nastavenia otvoríš skratkou Win + __.','Egészítsd ki a betűvel: a Gépházat (Nastavenia) a Win + __ billentyűparancs nyitja meg.'],ok:['i','win+i','win + i'],show:['Win + I','Win + I'],ex:['Do Nastavení sa dostaneš aj cez ponuku Štart.','A Gépházat a Start menüből is megnyithatod.']},
+/* ---- 12 ---- */
+{id:'t12-01',t:'t12',k:'one',q:['Čo je Linux v užšom zmysle slova?','Mi a Linux a szó szűkebb értelmében?'],o:[['jadro operačného systému','az operációs rendszer magja, a rendszermag (jadro)'],['kancelársky balík','irodai programcsomag'],['webový prehliadač','webböngésző'],['program na úpravu fotiek','képszerkesztő program']],ex:['Jadro začal v roku 1991 písať Linus Torvalds. V bežnej reči sa Linuxom volá celý systém.','A rendszermagot Linus Torvalds kezdte írni 1991-ben. A hétköznapi beszédben az egész rendszert Linuxnak hívjuk.']},
+{id:'t12-02',t:'t12',k:'one',q:['Čo je linuxová distribúcia?','Mi a Linux-disztribúció (distribúcia)?'],o:[['jadro, nástroje, prostredie a aplikácie pripravené na inštaláciu','a rendszermag, az eszközök, a környezet és az alkalmazások telepítésre kész csomagja'],['samotné jadro Linux bez akýchkoľvek ďalších programov','maga a Linux rendszermag minden további program nélkül'],['internetový obchod, v ktorom sa Linux predáva','internetes áruház, ahol a Linuxot árulják'],['počítač, na ktorom beží Linux','számítógép, amelyen Linux fut']],ex:['Distribúcií sú stovky. Líšia sa prostredím, výberom programov aj dĺžkou podpory.','Több száz disztribúció van. A környezetben, a programok választékában és a támogatás hosszában különböznek.']},
+{id:'t12-03',t:'t12',k:'multi',q:['Čo z toho sú linuxové distribúcie? Označ všetky.','Melyek Linux-disztribúciók? Jelöld be az összeset!'],o:[['Ubuntu','Ubuntu',1],['Linux Mint','Linux Mint',1],['Fedora','Fedora',1],['GNOME','GNOME',0],['LibreOffice','LibreOffice',0]],ex:['GNOME je grafické prostredie a LibreOffice kancelársky balík. Oboje môže byť súčasťou distribúcie.','A GNOME asztali környezet, a LibreOffice irodai programcsomag. Mindkettő része lehet egy disztribúciónak.']},
+{id:'t12-04',t:'t12',k:'pair',q:['Priraď k vrstve systému príklad.','Párosítsd a rendszer rétegét a példával!'],p:[[['jadro','rendszermag (jadro)'],['Linux','Linux']],[['distribúcia','disztribúció (distribúcia)'],['Fedora','Fedora']],[['grafické prostredie','asztali környezet (grafické prostredie)'],['GNOME','GNOME']],[['správca balíkov','csomagkezelő (správca balíkov)'],['apt','apt']]],ex:['apt používajú Debian, Ubuntu a Mint. Fedora má správcu balíkov dnf.','Az apt-ot a Debian, az Ubuntu és a Mint használja. A Fedora csomagkezelője a dnf.']},
+{id:'t12-05',t:'t12',k:'one',q:['Čo znamená označenie LTS, napríklad Ubuntu 26.04 LTS?','Mit jelent az LTS jelölés, például az Ubuntu 26.04 LTS nevében?'],o:[['verzia s dlhodobou podporou','hosszú távú támogatású (dlhodobá podpora) kiadás'],['testovacia verzia','tesztváltozat'],['verzia bez grafického prostredia','asztali környezet nélküli változat'],['verzia len pre mobily','csak mobilokra készült változat']],ex:['LTS = Long Term Support. Ubuntu LTS dostáva bezpečnostné aktualizácie 5 rokov, preto sa hodí do školy aj na server.','LTS = Long Term Support. Az Ubuntu LTS 5 évig kap biztonsági frissítéseket, ezért iskolába és szerverre is jó.']},
+{id:'t12-06',t:'t12',k:'one',q:['Odkiaľ sa v Linuxe najbezpečnejšie inštalujú programy?','Honnan a legbiztonságosabb programot telepíteni Linuxon?'],o:[['z repozitára distribúcie','a disztribúció tárolójából (repozitár)'],['z prvej stránky vo vyhľadávači','a kereső első találatából'],['z prílohy e-mailu','e-mail-mellékletből'],['zo súboru .exe od kamaráta','egy barát .exe állományából']],ex:['Softvér v repozitári distribúcia kontroluje a aktualizuje sa spolu so systémom.','A tárolóban lévő szoftvert a disztribúció ellenőrzi, és a rendszerrel együtt frissül.']},
+{id:'t12-07',t:'t12',k:'one',q:['Ktorá cesta je správne zapísaná pre Linux?','Melyik elérési út helyes Linuxon?'],o:[['/home/lilla/terv.odt','/home/lilla/terv.odt'],['C:\\home\\lilla\\terv.odt','C:\\home\\lilla\\terv.odt'],['\\home\\lilla\\terv.odt','\\home\\lilla\\terv.odt'],['C:/lilla/terv.odt','C:/lilla/terv.odt']],ex:['Linux nemá písmená jednotiek. Všetko začína koreňom / a priečinky oddeľuje lomka /.','A Linuxban nincsenek meghajtóbetűk. Minden a / gyökérrel kezdődik, és a mappákat perjel (/) választja el.']},
+{id:'t12-08',t:'t12',k:'one',q:['Chceš Linux len vyskúšať a na disku nič nemeniť. Čo použiješ?','Csak ki akarod próbálni a Linuxot, és a lemezen semmit sem akarsz megváltoztatni. Mit használsz?'],o:[['live USB','live USB-t'],['formátovanie disku C:','a C: meghajtó formázását'],['Správcu úloh','a Feladatkezelőt'],['Senzor úložiska','a Tárolóérzékelőt']],ex:['Pri live USB sa systém spustí z USB kľúča. Kým nespustíš inštaláciu, disk ostane bez zmeny.','Live USB esetén a rendszer a pendrive-ról indul. Amíg nem indítod el a telepítést, a lemez változatlan marad.']},
+{id:'t12-09',t:'t12',k:'one',q:['Čo umožňuje licencia GNU GPL, pod ktorou je jadro Linux?','Mit tesz lehetővé a GNU GPL licenc, amely alatt a Linux rendszermag megjelenik?'],o:[['kód čítať, upravovať a ďalej šíriť','a kód olvasását, módosítását és továbbadását'],['používať program najviac 30 dní','a program legfeljebb 30 napos használatát'],['používať program iba v škole','a program kizárólag iskolai használatát'],['program čítať, ale nikdy nemeniť','a kód olvasását, de a módosítását soha']],ex:['Kto šíri upravenú verziu, musí k nej sprístupniť aj zdrojový kód pod tou istou licenciou.','Aki módosított változatot terjeszt, annak ugyanazon licenc alatt a forráskódot is elérhetővé kell tennie.']},
+{id:'t12-10',t:'t12',k:'one',q:['Kamarát pozná len Windows a chce Linux s ponukou vľavo dole a panelom úloh. Čo mu odporučíš?','A barátod csak a Windowst ismeri, és bal alsó menüvel és tálcával szeretne Linuxot. Mit ajánlasz neki?'],o:[['Linux Mint s prostredím Cinnamon','Linux Mintet Cinnamon környezettel'],['Debian bez grafického prostredia','Debiant asztali környezet nélkül'],['samotné jadro Linux','csak a Linux rendszermagot'],['iOS','iOS-t']],ex:['Cinnamon je usporiadaný podobne ako Windows. Mint vychádza z Ubuntu, takže návodov je veľa.','A Cinnamon elrendezése hasonlít a Windowséra. A Mint az Ubuntura épül, így sok útmutató van hozzá.']},
+{id:'t12-11',t:'t12',k:'tf',a:true,q:['V Linuxe môžu byť v jednom priečinku súbory foto.jpg aj Foto.jpg.','Linuxon egy mappában lehet foto.jpg és Foto.jpg állomány is.'],ex:['Linux rozlišuje veľké a malé písmená, sú to teda dva rôzne súbory. Windows ich štandardne považuje za to isté meno.','A Linux megkülönbözteti a kis- és nagybetűket, tehát ez két különböző állomány. A Windows alapesetben ugyanannak a névnek veszi őket.']},
+{id:'t12-12',t:'t12',k:'text',q:['Ktorým znakom sa v Linuxe označuje koreňový priečinok?','Melyik karakter jelöli Linuxon a gyökérkönyvtárat (koreňový priečinok)?'],ok:['/','lomka','perjel','lomitko'],show:['/ (lomka)','/ (perjel, lomka)'],ex:['Vo Windows má koreň písmeno jednotky, napríklad C:\\. V Linuxe je koreň len jeden: /','Windowson a gyökérnek meghajtóbetűje van, például C:\\. Linuxon csak egy gyökér van: /']},
+/* ---- 13 ---- */
+{id:'t13-01',t:'t13',k:'one',q:['Na akom jadre je postavený Android?','Milyen rendszermagra épül az Android?'],o:[['na jadre Linux','a Linux rendszermagra'],['na jadre Windows NT','a Windows NT rendszermagra'],['na jadre od Apple','az Apple rendszermagjára'],['na nijakom, jadro nemá','semmilyenre, nincs rendszermagja']],ex:['Android vyvíja Google. Jeho základ AOSP má otvorený zdrojový kód.','Az Androidot a Google fejleszti. Az alapja, az AOSP nyílt forráskódú.']},
+{id:'t13-02',t:'t13',k:'one',q:['Ktoré tvrdenie o iOS je pravdivé?','Melyik állítás igaz az iOS-re?'],o:[['Beží na telefónoch iPhone a vyvíja ho Apple.','iPhone telefonokon fut, és az Apple fejleszti.'],['Dá sa nainštalovať na telefóny Samsung.','Samsung telefonokra is telepíthető.'],['Každý výrobca telefónov si ho môže upraviť.','Bármelyik telefongyártó módosíthatja.'],['Vyvíja ho Google.','A Google fejleszti.']],ex:['Apple vyrába telefón aj systém, preto nová verzia príde na všetky podporované iPhony naraz.','Az Apple a telefont és a rendszert is maga készíti, ezért az új verzió minden támogatott iPhone-ra egyszerre érkezik.']},
+{id:'t13-03',t:'t13',k:'pair',q:['Kto to vyvíja?','Ki fejleszti?'],p:[[['Android','Android'],['Google','Google']],[['iOS','iOS'],['Apple','Apple']],[['One UI','One UI'],['Samsung','Samsung']],[['HyperOS','HyperOS'],['Xiaomi','Xiaomi']]],ex:['One UI a HyperOS sú nadstavby výrobcov. Preto Android vyzerá na každej značke inak.','A One UI és a HyperOS gyártói felület (nadstavba). Ezért néz ki az Android márkánként másképp.']},
+{id:'t13-04',t:'t13',k:'one',q:['Čo znamená fragmentácia Androidu?','Mit jelent az Android fragmentációja (fragmentácia)?'],o:[['Naraz sa používa veľa rôznych verzií systému.','Egyszerre sok különböző rendszerverzió van használatban.'],['Aplikácie sú v priečinkoch.','Az alkalmazások mappákban vannak.'],['Telefón má rozbitý displej.','Törött a telefon kijelzője.'],['Pamäť treba defragmentovať.','A memóriát töredezettségmentesíteni kell.']],ex:['O aktualizáciách rozhoduje každý výrobca sám, preto niektoré telefóny ostávajú na starých verziách.','A frissítésekről minden gyártó maga dönt, ezért egyes telefonok régi verzión maradnak.']},
+{id:'t13-05',t:'t13',k:'one',q:['Telefón funguje bez problémov. Prečo aj tak inštalovať bezpečnostné aktualizácie?','A telefon hibátlanul működik. Miért kell mégis telepíteni a biztonsági frissítéseket (bezpečnostné aktualizácie)?'],o:[['Opravujú chyby, ktoré môžu zneužiť útočníci.','Kijavítják azokat a hibákat, amelyeket a támadók kihasználhatnak.'],['Zväčšujú úložisko.','Megnövelik a tárhelyet.'],['Bez nich sa nedá telefonovať.','Nélkülük nem lehet telefonálni.'],['Zrýchľujú nabíjanie.','Gyorsítják a töltést.']],ex:['Neopravenú chybu na telefóne nevidíš, útočník ju však poznať môže.','A kijavítatlan hibát nem látod a telefonon, a támadó viszont ismerheti.']},
+{id:'t13-06',t:'t13',k:'one',q:['Aplikácia baterka chce prístup ku kontaktom. Čo urobíš?','Egy zseblámpa-alkalmazás a névjegyekhez kér hozzáférést. Mit teszel?'],o:[['Nepovolím a zvážim odinštalovanie.','Nem engedélyezem, és megfontolom az eltávolítását.'],['Povolím, inak nebude svietiť.','Engedélyezem, különben nem világít.'],['Povolím a pridám aj polohu.','Engedélyezem, és a helyadatokat is megadom.'],['Pošlem jej kontakty e-mailom.','E-mailben elküldöm neki a névjegyeket.']],ex:['Zásada najmenších oprávnení: aplikácia má dostať len to, čo na svoju prácu naozaj potrebuje.','A legkisebb jogosultság elve: az alkalmazás csak azt kapja meg, amire a működéséhez valóban szüksége van.']},
+{id:'t13-07',t:'t13',k:'one',q:['Odkiaľ je najbezpečnejšie inštalovať mobilné aplikácie?','Honnan a legbiztonságosabb mobilalkalmazást telepíteni?'],o:[['z oficiálneho obchodu (Google Play, App Store)','a hivatalos alkalmazásboltból (Google Play, App Store)'],['z odkazu v SMS o balíku','egy csomagról szóló SMS linkjéről'],['zo súboru APK z neznámej stránky','egy ismeretlen oldal APK-állományából'],['z vyskakovacieho okna na webe','egy weboldal felugró ablakából']],ex:['Oficiálne obchody aplikácie kontrolujú. Ani tam nie je riziko nulové, preto si pozri vývojára a hodnotenia.','A hivatalos boltok ellenőrzik az alkalmazásokat. A kockázat ott sem nulla, ezért nézd meg a fejlesztőt és az értékeléseket.']},
+{id:'t13-08',t:'t13',k:'multi',q:['Ktoré povolenia sú rozumné? Označ všetky.','Mely engedélyek ésszerűek? Jelöld be az összeset!'],o:[['navigácia → poloha pri používaní','navigáció → helyadatok használat közben',1],['videohovory → kamera a mikrofón','videohívás → kamera és mikrofon',1],['počasie → približná poloha','időjárás → hozzávetőleges hely',1],['kalkulačka → kontakty','számológép → névjegyek',0],['baterka → SMS správy','zseblámpa → SMS-üzenetek',0]],ex:['Pýtaj sa: potrebuje to aplikácia na svoju hlavnú funkciu? Ak nie, povolenie zamietni.','Kérdezd meg: kell ez az alkalmazás fő funkciójához? Ha nem, utasítsd el az engedélyt.']},
+{id:'t13-09',t:'t13',k:'tf',a:false,d:3,q:['Telefón hlási „Systém je aktuálny“, takže je určite bezpečný.','A telefon azt írja: „A rendszer naprakész”, tehát biztosan biztonságos.'],ex:['Správa môže znamenať aj to, že výrobca už nové opravy neposiela. Na Androide si pozri dátum poslednej bezpečnostnej opravy.','Az üzenet azt is jelentheti, hogy a gyártó már nem küld új javításokat. Androidon nézd meg az utolsó biztonsági javítás dátumát.']},
+{id:'t13-10',t:'t13',k:'one',d:3,q:['Čo platí v EÚ pre telefóny uvedené na trh od 20. júna 2025?','Mi érvényes az EU-ban a 2025. június 20-tól forgalomba hozott telefonokra?'],o:[['Aktualizácie systému aspoň 5 rokov po skončení predaja modelu.','Rendszerfrissítés legalább 5 évig a modell értékesítésének befejezése után.'],['Aktualizácie najviac 1 rok od kúpy.','Frissítés legfeljebb 1 évig a vásárlástól.'],['Aktualizácie len za poplatok.','Frissítés csak díj ellenében.'],['Aktualizácie sú zakázané.','A frissítés tilos.']],ex:['Vyplýva to z pravidiel EÚ o ekodizajne smartfónov a tabletov. Telefón tak vydrží dlhšie.','Ez az okostelefonokra és táblagépekre vonatkozó uniós ökodizájn-szabályokból következik. Így a telefon tovább használható.']},
+{id:'t13-11',t:'t13',k:'one',q:['Čo je súbor APK?','Mi az APK-állomány?'],o:[['inštalačný balík aplikácie pre Android','androidos alkalmazás telepítőcsomagja (inštalačný balík)'],['fotka vo vysokom rozlíšení','nagy felbontású fotó'],['záloha kontaktov','a névjegyek biztonsági mentése'],['obchod s aplikáciami','alkalmazásbolt']],ex:['APK z neznámeho zdroja je častý spôsob, ako sa do telefónu dostane škodlivý program.','Az ismeretlen forrásból származó APK gyakori módja annak, hogy kártevő kerüljön a telefonra.']},
+{id:'t13-12',t:'t13',k:'text',q:['Ako sa volá hlavný obchod s aplikáciami pre iPhone?','Hogy hívják az iPhone fő alkalmazásboltját?'],ok:['app store','appstore','apple app store'],show:['App Store','App Store'],ex:['Na Androide je hlavným obchodom Google Play.','Androidon a fő bolt a Google Play.']}
+];
+
+/* ===== učivo po témach: prehľad, úloha na roztriedenie, kartičky ===== */
+var UC = {
+t8:{sum:[
+ ['<b>Súbor</b> má meno a príponu. Prípona je za <b>poslednou</b> bodkou a napovedá typ (.docx, .xlsx, .jpg, .zip, .exe).','Az <b>állománynak</b> <span class="sk">(súbor)</span> neve és kiterjesztése <span class="sk">(prípona)</span> van. A kiterjesztés az <b>utolsó</b> pont után áll, és a típusra utal (.docx, .xlsx, .jpg, .zip, .exe).'],
+ ['<b>Priečinok</b> obsahuje súbory a ďalšie priečinky. Spolu tvoria strom, na vrchu je koreňový priečinok (C:\\).','A <b>mappa</b> <span class="sk">(priečinok)</span> állományokat és további mappákat tartalmaz. Együtt fát alkotnak, a tetején a gyökérkönyvtár <span class="sk">(koreňový priečinok)</span> áll (C:\\).'],
+ ['<b>Absolútna cesta</b> začína koreňom. <b>Relatívna</b> vychádza z miesta, kde práve si; <span class="mono">..</span> je o úroveň vyššie.','Az <b>abszolút út</b> <span class="sk">(absolútna cesta)</span> a gyökérrel kezdődik. A <b>relatív</b> az aktuális helyből indul; a <span class="mono">..</span> egy szinttel feljebb visz.'],
+ ['V mene nesmie byť <span class="mono">\\ / : * ? " &lt; &gt; |</span>. Dobré meno: dátum, obsah, verzia, bez medzier a diakritiky.','A névben nem lehet <span class="mono">\\ / : * ? " &lt; &gt; |</span>. Jó név: dátum, tartalom, verzió, szóköz és ékezet nélkül.'],
+ ['1 kB = 1000 B, 1 KiB = 1024 B. Na disku FAT32 môže mať jeden súbor najviac 4 GiB.','1 kB = 1000 B, 1 KiB = 1024 B. FAT32-es meghajtón egy állomány legfeljebb 4 GiB lehet.']],
+ act:{h:['Čo je v súbore?','Mi van az állományban?'],how:['Podľa prípony vyber typ súboru.','A kiterjesztés alapján válaszd ki az állomány típusát!'],
+  c:[['dokument','dokumentum'],['obrázok','kép'],['zvuk alebo video','hang vagy videó'],['program','program']],
+  i:[[['referat.docx','beszamolo.docx'],0,['Dokument Wordu.','Word-dokumentum.']],[['logo.png','logo.png'],1,['PNG je obrázok, môže mať priehľadné pozadie.','A PNG kép, átlátszó háttere is lehet.']],[['vylet.mp4','kirandulas.mp4'],2,['MP4 je video.','Az MP4 videó.']],[['faktura.pdf.exe','szamla.pdf.exe'],3,['Rozhoduje posledná prípona .exe: je to program a pravdepodobne podvod.','Az utolsó kiterjesztés, az .exe dönt: ez program, és valószínűleg csalás.']],[['navod.pdf','utmutato.pdf'],0,['PDF je dokument, ktorý vyzerá všade rovnako.','A PDF olyan dokumentum, amely mindenhol egyformán néz ki.']],[['pesnicka.mp3','dal.mp3'],2,['MP3 je zvuk.','Az MP3 hang.']]]},
+ cards:[[['prípona súboru','kiterjesztés'],['Časť mena za poslednou bodkou, napovedá typ súboru.','A név utolsó pont utáni része, az állomány típusára utal.']],[['priečinok','mappa'],['Miesto, v ktorom sú súbory a ďalšie priečinky.','Állományokat és további mappákat tartalmazó tároló.']],[['cesta k súboru','elérési út'],['Zápis, ktorý hovorí, kde presne súbor leží.','Megadja, pontosan hol van az állomány.']],[['koreňový priečinok','gyökérkönyvtár'],['Najvyšší priečinok jednotky, napríklad C:\\.','A meghajtó legfelső mappája, például C:\\.']],[['systém súborov','fájlrendszer'],['Spôsob, akým sú súbory na disku usporiadané: NTFS, exFAT, FAT32.','Az állományok rendezésének módja a lemezen: NTFS, exFAT, FAT32.']]]},
+t9:{sum:[
+ ['<b>Operačný systém</b> riadi hardvér a umožňuje beh programov. Aplikácie používajú hardvér cez neho.','Az <b>operációs rendszer</b> <span class="sk">(operačný systém)</span> vezérli a hardvert, és lehetővé teszi a programok futását. Az alkalmazások rajta keresztül használják a hardvert.'],
+ ['Päť úloh: správa <b>procesov</b>, <b>pamäte</b>, <b>súborov</b>, <b>zariadení</b> a komunikácia s <b>používateľom</b>.','Öt feladat: a <b>folyamatok</b>, a <b>memória</b>, az <b>állományok</b> és az <b>eszközök</b> kezelése, valamint a <b>felhasználói felület</b>.'],
+ ['Na počítačoch: <b>Windows</b>, <b>macOS</b> a <b>Linux</b> (napríklad Ubuntu). V telefónoch: <b>Android</b> a <b>iOS</b>.','Számítógépen: <b>Windows</b>, <b>macOS</b> és <b>Linux</b> (például Ubuntu). Telefonon: <b>Android</b> és <b>iOS</b>.'],
+ ['Word či Chrome nie sú operačné systémy, sú to <b>aplikácie</b>, ktoré v ňom bežia.','A Word vagy a Chrome nem operációs rendszer, hanem a rendszerben futó <b>alkalmazás</b> <span class="sk">(aplikácia)</span>.'],
+ ['<b>Ovládač</b> je program pre konkrétne zariadenie. Po zapnutí sa systém načíta z disku do pamäte RAM.','Az <b>illesztőprogram</b> <span class="sk">(ovládač)</span> egy adott eszközhöz való program. Bekapcsoláskor a rendszer a lemezről a RAM-ba töltődik.']],
+ act:{h:['Ktorú úlohu systém práve robí?','Melyik feladatát végzi a rendszer?'],how:['Prečítaj situáciu a vyber úlohu operačného systému.','Olvasd el a helyzetet, és válaszd ki az operációs rendszer feladatát!'],
+  c:[['správa procesov','folyamatkezelés'],['správa pamäte','memóriakezelés'],['správa súborov','állománykezelés'],['správa zariadení','eszközkezelés'],['komunikácia s používateľom','felhasználói felület']],
+  i:[[['Beží hra, hudba aj prehliadač a niekto určí, kto práve dostane procesor.','Fut a játék, a zene és a böngésző, és valaki eldönti, melyik kapja a processzort.'],0,['Systém strieda bežiace programy.','A rendszer váltogatja a futó programokat.']],[['Pripojíš novú myš a o chvíľu funguje.','Csatlakoztatsz egy új egeret, és rövidesen működik.'],3,['Systém našiel a použil ovládač.','A rendszer megtalálta és használja az illesztőprogramot.']],[['Prehliadač si vypýta ďalších 500 MB RAM.','A böngésző további 500 MB RAM-ot kér.'],1,['Systém prideľuje miesto v operačnej pamäti.','A rendszer osztja ki a helyet az operatív memóriában.']],[['Referát premenuješ a presunieš do iného priečinka.','Átnevezed a beszámolót, és másik mappába helyezed.'],2,['Systém eviduje, kde je ktorý súbor.','A rendszer nyilvántartja, hol van az állomány.']],[['Zobrazí sa prihlasovacia obrazovka a potom plocha s ikonami.','Megjelenik a bejelentkező képernyő, majd az asztal az ikonokkal.'],4,['Používateľské rozhranie a prihlásenie.','Felhasználói felület és bejelentkezés.']]]},
+ cards:[[['operačný systém','operációs rendszer'],['Riadi hardvér a umožňuje beh programov.','Vezérli a hardvert, és lehetővé teszi a programok futását.']],[['ovládač zariadenia','illesztőprogram'],['Program, cez ktorý systém riadi konkrétne zariadenie.','Program, amellyel a rendszer egy adott eszközt vezérel.']],[['operačná pamäť (RAM)','operatív memória (RAM)'],['Sú v nej spustené programy, po vypnutí sa vymaže.','A futó programok vannak benne, kikapcsoláskor törlődik.']],[['používateľské rozhranie','felhasználói felület'],['To, cez čo človek systém ovláda, napríklad okná, ikony a ponuky.','Amin keresztül az ember a rendszert kezeli, például ablakok, ikonok és menük.']],[['aplikácia','alkalmazás'],['Program na konkrétnu prácu, ktorý beží v operačnom systéme.','Az operációs rendszerben futó, adott feladatra való program.']]]},
+t10:{sum:[
+ ['<b>Panel úloh</b> patrí celému systému: Štart, spustené aplikácie, oblasť oznámení s hodinami.','A <b>tálca</b> <span class="sk">(panel úloh)</span> az egész rendszerhez tartozik: Start, futó alkalmazások, értesítési terület az órával.'],
+ ['<b>Stavový riadok</b> patrí jednému oknu, je dole a hovorí o jeho obsahu. <b>Záhlavie</b> je hore, zaň sa okno presúva.','Az <b>állapotsor</b> <span class="sk">(stavový riadok)</span> egy ablakhoz tartozik, alul van, és a tartalmáról szól. A <b>címsor</b> <span class="sk">(záhlavie)</span> felül van, ennél fogva mozgatod az ablakot.'],
+ ['Minimalizovať = program beží ďalej. Zavrieť = program sa ukončí.','Kis méret = a program tovább fut. Bezárás = a program leáll.'],
+ ['Zamknúť (Win + L) na krátky odchod, Uspať na prestávku, Odhlásiť, keď pracuje niekto iný, Vypnúť na konci.','Zárolás (Win + L) rövid távollétre, Alvó állapot szünetre, Kijelentkezés, ha más dolgozik utánad, Leállítás a végén.'],
+ ['Skratky: Win + D plocha, Win + E Prieskumník, Alt + Tab prepínanie okien.','Billentyűparancsok: Win + D asztal, Win + E Fájlkezelő, Alt + Tab ablakváltás.']],
+ act:{svg:true,h:['Popíš očíslovanú plochu','Nevezd meg a számozott részeket!'],how:['Obrázok je zjednodušený. Ku každému číslu vyber správny názov.','A kép egyszerűsített. Minden számhoz válaszd ki a megfelelő nevet!'],
+  c:[['záhlavie okna','címsor'],['stavový riadok','állapotsor'],['tlačidlo Štart','Start gomb'],['oblasť oznámení','értesítési terület'],['odkaz (zástupca)','parancsikon'],['panel úloh','tálca']],
+  i:[[['Číslo 1','1-es szám'],0,['Názov okna a tlačidlá Minimalizovať, Maximalizovať, Zavrieť.','Az ablak neve és a Kis méret, Teljes méret, Bezárás gomb.']],[['Číslo 2','2-es szám'],1,['Počet položiek v otvorenom priečinku.','A megnyitott mappa elemeinek száma.']],[['Číslo 3','3-as szám'],4,['Spoznáš ho podľa šípky v rohu ikony.','Az ikon sarkában lévő nyílról ismered fel.']],[['Číslo 4','4-es szám'],5,['Celý pruh dole patrí systému.','Az egész alsó sáv a rendszerhez tartozik.']],[['Číslo 5','5-ös szám'],2,['Otvorí ponuku Štart, rovnako ako kláves Windows.','Megnyitja a Start menüt, akárcsak a Windows billentyű.']],[['Číslo 6','6-os szám'],3,['Sieť, zvuk, batéria, hodiny a dátum.','Hálózat, hang, akkumulátor, óra és dátum.']]]},
+ cards:[[['panel úloh','tálca'],['Pruh systému s tlačidlom Štart a ikonami aplikácií.','A rendszer sávja a Start gombbal és az alkalmazásikonokkal.']],[['stavový riadok','állapotsor'],['Dolný pruh okna s údajmi o jeho obsahu.','Az ablak alsó sávja a tartalom adataival.']],[['záhlavie okna','címsor'],['Horný pruh okna s názvom a tlačidlami.','Az ablak felső sávja a névvel és a gombokkal.']],[['odkaz (zástupca)','parancsikon'],['Ukazovateľ na program alebo súbor uložený inde.','Hivatkozás egy máshol tárolt programra vagy állományra.']],[['oblasť oznámení','értesítési terület'],['Koniec panela úloh so sieťou, zvukom a hodinami.','A tálca vége a hálózattal, a hanggal és az órával.']]]},
+t11:{sum:[
+ ['<b>Správca úloh</b> (Ctrl + Shift + Esc): procesy, zaťaženie procesora a pamäte, spúšťacie aplikácie.','<b>Feladatkezelő</b> <span class="sk">(Správca úloh)</span> (Ctrl + Shift + Esc): folyamatok, a processzor és a memória terhelése, indítási alkalmazások.'],
+ ['<b>Proces</b> je spustený program v pamäti. Ukončiť úlohu je núdza, neuložená práca sa stratí.','A <b>folyamat</b> <span class="sk">(proces)</span> a memóriában futó program. A feladat befejezése vészmegoldás, a nem mentett munka elvész.'],
+ ['<b>Nastavenia</b> (Win + I): Systém, Prispôsobenie, Aplikácie, Čas a jazyk, Úložisko so Senzorom úložiska.','<b>Gépház</b> <span class="sk">(Nastavenia)</span> (Win + I): Rendszer, Személyre szabás, Alkalmazások, Idő és nyelv, Tárhely a Tárolóérzékelővel <span class="sk">(Senzor úložiska)</span>.'],
+ ['Bezpečne zmažeš dočasné súbory a skontrolovaný Kôš. Nikdy nie C:\\Windows ani Program Files.','Biztonságosan törölheted az ideiglenes állományokat és az átnézett Lomtárat. A C:\\Windows és a Program Files mappát soha.'],
+ ['<b>Zabezpečenie Windows</b>: antivírus a firewall. Na bežnú prácu štandardné konto, nie správcovské. Aktualizácie opravujú aj bezpečnostné chyby. Neznámemu programu zmenu systému nepovoľ.','<b>Windows Biztonság</b> <span class="sk">(Zabezpečenie Windows)</span>: vírusvédelem és tűzfal. A mindennapi munkához normál jogú fiók kell, nem rendszergazdai. A frissítések <span class="sk">(aktualizácie)</span> biztonsági hibákat is javítanak. Ismeretlen programnak ne engedd a rendszer módosítását.']],
+ act:{h:['Ktorý nástroj použiješ?','Melyik eszközt használod?'],how:['Spolužiaci hlásia problém. Vyber nástroj, ktorý ho vyrieši.','Az osztálytársaid problémát jelentenek. Válaszd ki az eszközt, amely megoldja!'],
+  c:[['Správca úloh','Feladatkezelő'],['Nastavenia','Gépház'],['Zabezpečenie Windows','Windows Biztonság']],
+  i:[[['Prehliadač zamrzol a krížik nereaguje.','Lefagyott a böngésző, és az X sem reagál.'],0,['Vyber proces a zvoľ Ukončiť úlohu.','Jelöld ki a folyamatot, és válaszd a Feladat befejezése parancsot.']],[['Klávesnica nepíše ő a ű.','A billentyűzet nem írja az ő és ű betűt.'],1,['Čas a jazyk, tam pridáš maďarskú klávesnicu.','Idő és nyelv, ott adod hozzá a magyar billentyűzetet.']],[['Je zapnutý firewall?','Be van kapcsolva a tűzfal?'],2,['Stav firewallu ukazuje Zabezpečenie Windows.','A tűzfal állapotát a Windows Biztonság mutatja.']],[['Ktorý program najviac zaťažuje procesor?','Melyik program terheli legjobban a processzort?'],0,['Zoraď procesy podľa stĺpca CPU.','Rendezd a folyamatokat a CPU oszlop szerint.']],[['Písmo na obrazovke je veľmi drobné.','Nagyon aprók a betűk a képernyőn.'],1,['Systém, Obrazovka, Mierka.','Rendszer, Kijelző, Méretezés.']],[['Vyskočilo varovanie o škodlivom súbore.','Figyelmeztetés ugrott fel egy kártékony állományról.'],2,['Hrozby a karanténu rieši antivírus.','A fenyegetéseket és a karantént a vírusvédelem kezeli.']]]},
+ cards:[[['Správca úloh','Feladatkezelő'],['Nástroj na sledovanie a ukončovanie procesov.','Eszköz a folyamatok figyelésére és leállítására.']],[['proces','folyamat'],['Spustený program v operačnej pamäti.','Az operatív memóriában futó program.']],[['Nastavenia','Gépház'],['Miesto, kde meníš vzhľad, jazyk, aplikácie a systém.','Itt módosítod a megjelenést, a nyelvet, az alkalmazásokat és a rendszert.']],[['Senzor úložiska','Tárolóérzékelő'],['Automaticky maže dočasné a nepotrebné súbory.','Automatikusan törli az ideiglenes és felesleges állományokat.']],[['brána firewall','tűzfal'],['Stráži sieťovú komunikáciu počítača.','A gép hálózati forgalmát őrzi.']]]},
+t12:{sum:[
+ ['<b>Linux</b> je jadro. <b>Distribúcia</b> = jadro + nástroje + grafické prostredie + aplikácie (Ubuntu, Mint, Fedora, Debian).','A <b>Linux</b> egy rendszermag <span class="sk">(jadro)</span>. <b>Disztribúció</b> <span class="sk">(distribúcia)</span> = rendszermag + eszközök + asztali környezet + alkalmazások (Ubuntu, Mint, Fedora, Debian).'],
+ ['Licencia GNU GPL: kód sa smie čítať, upravovať a šíriť. Väčšina distribúcií je zadarmo.','GNU GPL licenc: a kód olvasható, módosítható és terjeszthető. A legtöbb disztribúció ingyenes.'],
+ ['<b>LTS</b> = dlhodobá podpora. Ubuntu LTS dostáva bezpečnostné aktualizácie 5 rokov.','<b>LTS</b> = hosszú távú támogatás <span class="sk">(dlhodobá podpora)</span>. Az Ubuntu LTS 5 évig kap biztonsági frissítéseket.'],
+ ['Programy sa inštalujú z <b>repozitára</b> cez správcu balíkov (apt, dnf) alebo obchod s aplikáciami.','A programokat a <b>tárolóból</b> <span class="sk">(repozitár)</span> telepíted, csomagkezelővel <span class="sk">(správca balíkov)</span> (apt, dnf) vagy alkalmazásbolttal.'],
+ ['Cesty začínajú koreňom <span class="mono">/</span>, napr. <span class="mono">/home/lilla</span>. Rozlišujú sa veľké a malé písmená. <b>Live USB</b> = vyskúšanie bez inštalácie.','Az utak a <span class="mono">/</span> gyökérrel kezdődnek, pl. <span class="mono">/home/lilla</span>. A kis- és nagybetű különbözik. <b>Live USB</b> = kipróbálás telepítés nélkül.']],
+ act:{h:['Jadro, distribúcia, prostredie, aplikácia','Rendszermag, disztribúció, környezet, alkalmazás'],how:['Zaraď každý názov do správnej vrstvy.','Sorold be mindegyik nevet a megfelelő rétegbe!'],
+  c:[['jadro','rendszermag'],['distribúcia','disztribúció'],['grafické prostredie','asztali környezet'],['aplikácia','alkalmazás']],
+  i:[[['Ubuntu','Ubuntu'],1,['Distribúcia od firmy Canonical.','A Canonical disztribúciója.']],[['GNOME','GNOME'],2,['Predvolené prostredie v Ubuntu aj vo Fedore.','Az Ubuntu és a Fedora alapértelmezett környezete.']],[['Linux','Linux'],0,['V užšom zmysle je Linux jadro.','Szűkebb értelemben a Linux a rendszermag.']],[['LibreOffice','LibreOffice'],3,['Kancelársky balík, beží aj vo Windows.','Irodai programcsomag, Windowson is fut.']],[['Linux Mint','Linux Mint'],1,['Vychádza z Ubuntu.','Az Ubuntura épül.']],[['Cinnamon','Cinnamon'],2,['Prostredie Mintu, usporiadané podobne ako Windows.','A Mint környezete, elrendezése a Windowséhoz hasonló.']],[['Firefox','Firefox'],3,['Webový prehliadač.','Webböngésző.']]]},
+ cards:[[['distribúcia','disztribúció'],['Jadro Linux s nástrojmi, prostredím a aplikáciami.','A Linux rendszermag eszközökkel, környezettel és alkalmazásokkal.']],[['grafické prostredie','asztali környezet'],['Panely, okná a ponuky, napr. GNOME alebo Cinnamon.','Sávok, ablakok és menük, pl. GNOME vagy Cinnamon.']],[['repozitár','tároló'],['Sklad overeného softvéru distribúcie.','A disztribúció ellenőrzött szoftvereinek tára.']],[['správca balíkov','csomagkezelő'],['Inštaluje, aktualizuje a odstraňuje programy.','Programokat telepít, frissít és távolít el.']],[['dlhodobá podpora (LTS)','hosszú távú támogatás (LTS)'],['Verzia, ktorá dostáva aktualizácie niekoľko rokov.','Olyan kiadás, amely több évig kap frissítéseket.']]]},
+t13:{sum:[
+ ['<b>Android</b> (Google) je postavený na jadre Linux a používa ho veľa výrobcov s vlastnými nadstavbami (One UI, HyperOS).','Az <b>Android</b> (Google) a Linux rendszermagra épül, sok gyártó használja saját felülettel <span class="sk">(nadstavba)</span> (One UI, HyperOS).'],
+ ['<b>iOS</b> (Apple) beží na iPhonoch. Hardvér aj systém robí jedna firma, preto aktualizácia príde naraz.','Az <b>iOS</b> (Apple) iPhone-okon fut. A hardvert és a rendszert egy cég készíti, ezért a frissítés egyszerre érkezik.'],
+ ['<b>Fragmentácia</b>: naraz sa používa veľa verzií Androidu, lebo o aktualizáciách rozhodujú výrobcovia.','<b>Fragmentáció</b> <span class="sk">(fragmentácia)</span>: egyszerre sok Android-verzió van használatban, mert a frissítésekről a gyártók döntenek.'],
+ ['Bezpečnostné aktualizácie opravujú chyby, ktoré vedia zneužiť útočníci. Inštaluj ich hneď.','A biztonsági frissítések <span class="sk">(bezpečnostné aktualizácie)</span> a támadók által kihasználható hibákat javítják. Telepítsd őket azonnal!'],
+ ['Aplikácie z oficiálneho obchodu a len povolenia, ktoré naozaj potrebujú.','Alkalmazást a hivatalos boltból telepíts, és csak a valóban szükséges engedélyeket <span class="sk">(povolenia)</span> add meg.']],
+ act:{h:['Android, iOS, alebo oba?','Android, iOS vagy mindkettő?'],how:['Ku každému tvrdeniu vyber, na ktorý systém platí.','Minden állításhoz válaszd ki, melyik rendszerre igaz!'],
+  c:[['Android','Android'],['iOS','iOS'],['oba','mindkettő']],
+  i:[[['Používajú ho telefóny Samsung aj Xiaomi.','Samsung és Xiaomi telefonok is használják.'],0,['Každý výrobca pridáva svoju nadstavbu.','Minden gyártó saját felületet tesz rá.']],[['Hlavný obchod s aplikáciami je App Store.','A fő alkalmazásbolt az App Store.'],1,['Na Androide je to Google Play.','Androidon a Google Play.']],[['Aplikácia si musí vypýtať povolenie ku kamere.','Az alkalmazásnak engedélyt kell kérnie a kamerához.'],2,['Povolenia majú oba systémy.','Engedélyek mindkét rendszerben vannak.']],[['Je postavený na jadre Linux.','A Linux rendszermagra épül.'],0,['Spoj si to s témou 12.','Kapcsold össze a 12. témával!']],[['Systém aj telefón robí tá istá jedna firma.','A rendszert és a telefont is ugyanaz az egy cég készíti.'],1,['Apple vyrába iPhone aj iOS.','Az Apple készíti az iPhone-t és az iOS-t is.']],[['Podporované telefóny dostávajú bezpečnostné aktualizácie.','A támogatott telefonok biztonsági frissítéseket kapnak.'],2,['Platí pre oba, kým je telefón podporovaný.','Mindkettőre igaz, amíg a telefon támogatott.']]]},
+ cards:[[['nadstavba výrobcu','gyártói felület'],['Vlastný vzhľad a funkcie nad Androidom, napr. One UI.','Saját megjelenés és funkciók az Android fölött, pl. One UI.']],[['fragmentácia','fragmentáció'],['Naraz sa používa veľa rôznych verzií systému.','Egyszerre sok különböző rendszerverzió van használatban.']],[['povolenie aplikácie','alkalmazásengedély'],['Súhlas s prístupom ku kamere, polohe, kontaktom.','Hozzájárulás a kamera, a hely vagy a névjegyek eléréséhez.']],[['bezpečnostná aktualizácia','biztonsági frissítés'],['Opravuje chyby, ktoré by mohol zneužiť útočník.','Kijavítja a támadók által kihasználható hibákat.']],[['koniec podpory','a támogatás vége'],['Zariadenie už nedostáva nové verzie ani opravy.','Az eszköz már nem kap új verziót és javítást.']]]}
+};
+
+/* ===== spoločné: otázka ===== */
+var QB = {}; Q.forEach(function (q) { QB[q.id] = q; });
+function ofT(t) { return Q.filter(function (q) { return q.t === t; }); }
+function normT(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, '').replace(/[.,;!]+$/, ''); }
+function empty(q, v) { return v == null || v === '' || (Array.isArray(v) && !v.some(function (x) { return x != null && x !== ''; })); }
+function check(q, v) {
+  if (empty(q, v)) return false;
+  if (q.k === 'one') return v === 0;
+  if (q.k === 'tf') return v === q.a;
+  if (q.k === 'text') return q.ok.some(function (o) { return normT(o) === normT(v); });
+  if (q.k === 'multi') return q.o.every(function (o, i) { return !!o[2] === (v.indexOf(i) >= 0); });
+  return q.p.every(function (_, i) { return v[i] === i; });
+}
+function rightText(q) {
+  if (q.k === 'one') return L(q.o[0]);
+  if (q.k === 'tf') return q.a ? tr('Pravda', 'Igaz') : tr('Nepravda', 'Hamis');
+  if (q.k === 'text') return L(q.show);
+  if (q.k === 'multi') return q.o.filter(function (o) { return o[2]; }).map(function (o) { return LANG === 'hu' ? o[1] : o[0]; }).join('; ');
+  return q.p.map(function (p) { return L(p[0]) + ' – ' + L(p[1]); }).join('; ');
+}
+function kindText(q) {
+  return {one:tr('jedna správna odpoveď','egy helyes válasz'), tf:tr('pravda / nepravda','igaz / hamis'), multi:tr('viac správnych odpovedí','több helyes válasz'), text:tr('napíš odpoveď','írd be a választ'), pair:tr('priraďovanie','párosítás')}[q.k];
+}
+/* where: 'run' | 'ex'; v = odpoveď; rev = ukázať riešenie; seed = poradie možností */
+function qBody(q, v, rev, where, seed) {
+  var h = '', act = where + 'Pick', dis = rev ? ' aria-disabled="true"' : '';
+  if (q.k === 'one' || q.k === 'tf') {
+    var items = q.k === 'tf' ? [[true, tr('Pravda', 'Igaz')], [false, tr('Nepravda', 'Hamis')]] : shuffle(q.o.map(function (o, i) { return [i, L(o)]; }), seed + q.id);
+    h = '<div class="opts two" role="group">' + items.map(function (it, k) {
+      var good = q.k === 'tf' ? it[0] === q.a : it[0] === 0, me = v === it[0], c = '', mk = 'ABCD'[k];
+      if (rev) { if (good) { c = 'ok'; mk = '✓'; } else if (me) { c = 'no'; mk = '✗'; } } else if (me) c = 'sel';
+      return '<button type="button" class="opt ' + c + '" data-a="' + act + '" data-v="' + it[0] + '" aria-pressed="' + me + '"' + dis + '><span class="mk">' + mk + '</span><span>' + esc(it[1]) + '</span></button>';
+    }).join('') + '</div>';
+  } else if (q.k === 'multi') {
+    v = v || [];
+    h = '<div class="opts" role="group">' + shuffle(q.o.map(function (_, i) { return i; }), seed + q.id).map(function (i) {
+      var o = q.o[i], me = v.indexOf(i) >= 0, c = '', mk = me ? '✓' : '';
+      if (rev) { c = o[2] ? (me ? 'ok' : 'miss') : (me ? 'no' : ''); mk = o[2] ? '✓' : (me ? '✗' : ''); } else if (me) c = 'sel';
+      return '<button type="button" class="opt ' + c + '" data-a="' + act + '" data-v="' + i + '" aria-pressed="' + me + '"' + dis + '><span class="mk">' + mk + '</span><span>' + esc(LANG === 'hu' ? o[1] : o[0]) + (rev && o[2] && !me ? ' <small>(' + tr('toto chýbalo', 'ez hiányzott') + ')</small>' : '') + '</span></button>';
+    }).join('') + '</div>';
+  } else if (q.k === 'text') {
+    var ok = rev ? (check(q, v) ? ' ok' : ' no') : '';
+    h = '<input class="tin' + ok + '" data-in="' + where + 'Text" value="' + esc(v || '') + '" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" aria-label="' + tr('Odpoveď', 'Válasz') + '"' + (rev ? ' readonly' : '') + '>';
+  } else {
+    v = v || [];
+    var ord = shuffle(q.p.map(function (_, i) { return i; }), seed + q.id + 'r');
+    h = q.p.map(function (p, i) {
+      var c = rev ? (v[i] === i ? 'ok' : 'no') : '';
+      return '<label class="prow"><span>' + esc(L(p[0])) + '</span><span><select class="sel ' + c + '" data-ch="' + where + 'Pair" data-k="' + i + '"' + (rev ? ' disabled' : '') + '><option value="">' + tr('– vyber –', '– válassz –') + '</option>' +
+        ord.map(function (j) { return '<option value="' + j + '"' + (v[i] === j ? ' selected' : '') + '>' + esc(L(q.p[j][1])) + '</option>'; }).join('') + '</select>' + (rev && v[i] !== i ? '<small>' + esc(L(p[1])) + '</small>' : '') + '</span></label>';
+    }).join('');
+  }
+  return h;
+}
+function qFb(q, v) {
+  var ok = check(q, v);
+  return '<div class="fb ' + (ok ? 'ok' : 'no') + '" role="status"><b>' + (ok ? tr('Správne.', 'Helyes.') : tr('Nie.', 'Nem jó.')) + '</b> ' + (ok ? '' : tr('Správna odpoveď', 'A helyes válasz') + ': <b>' + esc(rightText(q).replace(/\.$/, '')) + '</b>. ') + esc(L(q.ex)) + '</div>';
+}
+function setVal(q, old, raw) {
+  if (q.k === 'one') return +raw;
+  if (q.k === 'tf') return raw === 'true';
+  var a = (old || []).slice(), i = a.indexOf(+raw); if (i >= 0) a.splice(i, 1); else a.push(+raw); return a;
+}
+/* stat: id -> [počet pokusov, správne, séria správnych za sebou] */
+function note(q, ok) {
+  var s = S.stat[q.id] || [0, 0, 0], first = s[1] === 0;
+  s = [s[0] + 1, s[1] + (ok ? 1 : 0), ok ? s[2] + 1 : 0]; S.stat[q.id] = s;
+  if (ok) addXP(first ? 10 : 2);
+}
+function lvl(q) { var s = S.stat[q.id]; return s ? Math.min(2, s[2]) : 0; }
+function pctOf(list) { return Math.round(list.reduce(function (n, q) { return n + lvl(q); }, 0) / (2 * list.length) * 100); }
+function known(list) { return list.filter(function (q) { return lvl(q) === 2; }).length; }
+function mistakes() { return Q.filter(function (q) { var s = S.stat[q.id]; return s && s[2] === 0; }); }
+
+/* ===== kostra ===== */
+var tab = 't8', cardT = 't8', cardI = 0, cardBack = false, pickT = {};
+TK.forEach(function (t) { pickT[t] = true; });
+var SECT = [['ucivo','1','var(--sun)',['Učivo','Tananyag']],['karticky','2','var(--lilac)',['Kartičky','Szókártyák']],['trenazer','3','var(--mint)',['Trenažér','Gyakorló']],['skuska','4','var(--coral)',['Skúška nanečisto','Próbateszt']]];
+function sec(i, h2, lead, id) {
+  var s = SECT[i];
+  return '<section class="lvl" id="' + s[0] + '" style="--c:' + s[2] + '"><div class="lvl-tab"><span class="n">' + s[1] + '</span>' + L(s[3]) + '</div><div class="lvl-head"><div class="lvl-ttl"><h2>' + h2 + '</h2><p class="lead">' + lead + '</p></div></div><div id="' + id + '"></div></section>';
+}
+function renderShell() {
+  document.documentElement.lang = LANG;
+  $('#brandT').textContent = tr('Softvér: opakovanie', 'Szoftver: ismétlés'); $('#brandS').textContent = 'Informatika · II.C';
+  $('#lgHu').setAttribute('aria-pressed', LANG === 'hu'); $('#lgSk').setAttribute('aria-pressed', LANG === 'sk');
+  $('#path').innerHTML = SECT.map(function (s) { return '<a href="#' + s[0] + '" style="--c:' + s[2] + '"><span class="n">' + s[1] + '</span>' + esc(L(s[3])) + '</a>'; }).join('');
+  $('#main').innerHTML = '<section aria-labelledby="h1"><span class="kicker">' + tr('Témy 8 – 13', '8–13. téma') + '</span><div class="hero" style="display:block"><h1 id="h1">' + tr('Softvér: opakovanie celku', 'Szoftver: a témakör ismétlése') + '</h1></div>' +
+    '<p class="story">' + tr('Po prázdninách píšeme test z celku Softvér. Tu si učivo zopakuješ vlastným tempom: prečítaš si prehľad, naučíš sa pojmy a v trenažéri zistíš, čo už vieš. Stačí 10 – 15 minút denne.', 'A szünet után tesztet írunk a Szoftver témakörből. Itt a saját tempódban ismételhetsz: elolvasod az összefoglalót, megtanulod a fogalmakat, a gyakorlóban pedig kiderül, mit tudsz már. Napi 10–15 perc elég.') + '</p>' +
+    '<div id="over"></div></section>' +
+    sec(0, tr('Čo máš vedieť', 'Amit tudnod kell'), tr('Vyber tému, prečítaj si päť hlavných bodov a hneď ich použi v krátkej úlohe.', 'Válassz témát, olvasd el az öt legfontosabb pontot, és rögtön használd őket egy rövid feladatban!'), 'a-ucivo') +
+    sec(1, tr('Pojmy v dvoch jazykoch', 'Fogalmak két nyelven'), tr('Prečítaj pojem, povedz si vysvetlenie a kartičku otoč.', 'Olvasd el a fogalmat, mondd ki magadban a magyarázatát, aztán fordítsd meg a kártyát!'), 'a-karty') +
+    sec(2, tr('Trenažér otázok', 'Kérdésgyakorló'), tr('V jednom kole je 10 otázok a po každej hneď vidíš vysvetlenie. Otázku ovládaš, keď ju zodpovieš správne dvakrát po sebe. Chyby sa vracajú častejšie.', 'Egy körben 10 kérdés van, és mindegyik után rögtön látod a magyarázatot. Akkor tudod a kérdést, ha kétszer egymás után jól válaszolsz. A hibák gyakrabban visszatérnek.'), 'a-run') +
+    sec(3, tr('Skúška nanečisto', 'Próbateszt'), tr('18 otázok, tri z každej témy, 20 minút. Vysvetlenia uvidíš až na konci. Výsledok nie je na známku.', '18 kérdés, minden témából három, 20 perc. A magyarázatokat csak a végén látod. Az eredményre nem kapsz jegyet.'), 'a-ex');
+}
+R.over = function () {
+  $('#over').innerHTML = '<div class="tgrid">' + TK.map(function (t) {
+    var l = ofT(t), p = pctOf(l);
+    return '<div class="tcrd" style="--c:' + TOP[t].c + '"><h3><span class="num">' + TOP[t].n + '</span>' + esc(L(TOP[t].name)) + '</h3><div class="mbar" role="img" aria-label="' + p + ' %"><i style="width:' + p + '%"></i></div><span class="small">' + tr('Ovládaš ', 'Már tudod: ') + known(l) + ' / ' + l.length + tr(' otázok', ' kérdés') + '</span><div class="row"><button type="button" class="btn ghost small-b" data-a="goTopic" data-v="' + t + '">' + tr('Zopakovať', 'Átnézem') + '</button><button type="button" class="btn small-b" data-a="goRun" data-v="' + t + '">' + tr('Precvičiť', 'Gyakorlom') + '</button></div></div>';
+  }).join('') + '</div>';
+};
+function toSec(id) { var e = document.getElementById(id); if (e) e.scrollIntoView({block:'start'}); }
+A.goTopic = function (el) { tab = el.getAttribute('data-v'); R.ucivo(); toSec('ucivo'); };
+A.goRun = function (el) { TK.forEach(function (t) { pickT[t] = t === el.getAttribute('data-v'); }); startRun(Q.filter(function (q) { return pickT[q.t]; })); toSec('trenazer'); };
+function tabs(cur, act) {
+  return '<div class="tabs" role="group">' + TK.map(function (t) { return '<button type="button" class="tab" style="--c:' + TOP[t].c + '" data-a="' + act + '" data-v="' + t + '" aria-pressed="' + (cur === t || cur === null && pickT[t]) + '"><span class="num">' + TOP[t].n + '</span>' + esc(L(TOP[t].name)) + '</button>'; }).join('') + '</div>';
+}
+
+/* ===== učivo ===== */
+function deskSVG() {
+  function b(x, y, n) { return '<circle cx="' + x + '" cy="' + y + '" r="15" fill="#FFC93C" stroke="#1D1B36" stroke-width="3"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="18" fill="#1D1B36">' + n + '</text>'; }
+  var ic = [250, 290, 330, 370].map(function (x, i) { return '<rect x="' + x + '" y="352" width="26" height="26" rx="6" fill="' + ['#62D2F3', '#FFB98F', '#C3E670', '#CDAEF7'][i] + '" stroke="#1D1B36" stroke-width="2"/>'; }).join('');
+  return '<svg class="desk" viewBox="0 0 640 390" role="img" aria-label="' + tr('Zjednodušená plocha Windows s číslami 1 až 6', 'Egyszerűsített Windows-asztal 1-től 6-ig számozva') + '"><rect width="640" height="390" fill="#8FC7EE"/><path d="M0 280 Q200 180 640 260 V390 H0Z" fill="#6DAEDF"/>' +
+    '<rect x="30" y="40" width="54" height="54" rx="8" fill="#fff" stroke="#1D1B36" stroke-width="2.5"/><path d="M42 56h30M42 66h30M42 76h18" stroke="#5B6B8C" stroke-width="4"/><rect x="28" y="76" width="20" height="20" rx="3" fill="#fff" stroke="#1D1B36" stroke-width="2"/><path d="M33 91l9-9m-7 0h7v7" fill="none" stroke="#1F6FD1" stroke-width="2.5"/>' + b(100, 50, 3) +
+    '<rect x="160" y="40" width="430" height="260" rx="8" fill="#fff" stroke="#1D1B36" stroke-width="3"/><path d="M161 74V48a7 7 0 0 1 7-7h414a7 7 0 0 1 7 7v26z" fill="#DDE6F5"/><text x="176" y="64" font-family="Nunito,sans-serif" font-weight="800" font-size="15" fill="#1D1B36">' + tr('Biológia', 'Biológia') + '</text><path d="M500 58h14M532 51h13v13h-13zM564 51l13 13m0-13l-13 13" fill="none" stroke="#1D1B36" stroke-width="2.5"/>' + b(330, 58, 1) +
+    [0, 1, 2, 3, 4].map(function (k) { return '<path d="M' + (190 + k * 78) + ' 118h18l6 7h26v32h-50z" fill="#FFC93C" stroke="#1D1B36" stroke-width="2"/>'; }).join('') +
+    '<path d="M161 272h428v20a7 7 0 0 1-7 7H168a7 7 0 0 1-7-7z" fill="#EEF0F8"/><text x="176" y="291" font-family="Nunito,sans-serif" font-weight="700" font-size="14" fill="#1D1B36">' + tr('5 položiek', '5 elem') + '</text>' + b(330, 284, 2) +
+    '<rect y="342" width="640" height="48" fill="#F6F7FC" stroke="#1D1B36" stroke-width="2"/><g fill="#1F6FD1"><rect x="208" y="354" width="10" height="10"/><rect x="220" y="354" width="10" height="10"/><rect x="208" y="366" width="10" height="10"/><rect x="220" y="366" width="10" height="10"/></g>' + ic + '<path d="M250 384h26" stroke="#1F6FD1" stroke-width="3"/>' +
+    b(182, 366, 5) + b(440, 366, 4) + '<path d="M516 362q8-8 16 0M520 368q4-4 8 0" fill="none" stroke="#1D1B36" stroke-width="2.5"/><path d="M540 362h5l6-5v18l-6-5h-5z" fill="#1D1B36"/><text x="560" y="363" font-family="Nunito,sans-serif" font-weight="700" font-size="13" fill="#1D1B36">9:41</text><text x="560" y="379" font-family="Nunito,sans-serif" font-weight="700" font-size="12" fill="#1D1B36">2026. 12.</text>' + b(494, 366, 6) + '</svg>';
+}
+R.ucivo = function () {
+  var t = tab, u = UC[t], a = u.act, st = S.act[t] || {}, n = Object.keys(st).length;
+  var good = a.i.filter(function (it, i) { return st[i] === it[1]; }).length;
+  $('#a-ucivo').innerHTML = tabs(t, 'tab') + '<div class="act" style="--c:' + TOP[t].c + '"><div class="act-h"><h3>' + TOP[t].n + '. ' + esc(L(TOP[t].name)) + '</h3></div><ul class="sum-l">' + u.sum.map(function (s) { return '<li>' + L(s) + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="act"><div class="act-h"><h3>' + esc(L(a.h)) + '</h3><span class="kind">' + tr('Úloha', 'Feladat') + '</span></div><p class="how">' + esc(L(a.how)) + '</p>' + (a.svg ? deskSVG() : '') +
+    a.i.map(function (it, i) {
+      var v = st[i], done = v != null;
+      return '<div class="arow ' + (done ? (v === it[1] ? 'ok' : 'no') : '') + '"><span class="t">' + esc(L(it[0])) + '</span><div class="cats" role="group">' + a.c.map(function (c, k) {
+        return '<button type="button" class="cat ' + (done ? (k === it[1] ? 'ok' : k === v ? 'no' : '') : '') + '" data-a="cat" data-k="' + i + '" data-v="' + k + '"' + (done ? ' aria-disabled="true"' : '') + '>' + (done && k === it[1] ? '✓ ' : done && k === v ? '✗ ' : '') + esc(L(c)) + '</button>';
+      }).join('') + '</div>' + (done ? '<span class="why" role="status">' + esc(L(it[2])) + '</span>' : '') + '</div>';
+    }).join('') +
+    (n === a.i.length ? '<div class="fb ' + (good === n ? 'ok' : 'warn') + '"><b>' + good + ' / ' + n + '</b> ' + (good === n ? tr('Výborne, všetko správne.', 'Kiváló, minden helyes.') : tr('Pozri si vysvetlenia a skús to ešte raz.', 'Nézd meg a magyarázatokat, és próbáld újra!')) + '</div><div class="row mt"><button type="button" class="btn small-b" data-a="goRun" data-v="' + t + '">' + tr('Precvičiť otázky z témy', 'Kérdések ebből a témából') + '</button><button type="button" class="btn ghost small-b" data-a="actAgain">' + tr('Úlohu znova', 'Feladat újra') + '</button></div>' : '') + '</div>';
+};
+A.tab = function (el) { tab = el.getAttribute('data-v'); R.ucivo(); refocus('#a-ucivo .tab[data-v="' + tab + '"]'); };
+A.cat = function (el) {
+  var i = +el.getAttribute('data-k'), v = +el.getAttribute('data-v'), st = S.act[tab] = S.act[tab] || {};
+  if (st[i] != null) return; st[i] = v; if (v === UC[tab].act.i[i][1] && !(S.act.done || {})[tab]) addXP(5);
+  if (Object.keys(st).length === UC[tab].act.i.length) { S.act.done = S.act.done || {}; S.act.done[tab] = 1; }
+  save(); R.ucivo(); refocus('#a-ucivo [data-k="' + i + '"][data-v="' + v + '"]');
+};
+A.actAgain = function () { S.act[tab] = {}; save(); R.ucivo(); refocus('#a-ucivo .cat'); };
+function refocus(s) { var e = $(s); if (e) e.focus({preventScroll:true}); }
+
+/* ===== kartičky ===== */
+R.karty = function () {
+  var list = UC[cardT].cards, c = list[cardI], key = cardT + cardI, k = S.cards[key];
+  var tot = Object.keys(S.cards).filter(function (x) { return S.cards[x]; }).length;
+  var main = LANG === 'hu' ? c[0][1] : c[0][0], other = LANG === 'hu' ? c[0][0] : c[0][1];
+  $('#a-karty').innerHTML = tabs(cardT, 'cTab') + '<div class="act" style="--c:' + TOP[cardT].c + '"><p class="small" style="margin-bottom:8px">' + tr('Kartička ', 'Kártya: ') + (cardI + 1) + ' / ' + list.length + ' · ' + tr('viem spolu ', 'összesen tudom: ') + tot + ' / 30' + (k ? ' · <b>' + tr('túto viem', 'ezt tudom') + '</b>' : '') + '</p>' +
+    '<button type="button" class="flip ' + (cardBack ? 'back' : '') + '" data-a="flip">' + (cardBack ? '<b>' + esc(other) + '</b><span>' + esc(L(c[1])) + '</span>' : '<b>' + esc(main) + '</b><span class="small">' + tr('Ťukni a otoč. Na druhej strane je maďarský pojem a vysvetlenie.', 'Koppints a megfordításhoz! A hátoldalon a szlovák kifejezés és a magyarázat van.') + '</span>') + '</button>' +
+    '<div class="row mt">' + (cardBack ? '<button type="button" class="btn mint small-b" data-a="know" data-v="1">' + tr('Viem', 'Tudom') + '</button><button type="button" class="btn coral small-b" data-a="know" data-v="0">' + tr('Ešte neviem', 'Még nem tudom') + '</button>' : '<button type="button" class="btn ghost small-b" data-a="cNext">' + tr('Ďalšia', 'Következő') + '</button>') + '</div></div>';
+};
+A.cTab = function (el) { cardT = el.getAttribute('data-v'); cardI = 0; cardBack = false; R.karty(); refocus('#a-karty .tab[data-v="' + cardT + '"]'); };
+A.flip = function () { cardBack = !cardBack; R.karty(); refocus('#a-karty .flip'); };
+A.cNext = function () { cardI = (cardI + 1) % UC[cardT].cards.length; cardBack = false; R.karty(); refocus('#a-karty .flip'); };
+A.know = function (el) { S.cards[cardT + cardI] = el.getAttribute('data-v') === '1' ? 1 : 0; save(); A.cNext(); };
+
+/* ===== trenažér ===== */
+function startRun(pool) {
+  if (!pool.length) return;
+  function rank(q) { var s = S.stat[q.id]; return !s ? 1 : s[2] === 0 ? 0 : s[2] === 1 ? 2 : 3; }
+  var ids = shuffle(pool).sort(function (a, b) { return rank(a) - rank(b); }).slice(0, RUN_N).map(function (q) { return q.id; });
+  S.run = {ids:shuffle(ids), i:0, a:[], ok:[], sd:Math.random().toString(36).slice(2, 7), cur:null, end:false}; save(); R.run();
+}
+function platne(r) { return r && r.ids && r.ids.every(function (id) { return QB[id]; }) ? r : null; }
+R.run = function () {
+  S.run = platne(S.run);
+  var r = S.run, el = $('#a-run'), m = mistakes().length;
+  if (!r) {
+    var n = Q.filter(function (q) { return pickT[q.t]; }).length;
+    el.innerHTML = '<p class="how mt">' + tr('Vyber témy, ktoré chceš precvičiť.', 'Válaszd ki a témákat, amelyeket gyakorolni szeretnél!') + '</p>' + tabs(null, 'pickT') +
+      '<div class="row mt"><button type="button" class="btn" data-a="runStart"' + (n ? '' : ' disabled') + '>' + tr('Začať kolo (10 otázok)', 'Kör indítása (10 kérdés)') + '</button><button type="button" class="btn ghost" data-a="runMist"' + (m ? '' : ' disabled') + '>' + tr('Len moje chyby', 'Csak a hibáim') + ' (' + m + ')</button></div>' +
+      '<p class="small mt">' + tr('Celkovo ovládaš ', 'Összesen ') + known(Q) + ' / ' + Q.length + tr(' otázok.', ' kérdést tudsz.') + '</p>';
+    return;
+  }
+  var dots = '<div class="tprog" aria-hidden="true">' + r.ids.map(function (_, k) { return '<i class="' + (r.ok[k] == null ? (k === r.i && !r.end ? 'cur' : '') : r.ok[k] ? 'ok' : 'no') + '"></i>'; }).join('') + '</div>';
+  if (r.end) {
+    var g = r.ok.filter(Boolean).length, bad = r.ids.filter(function (_, k) { return !r.ok[k]; }), bt = {};
+    bad.forEach(function (id) { bt[QB[id].t] = 1; });
+    el.innerHTML = '<div class="tcard mt">' + dots + '<h3>' + tr('Koniec kola: ', 'A kör vége: ') + g + ' / ' + r.ids.length + '</h3>' + (bad.length ? '<p class="mt">' + tr('Pozri si ešte tieto témy:', 'Ezeket a témákat nézd át még egyszer:') + '</p><div class="row mt">' + Object.keys(bt).map(function (t) { return '<button type="button" class="btn ghost small-b" data-a="goTopic" data-v="' + t + '">' + TOP[t].n + '. ' + esc(L(TOP[t].name)) + '</button>'; }).join('') + '</div>' : '<p class="mt">' + tr('Bez jedinej chyby.', 'Egyetlen hiba nélkül.') + '</p>') +
+      '<div class="row mt"><button type="button" class="btn" data-a="runStart">' + tr('Ďalšie kolo', 'Következő kör') + '</button>' + (m ? '<button type="button" class="btn ghost" data-a="runMist">' + tr('Len moje chyby', 'Csak a hibáim') + ' (' + m + ')</button>' : '') + '<button type="button" class="btn ghost" data-a="runQuit">' + tr('Zmeniť témy', 'Témák módosítása') + '</button></div></div>';
+    return;
+  }
+  var q = QB[r.ids[r.i]], done = r.ok[r.i] != null, need = q.k !== 'one' && q.k !== 'tf';
+  el.innerHTML = '<div class="tcard mt">' + dots + '<div class="ttop">' + (r.i + 1) + ' / ' + r.ids.length + ' · ' + esc(L(TOP[q.t].name)) + ' · ' + kindText(q) + '</div><p class="tq">' + esc(L(q.q)) + '</p>' + qBody(q, r.cur, done, 'run', r.sd) + (done ? qFb(q, r.cur) : '') +
+    '<div class="row mt">' + (done ? '<button type="button" class="btn" data-a="runNext">' + (r.i + 1 < r.ids.length ? tr('Ďalšia otázka', 'Következő kérdés') : tr('Vyhodnotiť kolo', 'A kör értékelése')) + '</button>' : (need ? '<button type="button" class="btn" data-a="runCheck">' + tr('Skontrolovať', 'Ellenőrzés') + '</button>' : '')) + '<button type="button" class="linkb small" data-a="runQuit">' + tr('Ukončiť kolo', 'Kör befejezése') + '</button></div></div>';
+};
+A.pickT = function (el) { var t = el.getAttribute('data-v'); pickT[t] = !pickT[t]; R.run(); refocus('#a-run .tab[data-v="' + t + '"]'); };
+A.runStart = function () { startRun(Q.filter(function (q) { return pickT[q.t]; })); toSec('trenazer'); refocus('#a-run .opt, #a-run .tin, #a-run .sel'); };
+A.runMist = function () { startRun(mistakes()); toSec('trenazer'); refocus('#a-run .opt, #a-run .tin, #a-run .sel'); };
+A.runQuit = function () { S.run = null; save(); R.run(); refocus('#a-run .btn'); };
+function commit() {
+  var r = S.run, q = QB[r.ids[r.i]]; if (r.ok[r.i] != null) return;
+  if (empty(q, r.cur)) { toast(tr('Najprv odpovedz.', 'Előbb válaszolj!')); return; }
+  r.ok[r.i] = check(q, r.cur); note(q, r.ok[r.i]); save(); R.run(); R.over(); refocus('#a-run [data-a="runNext"]');
+}
+A.runPick = function (el) {
+  var r = S.run, q = QB[r.ids[r.i]]; if (r.ok[r.i] != null) return;
+  r.cur = setVal(q, r.cur, el.getAttribute('data-v'));
+  if (q.k === 'multi') { save(); R.run(); refocus('#a-run .opt[data-v="' + el.getAttribute('data-v') + '"]'); } else commit();
+};
+A.runCheck = commit;
+IN.runText = function (el) { S.run.cur = el.value; };
+CH.runPair = function (el) { var c = (S.run.cur || []).slice(); c[+el.getAttribute('data-k')] = el.value === '' ? null : +el.value; S.run.cur = c; save(); };
+A.runNext = function () { var r = S.run; r.i++; r.cur = null; if (r.i >= r.ids.length) { r.i = r.ids.length - 1; r.end = true; } save(); R.run(); refocus(r.end ? '#a-run .btn' : '#a-run .opt, #a-run .tin, #a-run .sel'); };
+
+/* ===== skúška nanečisto ===== */
+R.ex = function () {
+  S.ex = platne(S.ex);
+  var e = S.ex, el = $('#a-ex');
+  if (!e) {
+    el.innerHTML = '<div class="row mt"><button type="button" class="btn" data-a="exStart">' + tr('Začať skúšku (20 minút)', 'Próbateszt indítása (20 perc)') + '</button></div>' + (S.exBest != null ? '<p class="small mt">' + tr('Tvoj najlepší výsledok: ', 'Legjobb eredményed: ') + '<b>' + S.exBest + ' %</b> · ' + tr('počet pokusov: ', 'próbálkozások száma: ') + S.exN + '</p>' : '');
+    return;
+  }
+  if (e.end) {
+    var res = e.ids.map(function (id) { return check(QB[id], e.a[id]); }), g = res.filter(Boolean).length, p = Math.round(g / e.ids.length * 100);
+    el.innerHTML = '<div class="tcard mt"><div class="row"><span class="grade">' + p + ' %</span><div><h3>' + g + ' / ' + e.ids.length + ' · ' + tr('bola by to známka: ', 'ez ilyen jegy lenne: ') + gradeWord(p) + '</h3>' + (e.out ? '<p class="small">' + tr('Vypršal čas.', 'Lejárt az idő.') + '</p>' : '') + '</div></div><div class="tgrid">' +
+      TK.map(function (t) { var ix = e.ids.map(function (id, k) { return [id, k]; }).filter(function (x) { return QB[x[0]].t === t; }), ok = ix.filter(function (x) { return res[x[1]]; }).length; return '<div class="tcrd" style="--c:' + TOP[t].c + ';padding:8px 10px"><h3 style="font-size:.92rem"><span class="num">' + TOP[t].n + '</span>' + esc(L(TOP[t].name)) + '</h3><b>' + ok + ' / ' + ix.length + '</b></div>'; }).join('') +
+      '</div><div class="row mt"><button type="button" class="btn" data-a="exStart">' + tr('Nová skúška', 'Új próbateszt') + '</button><button type="button" class="btn ghost" data-a="runMist"' + (mistakes().length ? '' : ' disabled') + '>' + tr('Precvičiť chyby', 'Hibák gyakorlása') + '</button></div></div><div class="rev">' +
+      e.ids.map(function (id, k) { var q = QB[id]; return '<details' + (res[k] ? '' : ' open') + '><summary>' + (res[k] ? '✓ ' : '✗ ') + esc(L(q.q)) + '</summary><div class="mt">' + qBody(q, e.a[id], true, 'x', e.sd) + qFb(q, e.a[id]) + '</div></details>'; }).join('') + '</div>';
+    return;
+  }
+  var q = QB[e.ids[e.i]], left = Math.max(0, EX_MIN * 60 - (Date.now() - e.t0) / 1000), nf = e.ids.filter(function (id) { return empty(QB[id], e.a[id]); }).length;
+  el.innerHTML = '<div class="tcard mt"><div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="ttop">' + tr('Otázka ', 'Kérdés: ') + (e.i + 1) + ' / ' + e.ids.length + ' · ' + kindText(q) + '</span><span class="timer' + (left < 120 ? ' low' : '') + '" id="exT">' + fmt(left) + '</span></div><div class="jump">' +
+    e.ids.map(function (id, k) { return '<button type="button" data-a="exGo" data-v="' + k + '" class="' + (empty(QB[id], e.a[id]) ? '' : 'f') + '" aria-current="' + (k === e.i) + '" aria-label="' + tr('Otázka ', 'Kérdés: ') + (k + 1) + '">' + (k + 1) + '</button>'; }).join('') + '</div><p class="tq">' + esc(L(q.q)) + '</p>' + qBody(q, e.a[q.id], false, 'ex', e.sd) +
+    '<div class="row mt"><button type="button" class="btn ghost" data-a="exGo" data-v="' + (e.i - 1) + '"' + (e.i ? '' : ' disabled') + '>' + tr('Späť', 'Vissza') + '</button>' + (e.i + 1 < e.ids.length ? '<button type="button" class="btn" data-a="exGo" data-v="' + (e.i + 1) + '">' + tr('Ďalej', 'Tovább') + '</button>' : '') +
+    '<button type="button" class="btn ' + (e.i + 1 < e.ids.length ? 'ghost' : 'mint') + '" data-a="exEnd">' + (e.arm ? tr('Naozaj odovzdať? Chýba odpovedí: ', 'Biztosan leadod? Hiányzó válasz: ') + nf : tr('Odovzdať', 'Leadás')) + '</button></div></div>';
+};
+A.exStart = function () {
+  var ids = []; TK.forEach(function (t) { ids = ids.concat(shuffle(ofT(t)).slice(0, EX_PER).map(function (q) { return q.id; })); });
+  S.ex = {ids:shuffle(ids), i:0, a:{}, t0:Date.now(), sd:Math.random().toString(36).slice(2, 7), end:false}; save(); R.ex(); toSec('skuska'); refocus('#a-ex .opt, #a-ex .tin, #a-ex .sel');
+};
+A.exGo = function (el) { var k = +el.getAttribute('data-v'); if (k < 0 || k >= S.ex.ids.length) return; S.ex.i = k; S.ex.arm = false; save(); R.ex(); refocus('#a-ex .opt, #a-ex .tin, #a-ex .sel'); };
+A.exPick = function (el) { var e = S.ex, q = QB[e.ids[e.i]]; e.a[q.id] = setVal(q, e.a[q.id], el.getAttribute('data-v')); save(); R.ex(); refocus('#a-ex .opt[data-v="' + el.getAttribute('data-v') + '"]'); };
+IN.exText = function (el) { var e = S.ex; e.a[e.ids[e.i]] = el.value; saveLocal(); };
+CH.exPair = function (el) { var e = S.ex, id = e.ids[e.i], c = (e.a[id] || []).slice(); c[+el.getAttribute('data-k')] = el.value === '' ? null : +el.value; e.a[id] = c; save(); };
+A.exEnd = function () { var e = S.ex; if (!e.arm && e.ids.some(function (id) { return empty(QB[id], e.a[id]); })) { e.arm = true; R.ex(); refocus('#a-ex [data-a="exEnd"]'); return; } exFinish(false); };
+function exFinish(out) {
+  var e = S.ex; if (!e || e.end) return; e.end = true; e.out = out; var g = 0;
+  e.ids.forEach(function (id) { var ok = check(QB[id], e.a[id]); if (ok) g++; note(QB[id], ok); });
+  var p = Math.round(g / e.ids.length * 100); S.exN++; S.exLast = p; S.exBest = S.exBest == null ? p : Math.max(S.exBest, p);
+  save(); if (SYNC && LOGGED && !LOCAL) SYNC.push(); R.ex(); R.over(); if (!S.run) R.run(); toSec('skuska');
+}
+function tick() {
+  if (LOGGED && document.visibilityState === 'visible' && document.hasFocus() && Date.now() - lastAct < 60000) {
+    S.time.total++; if (S.sedenia.length) S.sedenia[S.sedenia.length - 1].s++;
+    if (++tickN % 15 === 0) save();
+  }
+  var e = S.ex; if (e && !e.end) { var left = EX_MIN * 60 - (Date.now() - e.t0) / 1000, el = $('#exT'); if (left <= 0) exFinish(true); else if (el) { el.textContent = fmt(left); el.classList.toggle('low', left < 120); } }
+}
+
+var CK = null;
+function openTeacher() {}
+function closeTeacher() {}
+function ckRender() {}
+/* ===== prihlásenie a ukladanie ===== */
+var syncLast = ['', ''], lgErr = '', lgBusy = false, conflict = false, lgDraft = {meno:'', pin:''};
+function syncText(text) {
+  if (!text) return '';
+  var m = /(\d{1,2}:\d{2})/.exec(text), t = m ? m[1] : '';
+  if (/^Uložené o/.test(text)) return tr('Uložené ', 'Mentve ') + t;
+  if (/^Ukladám/.test(text)) return tr('Ukladám…', 'Mentés…');
+  if (/^Hľadám/.test(text)) return tr('Hľadám tvoj postup…', 'Keresem a haladásodat…');
+  if (/^Pokračuješ|^Načítaná/.test(text)) return tr('Postup načítaný', 'Haladás betöltve');
+  if (/^Uložené v počítači/.test(text)) return tr('Uložené v zariadení', 'Mentve az eszközön');
+  if (/^Bez internetu|^Neuložené/.test(text)) return tr('Offline, uložím neskôr', 'Offline, később mentem');
+  if (/^Na inom zariadení/.test(text)) return tr('Inde je novšia verzia', 'Máshol újabb változat van');
+  if (/^PIN nesedí/.test(text)) return tr('PIN nesedí', 'A PIN nem egyezik');
+  if (/^LOCAL/.test(text)) return tr('Len v tomto zariadení', 'Csak ezen az eszközön');
+  return text;
+}
+function setSync(kind, text) { syncLast = [kind, text]; var el = $('#sync'), tx = syncText(text); el.hidden = !tx; el.className = 'sync ' + (kind || ''); el.textContent = tx; el.title = tx; }
+function renderLogin() {
+  var el = $('#login'); el.hidden = LOGGED; if (LOGGED) return;
+  el.innerHTML = '<div class="box"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><h2 id="lgh" style="margin:0">' + tr('Softvér: opakovanie', 'Szoftver: ismétlés') + '</h2><div class="langsw" role="group" aria-label="Nyelv / Jazyk"><button type="button" data-a="lang" data-v="hu" aria-pressed="' + (LANG === 'hu') + '">HU</button><button type="button" data-a="lang" data-v="sk" aria-pressed="' + (LANG === 'sk') + '">SK</button></div></div>' +
+    '<p class="small" style="margin:.4em 0 0">' + tr('Zadaj meno a PIN. S rovnakými údajmi budeš pokračovať aj na inom zariadení.', 'Add meg a neved és egy PIN-t! Ugyanezekkel az adatokkal más eszközön is folytathatod.') + '</p>' +
+    '<label>' + tr('Meno a priezvisko', 'Vezeték- és keresztnév') + '<input id="lgName" data-in="lg" autocomplete="name" value="' + esc(lgDraft.meno) + '"></label>' +
+    '<label>' + tr('PIN: 4 číslice, vymysli si ho a zapamätaj', 'PIN: 4 számjegy, te találod ki, jegyezd meg!') + '<input id="lgPin" data-in="lg" inputmode="numeric" maxlength="4" autocomplete="off" value="' + esc(lgDraft.pin) + '"></label>' +
+    '<p class="small" style="margin:.6em 0 0">' + tr('Trieda II.C. Učiteľ uvidí tvoje meno a postup v školskej tabuľke.', 'II.C osztály. A tanár látja a neved és a haladásodat az iskola táblázatában.') + '</p><p class="err" role="alert">' + esc(lgErr) + '</p>' +
+    '<div class="row"><button type="button" class="btn" data-a="login"' + (lgBusy ? ' disabled' : '') + '>' + (lgBusy ? tr('Hľadám tvoj postup…', 'Keresem a haladásodat…') : tr('Začať', 'Kezdés')) + '</button><button type="button" class="btn ghost small-b" data-a="loginSkip"' + (lgBusy ? ' disabled' : '') + '>' + tr('Bez prihlásenia', 'Bejelentkezés nélkül') + '</button></div></div>';
+}
+IN.lg = function () { lgDraft = {meno:$('#lgName').value, pin:$('#lgPin').value}; };
+function enter() { S.sedenia = S.sedenia.slice(-60); S.sedenia.push({zac:new Date().toISOString(), s:0}); LOGGED = true; saveLocal(); renderLogin(); renderAll(); }
+A.login = function () {
+  if (lgBusy) return; IN.lg();
+  var m = lgDraft.meno.trim().replace(/\s+/g, ' '), pin = lgDraft.pin.trim();
+  if (m.split(' ').length < 2 || normKey(m).length < 3) { lgErr = tr('Napíš celé meno a priezvisko.', 'Írd be a teljes neved!'); renderLogin(); refocus('#lgName'); return; }
+  if (!/^\d{4}$/.test(pin)) { lgErr = tr('PIN musí mať presne 4 číslice.', 'A PIN pontosan 4 számjegyből álljon!'); renderLogin(); refocus('#lgPin'); return; }
+  lgErr = ''; lgBusy = true; renderLogin();
+  KEY = KEYBASE + '|' + normKey(m); load(); S.name = m;
+  SYNC.start(m, CLS, pin).then(function (r) {
+    lgBusy = false;
+    if (r.stav === 'chyba') {
+      lgErr = r.err === 'pin' ? tr('Tento PIN nesedí. Ak si ho nepamätáš, povedz to učiteľovi.', 'Ez a PIN nem egyezik. Ha elfelejtetted, szólj a tanárnak!') : tr('Prihlásenie sa nepodarilo, skús to o chvíľu.', 'A bejelentkezés nem sikerült, próbáld újra később!');
+      var th = S.theme; S = fresh(); S.theme = th; KEY = KEYBASE + '|bez'; renderLogin(); refocus('#lgPin'); return;
+    }
+    S.name = m; enter(); if (r.stav !== 'lokalne') SYNC.zmena();
+  });
+};
+A.loginSkip = function () { LOCAL = true; KEY = KEYBASE + '|bez'; load(); setSync('local', 'LOCAL'); enter(); };
+function conflictBar() {
+  var el = $('#conflict'); if (!conflict) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement('div'); el.id = 'conflict'; el.className = 'fb warn'; el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:55;max-width:640px;margin:auto'; document.body.appendChild(el); }
+  el.innerHTML = '<b>' + tr('Na inom zariadení je novší postup.', 'Egy másik eszközön újabb haladás van.') + '</b><div class="row mt"><button type="button" class="btn small-b" data-a="cfLoad">' + tr('Načítať novší', 'Újabb betöltése') + '</button><button type="button" class="btn ghost small-b" data-a="cfKeep">' + tr('Ponechať tento', 'Ezt megtartom') + '</button></div>';
+}
+A.cfLoad = function () { conflict = false; conflictBar(); SYNC.vyries('nacitat'); };
+A.cfKeep = function () { conflict = false; conflictBar(); SYNC.vyries('ponechat'); };
+SYNC = PinSync({url:PIN_URL, hodina:LESSON, nazov:LESSON_TITLE,
+  getData:function () { return S; },
+  setData:function (o) { var th = S.theme; if (o && o.v === 1) S = Object.assign(fresh(), o, {theme:th}); saveLocal(); if (LOGGED) renderAll(); },
+  info:function () { return {stav:S.exBest == null ? 'precvičuje' : 'skúška nanečisto: posledná ' + S.exLast + ' %, najlepšia ' + S.exBest + ' %', sanon:'domáce opakovanie', hotove:TK.filter(function (t) { return pctOf(ofT(t)) >= 75; }).length + ' z ' + TK.length, body:known(Q) + ' z ' + Q.length, aktivny_s:S.time.total, sedenia:S.sedenia.length}; },
+  onStatus:setSync, onConflict:function () { conflict = true; conflictBar(); }
+});
+
+/* ===== udalosti a štart ===== */
+A.theme = function () { var dark = S.theme ? S.theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches; S.theme = dark ? 'light' : 'dark'; try { localStorage.setItem(THEMEKEY, S.theme); } catch (e) {} applyTheme(); };
+A.lang = function (el) {
+  LANG = el.getAttribute('data-v'); try { localStorage.setItem(LANGKEY, LANG); } catch (e) {}
+  var y = window.scrollY; renderShell(); renderAll(); renderLogin(); conflictBar(); if (syncLast[1]) setSync(syncLast[0], syncLast[1]);
+  if (CK) ckRender(); else if (!$('#tpanel').hidden) openTeacher();
+  window.scrollTo({top:y, behavior:'instant'}); refocus((LOGGED ? '.top' : '#login') + ' [data-a="lang"][data-v="' + LANG + '"]');
+};
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-a]'); if (!el) { if (e.target.id === 'tpanel') closeTeacher(); return; }
+  if (el.getAttribute('aria-disabled') === 'true') return;
+  var fn = A[el.getAttribute('data-a')]; if (fn) fn(el, e);
+});
+document.addEventListener('change', function (e) { var k = e.target.getAttribute('data-ch'); if (k && CH[k]) CH[k](e.target); });
+document.addEventListener('input', function (e) { var k = e.target.getAttribute('data-in'); if (k && IN[k]) IN[k](e.target); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && !$('#tpanel').hidden) closeTeacher();
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') { var k = e.target.getAttribute('data-in'); if (k === 'lg') { e.preventDefault(); A.login(); } else if (k === 'runText' && !e.target.readOnly) { e.preventDefault(); commit(); } }
+});
+var brandClicks = [];
+$('#brand').addEventListener('click', function () { var now = Date.now(); brandClicks = brandClicks.filter(function (t) { return now - t < 2000; }); brandClicks.push(now);  });
+function renderHeader() { $('#teachBtn').hidden = true; }
+function renderAll() { applyTheme(); renderHeader(); renderXP(); ['over', 'ucivo', 'karty', 'run', 'ex'].forEach(function (k) { R[k](); }); }
+try { S.theme = localStorage.getItem(THEMEKEY) || ''; } catch (e) {}
+renderShell(); renderAll(); renderLogin();
+setInterval(tick, 1000);
+window.addEventListener('pagehide', function () { if (LOGGED) saveLocal(); });
+})();
+
+</script>
+<div class="ml-author" style="font:13px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;padding:14px 16px 18px;opacity:.75;color:inherit">© 2026 Miroslav Lajgút · Informatika · Gymnázium Ivana Kraska – Ivan Krasko Gimnázium a Obchodná akadémia – Kereskedelmi Akadémia, Rimavská Sobota<br>Všetky práva vyhradené · Použitie len so súhlasom autora · <a href="../" style="color:inherit">Všetky hodiny</a></div>
+</body>
+</html>
