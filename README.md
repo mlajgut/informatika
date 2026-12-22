@@ -42,6 +42,7 @@ Materiál vznikol ako digitálny učebný materiál v rámci záverečnej práce
 | 6 | [Animácie, prechody a odkazy](https://mlajgut.github.io/informatika/hodiny/iic-animacie-prechody-odkazy.html) | Prechody snímok, animácie a ich časovanie, hypertextové odkazy a interaktívne menu v PowerPointe |
 | 7 | [Opakovanie celku Softvér](https://mlajgut.github.io/informatika/hodiny/iic-opakovanie-softver.html) | Súbory a priečinky, operačný systém, Windows, systémové nástroje, Linux, Android a iOS: prehľad učiva, kartičky, trenažér otázok a skúška nanečisto; prihlásenie PIN-om, pokračovanie doma |
 | 8 | [Test: Softvér](https://mlajgut.github.io/informatika/hodiny/iic-test-softver.html) | Písomný test z celku Softvér, každý žiak má vlastný variant; otvorí sa heslom (heslo povie učiteľ) |
+| 9 | [Tvorba prezentácie na vlastnú tému](https://mlajgut.github.io/informatika/hodiny/iic-tvorba-prezentacie.html) | Od témy k otázke a osnove, prehľadná snímka, obrázky a uvedenie zdroja, AI ako pomocník, plán vlastnej prezentácie; otvorí sa heslom (heslo povie učiteľ), potom prihlásenie vlastným PIN-om, pokračovanie doma |
 
 ## Ako hodiny fungujú
 
