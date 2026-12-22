@@ -28,6 +28,7 @@ Materiál vznikol ako digitálny učebný materiál v rámci záverečnej práce
 | 7 | [Od textu k logu: opakovanie a Skicár](https://mlajgut.github.io/informatika/hodiny/sekunda-opakovanie-text-skicar-logo.html) | Opakovanie celku Textové informácie (cvičný test, trenažér), úvod do Skicára a náčrt loga školy |
 | 8 | [Skicár: dokončíme logo](https://mlajgut.github.io/informatika/hodiny/sekunda-skicar-dokoncime-logo.html) | Nástroje na úpravy obrázka, kreslenie loga v Skicári, pixely a veľkosť obrázka, uloženie ako PNG; prihlásenie PIN-om, pokračovanie doma |
 | 9 | [Test: Textové informácie (Word)](https://mlajgut.github.io/informatika/hodiny/test-word.html) | Písomný test z celku Textové informácie, chránený PIN-om (PIN povie učiteľ) |
+| 10 | [Úprava loga na tlač a publikovanie](https://mlajgut.github.io/informatika/hodiny/sekunda-logo-tlac-web.html) | Veľkosť loga na tlač, formáty PNG a JPG, tlačová a webová verzia loga v Skicári; vstupný PIN povie učiteľ, pokračovanie doma |
 
 ### 2. ročník (II.C)
 
