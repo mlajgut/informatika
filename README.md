@@ -41,6 +41,7 @@ Materiál vznikol ako digitálny učebný materiál v rámci záverečnej práce
 | 5 | [Mobilné OS – Android a iOS](https://mlajgut.github.io/informatika/hodiny/iic-mobilne-os-android-ios.html) | Mobilné operačné systémy Android a iOS, porovnanie, test z celku Operačné systémy |
 | 6 | [Animácie, prechody a odkazy](https://mlajgut.github.io/informatika/hodiny/iic-animacie-prechody-odkazy.html) | Prechody snímok, animácie a ich časovanie, hypertextové odkazy a interaktívne menu v PowerPointe |
 | 7 | [Opakovanie celku Softvér](https://mlajgut.github.io/informatika/hodiny/iic-opakovanie-softver.html) | Súbory a priečinky, operačný systém, Windows, systémové nástroje, Linux, Android a iOS: prehľad učiva, kartičky, trenažér otázok a skúška nanečisto; prihlásenie PIN-om, pokračovanie doma |
+| 8 | [Test: Softvér](https://mlajgut.github.io/informatika/hodiny/iic-test-softver.html) | Písomný test z celku Softvér, každý žiak má vlastný variant; otvorí sa heslom (heslo povie učiteľ) |
 
 ## Ako hodiny fungujú
 
